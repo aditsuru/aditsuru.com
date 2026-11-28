@@ -1,4 +1,4 @@
-import { SOURCE_CODE_GITHUB_URL } from "@/data/site";
+import { LICENSE, SOURCE_CODE_GITHUB_URL } from "@/data/site";
 import { SOCIAL } from "@/data/social-links";
 import type { BuildInfo } from "@/lib/build-info";
 import { getBuildInfo, getStack } from "@/lib/build-info";
@@ -189,8 +189,15 @@ export function Footer() {
 							</ul>
 						</Field>
 
-						<Field label="Approved by">
-							<span>me lol</span>
+						<Field label="License">
+							<a
+								className="link-underline"
+								href={LICENSE.url}
+								target="_blank"
+								rel="noopener"
+							>
+								{LICENSE.name}
+							</a>
 						</Field>
 					</dl>
 				</div>
