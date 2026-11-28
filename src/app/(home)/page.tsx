@@ -6,7 +6,6 @@ import { Greeter } from "@/components/greeter";
 import {
 	Panel,
 	PanelContent,
-	PanelDivider,
 	PanelStripeDivider,
 	PanelTitle,
 } from "@/components/layout/panel";
@@ -21,9 +20,9 @@ export default function Page() {
 			<Panel>
 				<PanelTitle render={<Greeter />} />
 				<PanelContent>
-					I'm Adi — a self-taught full-stack developer and design engineer with
-					2+ years of experience, comfortable working across the whole stack,
-					from interface to database.
+					I'm Adi — a self-taught full-stack developer and design engineer,
+					comfortable working across the whole stack, from interface to
+					database.
 				</PanelContent>
 			</Panel>
 			<SocialLinks />

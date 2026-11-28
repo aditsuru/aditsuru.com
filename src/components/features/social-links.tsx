@@ -6,11 +6,6 @@ import {
 import { Panel, PanelContent } from "@/components/layout/panel";
 import { CopyButton } from "@/components/primitive/copy-button";
 import { Button } from "@/components/ui/button";
-import {
-	Tooltip,
-	TooltipContent,
-	TooltipTrigger,
-} from "@/components/ui/tooltip";
 import { SOCIAL_LINKS } from "@/data/social-links";
 import { USER } from "@/data/user";
 
@@ -30,26 +25,17 @@ export function SocialLinks() {
 					</li>
 					{SOCIAL_LINKS.map((item) => (
 						<li key={item.title}>
-							<Tooltip>
-								<TooltipTrigger
-									render={
-										<Button
-											className="[&_svg:not([class*='size-'])]:size-4.5"
-											variant="eink"
-											nativeButton={false}
-											render={
-												<a href={item.href} target="_blank" rel="noopener">
-													<item.Icon />
-													{item.title}
-												</a>
-											}
-										/>
-									}
-								/>
-								<TooltipContent>
-									{item.title} ({item.handle})
-								</TooltipContent>
-							</Tooltip>
+							<Button
+								className="[&_svg:not([class*='size-'])]:size-4.5"
+								variant="eink"
+								nativeButton={false}
+								render={
+									<a href={item.href} target="_blank" rel="noopener">
+										<item.Icon />
+										{item.title}
+									</a>
+								}
+							/>
 						</li>
 					))}
 				</ul>

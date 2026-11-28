@@ -168,16 +168,13 @@ function VinylLyrics({
 		<MotionConfig reducedMotion="user">
 			<section
 				ref={ref}
-				aria-label="Lyrics"
+				aria-hidden
 				className="grid h-full min-h-50 items-center justify-items-start pr-6 pl-8"
 			>
-				<p className="sr-only">{lines.map((l) => l.text).join(" ")}</p>
-
 				<AnimatePresence mode="wait">
 					{active && (
 						<motion.p
 							key={line}
-							aria-hidden="true"
 							className="font-lyrics col-start-1 row-start-1 text-[1.35rem] leading-[1.2] font-bold tracking-tighter text-balance"
 							initial={{ opacity: 0 }}
 							animate={{ opacity: 1 }}
