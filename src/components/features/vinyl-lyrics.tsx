@@ -9,9 +9,12 @@ import { track } from "@/data/vinyl-lyrics";
 import { getCurrentSeason } from "@/lib/get-active-season";
 
 async function VinylLyricsBase() {
-	const season = await getCurrentSeason();
-	const id = season.id === "diwali" ? "diwali" : "default";
-	return <VinylPlayer {...track[id]} />;
+	const { id } = await getCurrentSeason();
+
+	const activeTrack =
+		track[id] && id !== "summer" && id !== "winter" ? track[id] : track.default;
+
+	return <VinylPlayer {...activeTrack} />;
 }
 
 function VinylLyricsSkeleton() {

@@ -231,5 +231,11 @@ function VinylPlayer({
 	);
 }
 
-export type { LyricLine, LyricWord };
+export type {
+	LyricLine,
+	LyricWord,
+	VinylCoverProps,
+	VinylLyricsProps,
+	VinylPlayerProps,
+};
 export { VinylCover, VinylLyrics, VinylPlayer };
