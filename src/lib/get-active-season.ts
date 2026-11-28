@@ -200,6 +200,5 @@ export async function getCurrentSeason(
 	return getActiveSeason({
 		...options,
 		now: new Date(),
-		override: "halloween",
 	});
 }
