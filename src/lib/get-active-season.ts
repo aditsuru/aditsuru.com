@@ -163,11 +163,39 @@ export function getActiveSeason({
 	return winner ? toActiveSeason(winner) : DEFAULT_SEASON;
 }
 
+function getSecondsUntilNextMidnight(now: Date, timeZone: string) {
+	const parts = new Intl.DateTimeFormat("en-US", {
+		timeZone,
+		hour: "numeric",
+		minute: "numeric",
+		second: "numeric",
+		hourCycle: "h23",
+	}).formatToParts(now);
+
+	const read = (type: Intl.DateTimeFormatPartTypes) =>
+		Number(parts.find((part) => part.type === type)?.value);
+
+	const secondsElapsed =
+		read("hour") * 3600 + read("minute") * 60 + read("second");
+	return 86_400 - secondsElapsed;
+}
+
 export async function getCurrentSeason(
 	options: Omit<GetActiveSeasonOptions, "now"> = {}
 ): Promise<ActiveSeason> {
 	"use cache";
-	cacheLife("hours");
+
+	const now = new Date();
+	const secondsLeft = getSecondsUntilNextMidnight(
+		now,
+		options.timeZone ?? SITE_TIME_ZONE
+	);
+
+	cacheLife({
+		stale: Math.min(300, secondsLeft),
+		revalidate: secondsLeft,
+		expire: secondsLeft + 1,
+	});
 
 	return getActiveSeason({
 		...options,

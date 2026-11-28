@@ -26,7 +26,6 @@ export default function Page() {
 					from interface to database.
 				</PanelContent>
 			</Panel>
-			<PanelDivider />
 			<SocialLinks />
 			<PanelStripeDivider />
 			<VinylLyrics />

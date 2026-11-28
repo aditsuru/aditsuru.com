@@ -1,20 +1,28 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
+
+import { GreetingSkeleton } from "@/components/greeting-skeleton";
 
 function getTimeOfDayGreeting(now: Date) {
 	const hour = now.getHours();
 
-	if (hour >= 5 && hour < 12) return "Good Morning";
-	if (hour >= 12 && hour < 18) return "Good Afternoon";
-	return "Good Evening";
+	if (hour >= 5 && hour < 12) return "Good morning";
+	if (hour >= 12 && hour < 18) return "Good afternoon";
+	return "Good evening";
 }
 
-function TimeOfDayGreeting({ ...props }: React.ComponentProps<"h2">) {
-	const [greeting, setGreeting] = useState("Good Morning");
-	useEffect(() => {
-		setGreeting(getTimeOfDayGreeting(new Date()));
-	}, []);
+const subscribe = () => () => {};
+
+function TimeOfDayGreeting(props: React.ComponentProps<"h2">) {
+	const greeting = useSyncExternalStore(
+		subscribe,
+		() => getTimeOfDayGreeting(new Date()),
+		() => null
+	);
+
+	if (greeting === null) return <GreetingSkeleton {...props} />;
+
 	return <h2 {...props}>{greeting}</h2>;
 }
 
