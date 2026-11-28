@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { GreetingSkeleton } from "@/components/greeting-skeleton";
 import { TimeOfDayGreeting } from "@/components/time-of-day-greeting";
 import { type ActiveSeasonId, getCurrentSeason } from "@/lib/get-active-season";
 import { cn } from "@/lib/utils";
@@ -59,24 +60,9 @@ async function Greeting({ className, ...props }: React.ComponentProps<"h2">) {
 	);
 }
 
-function GreeterFallback({ className, ...props }: React.ComponentProps<"h2">) {
-	return (
-		<h2
-			className={cn(className, "relative overflow-hidden")}
-			aria-hidden
-			{...props}
-		>
-			{/* Invisible copy of the heading: reserves the real height, no matter the breakpoint. */}
-			<span className={"invisible"}>Good Afternoon</span>
-
-			<span className="animate-shimmer via-foreground/10 absolute inset-0 bg-linear-to-r from-transparent to-transparent" />
-		</h2>
-	);
-}
-
 export function Greeter({ ...props }: React.ComponentProps<"h2">) {
 	return (
-		<Suspense fallback={<GreeterFallback {...props} />}>
+		<Suspense fallback={<GreetingSkeleton {...props} />}>
 			<Greeting {...props} />
 		</Suspense>
 	);

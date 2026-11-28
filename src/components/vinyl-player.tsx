@@ -41,14 +41,14 @@ function VinylCover({
 			<img
 				alt=""
 				src={cover}
-				className="relative z-20 size-50 rounded-[inherit] outline-[1px] -outline-offset-1 outline-black/15 brightness-90 select-none dark:outline-white/15"
+				className="relative z-20 size-40 rounded-[inherit] outline-[1px] -outline-offset-1 outline-black/15 brightness-90 select-none sm:size-50 dark:outline-white/15"
 				draggable="false"
 				loading={loading}
 			/>
 
 			<div
 				aria-hidden="true"
-				className="absolute top-0 left-0 z-10 size-50 translate-x-2/3 animate-[spin_6s_linear_infinite] will-change-transform motion-reduce:animate-none"
+				className="absolute top-0 left-0 z-10 size-40 translate-x-2/3 animate-[spin_6s_linear_infinite] will-change-transform motion-reduce:animate-none sm:size-50"
 				style={{
 					animationPlayState: playing ? "running" : "paused",
 				}}
@@ -168,16 +168,13 @@ function VinylLyrics({
 		<MotionConfig reducedMotion="user">
 			<section
 				ref={ref}
-				aria-label="Lyrics"
-				className="grid h-50 items-center justify-items-start pr-6 pl-8"
+				aria-hidden
+				className="grid h-full min-h-50 items-center justify-items-start pr-6 pl-8"
 			>
-				<p className="sr-only">{lines.map((l) => l.text).join(" ")}</p>
-
 				<AnimatePresence mode="wait">
 					{active && (
 						<motion.p
 							key={line}
-							aria-hidden="true"
 							className="font-lyrics col-start-1 row-start-1 text-[1.35rem] leading-[1.2] font-bold tracking-tighter text-balance"
 							initial={{ opacity: 0 }}
 							animate={{ opacity: 1 }}

@@ -212,11 +212,13 @@ export const track = {
 			"https://thumb.wikimedia.org/wikipedia/en/thumb/e/ec/The_Neighbourhood_-_The_Neighbourhood.jpg/250px-The_Neighbourhood_-_The_Neighbourhood.jpg",
 		href: "https://open.spotify.com/track/2xql0pid3EUwW38AsywxhV?si=bcedd84155b74cdb",
 		lines: defaultLines,
+		label: "Open Reflections by The Neighbourhood on Spotify",
 	},
 	diwali: {
 		cover:
 			"https://thumb.wikimedia.org/wikipedia/en/thumb/3/3c/Kesariya_song_cover.jpg/250px-Kesariya_song_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
 		href: "https://open.spotify.com/track/6VBhH7CyP56BXjp8VsDFPZ?si=5effb5e131c54604",
 		lines: diwaliLines,
+		label: "Open Kesariya by Arijit Singh on Spotify",
 	},
 };
