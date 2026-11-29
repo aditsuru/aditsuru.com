@@ -1,5 +1,3 @@
-export const SITE_TIME_ZONE = "Asia/Kolkata";
-
 // Festival dates move every year, so extend these before they run out.
 // A dev-only warning is logged when the current year is missing.
 const HOLI_DATES = {
@@ -134,4 +132,6 @@ export const SEASONS = [
 	},
 ] as const satisfies readonly SeasonDefinition[];
 
-export type SeasonId = (typeof SEASONS)[number]["id"];
+export type Season = (typeof SEASONS)[number];
+export type SeasonId = Season["id"];
+export type FestivalId = Extract<Season, { kind: "festival" }>["id"];

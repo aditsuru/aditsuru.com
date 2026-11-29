@@ -1,5 +1,4 @@
-import { SOURCE_CODE_GITHUB_URL } from "@/data/site";
-import { USER } from "@/data/user";
+import { SITE_TIME_ZONE, SOURCE_CODE_GITHUB_URL } from "@/data/site";
 
 import packageJson from "../../package.json";
 
@@ -23,7 +22,7 @@ export type BuildInfo = {
 };
 
 const dateFormatter = new Intl.DateTimeFormat("en-CA", {
-	timeZone: USER.timeZone,
+	timeZone: SITE_TIME_ZONE,
 	year: "numeric",
 	month: "2-digit",
 	day: "2-digit",

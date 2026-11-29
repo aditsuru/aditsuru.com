@@ -1,7 +1,8 @@
 import { Suspense } from "react";
-import { GreetingSkeleton } from "@/components/greeting-skeleton";
-import { TimeOfDayGreeting } from "@/components/time-of-day-greeting";
-import { type ActiveSeasonId, getCurrentSeason } from "@/lib/get-active-season";
+import { GreetingSkeleton } from "@/components/features/greeting/greeting-skeleton";
+import { TimeOfDayGreeting } from "@/components/features/greeting/time-of-day-greeting";
+import type { FestivalId } from "@/data/seasons";
+import { getCurrentSeason } from "@/lib/season";
 import { cn } from "@/lib/utils";
 
 type FestivalGreeting = {
@@ -10,7 +11,7 @@ type FestivalGreeting = {
 	gradient: string;
 };
 
-const FESTIVAL_GREETINGS: Partial<Record<ActiveSeasonId, FestivalGreeting>> = {
+const FESTIVAL_GREETINGS: Record<FestivalId, FestivalGreeting> = {
 	holi: {
 		lead: "Happy",
 		highlight: "Holi",
@@ -37,13 +38,17 @@ const FESTIVAL_GREETINGS: Partial<Record<ActiveSeasonId, FestivalGreeting>> = {
 	},
 };
 
-async function Greeting({ className, ...props }: React.ComponentProps<"h2">) {
+async function GreetingContent({
+	className,
+	...props
+}: React.ComponentProps<"h2">) {
 	const season = await getCurrentSeason();
-	const festival = FESTIVAL_GREETINGS[season.id];
 
-	if (!festival) {
+	if (season.kind !== "festival") {
 		return <TimeOfDayGreeting className={className} {...props} />;
 	}
+
+	const festival = FESTIVAL_GREETINGS[season.id];
 
 	return (
 		<h2 className={className} {...props}>
@@ -60,10 +65,10 @@ async function Greeting({ className, ...props }: React.ComponentProps<"h2">) {
 	);
 }
 
-export function Greeter({ ...props }: React.ComponentProps<"h2">) {
+export function Greeting(props: React.ComponentProps<"h2">) {
 	return (
 		<Suspense fallback={<GreetingSkeleton {...props} />}>
-			<Greeting {...props} />
+			<GreetingContent {...props} />
 		</Suspense>
 	);
 }

@@ -2,7 +2,7 @@ import Link from "next/link";
 
 import { BrandContextMenu } from "@/components/brand-context-menu";
 import { CommandMenu } from "@/components/command-menu";
-import { ThemeToggle } from "@/components/theme-toggle";
+import { ThemeToggle } from "@/components/primitive/theme-toggle";
 import { Separator } from "@/components/ui/separator";
 
 const NAV_ITEMS = [

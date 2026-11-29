@@ -1,8 +1,8 @@
 import { Contributions } from "@/components/features/contributions";
+import { FeaturedTrack } from "@/components/features/featured-track";
+import { Greeting } from "@/components/features/greeting";
 import { Hero } from "@/components/features/hero";
 import { SocialLinks } from "@/components/features/social-links";
-import { VinylLyrics } from "@/components/features/vinyl-lyrics";
-import { Greeter } from "@/components/greeter";
 import {
 	Panel,
 	PanelContent,
@@ -18,7 +18,7 @@ export default function Page() {
 			<Contributions />
 			<PanelStripeDivider />
 			<Panel>
-				<PanelTitle render={<Greeter />} />
+				<PanelTitle render={<Greeting />} />
 				<PanelContent>
 					I'm Adi — a self-taught full-stack developer and design engineer,
 					comfortable working across the whole stack, from interface to
@@ -27,7 +27,7 @@ export default function Page() {
 			</Panel>
 			<SocialLinks />
 			<PanelStripeDivider />
-			<VinylLyrics />
+			<FeaturedTrack />
 		</div>
 	);
 }

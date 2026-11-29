@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 
-import { GreetingSkeleton } from "@/components/greeting-skeleton";
+import { GreetingSkeleton } from "@/components/features/greeting/greeting-skeleton";
 
 function getTimeOfDayGreeting(now: Date) {
 	const hour = now.getHours();

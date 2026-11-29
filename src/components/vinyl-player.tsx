@@ -12,20 +12,20 @@ import { useEffect, useRef, useState } from "react";
 import { SpotifyIcon } from "@/components/icons";
 
 type VinylCoverProps = {
-	playing?: boolean;
-	cover: string;
+	isPlaying?: boolean;
+	coverSrc: string;
 	href: string;
-	vinyl?: string;
-	label?: string;
+	vinylSrc?: string;
+	ariaLabel?: string;
 	loading?: "eager" | "lazy";
 };
 
 function VinylCover({
-	playing = true,
-	cover,
+	isPlaying = true,
+	coverSrc,
 	href,
-	vinyl = "/vinyl-record.png",
-	label = "Open song",
+	vinylSrc = "/vinyl-record.png",
+	ariaLabel = "Open song",
 	loading = "eager",
 }: VinylCoverProps) {
 	return (
@@ -35,12 +35,12 @@ function VinylCover({
 			rel="noopener"
 			className="focus-visible:border-ring focus-visible:ring-ring/50 relative block w-fit rounded-xl outline-none focus-visible:ring-3"
 		>
-			<span className="sr-only">{label} (opens in a new tab)</span>
+			<span className="sr-only">{ariaLabel} (opens in a new tab)</span>
 
 			{/* Cover */}
 			<img
 				alt=""
-				src={cover}
+				src={coverSrc}
 				className="relative z-20 size-40 rounded-[inherit] outline-[1px] -outline-offset-1 outline-black/15 brightness-90 select-none sm:size-50 dark:outline-white/15"
 				draggable="false"
 				loading={loading}
@@ -50,13 +50,13 @@ function VinylCover({
 				aria-hidden="true"
 				className="absolute top-0 left-0 z-10 size-40 translate-x-2/3 animate-[spin_6s_linear_infinite] will-change-transform motion-reduce:animate-none sm:size-50"
 				style={{
-					animationPlayState: playing ? "running" : "paused",
+					animationPlayState: isPlaying ? "running" : "paused",
 				}}
 			>
 				{/* Disk */}
 				<img
 					alt=""
-					src={vinyl}
+					src={vinylSrc}
 					className="size-full scale-[1.25] select-none"
 					draggable={false}
 					loading={loading}
@@ -69,7 +69,7 @@ function VinylCover({
 						left: "50%",
 						top: "50%",
 						width: "40%",
-						backgroundImage: `url(${cover})`,
+						backgroundImage: `url(${coverSrc})`,
 					}}
 				/>
 			</div>
@@ -92,13 +92,13 @@ type LyricLine = {
 function useLyricPosition(
 	lines: LyricLine[],
 	duration: number,
-	running: boolean
+	isPlaying: boolean
 ) {
-	const [pos, setPos] = useState({ line: -1, word: -1 });
+	const [activePosition, setActivePosition] = useState({ line: -1, word: -1 });
 	const timeRef = useRef(0); // survives pauses, so playback resumes where it stopped
 
 	useEffect(() => {
-		if (!running || !duration) return;
+		if (!isPlaying || !duration) return;
 
 		let frame = 0;
 		let last = performance.now();
@@ -128,7 +128,7 @@ function useLyricPosition(
 			}
 
 			// same values = no re-render, so React only updates on line/word changes
-			setPos((prev) =>
+			setActivePosition((prev) =>
 				prev.line === line && prev.word === word ? prev : { line, word }
 			);
 			frame = requestAnimationFrame(tick);
@@ -136,31 +136,31 @@ function useLyricPosition(
 
 		frame = requestAnimationFrame(tick);
 		return () => cancelAnimationFrame(frame);
-	}, [running, lines, duration]);
+	}, [isPlaying, lines, duration]);
 
-	return pos;
+	return activePosition;
 }
 
 type VinylLyricsProps = {
 	lines: LyricLine[];
 	loopDelay?: number; // blank seconds after the last line before it restarts
-	playing?: boolean;
+	isPlaying?: boolean;
 };
 
 function VinylLyrics({
 	lines,
 	loopDelay = 1,
-	playing = true,
+	isPlaying = true,
 }: VinylLyricsProps) {
 	const ref = useRef<HTMLElement>(null);
 	const inView = useInView(ref);
 	const pageInView = usePageInView();
 
-	const total = Math.max(0, ...lines.map((l) => l.end)) + loopDelay;
+	const totalDuration = Math.max(0, ...lines.map((l) => l.end)) + loopDelay;
 	const { line, word } = useLyricPosition(
 		lines,
-		total,
-		playing && inView && pageInView
+		totalDuration,
+		isPlaying && inView && pageInView
 	);
 	const active = lines[line];
 
@@ -201,30 +201,33 @@ function VinylLyrics({
 	);
 }
 
-type VinylPlayerProps = {
-	lyrics?: boolean;
+type VinylPlayerProps = VinylCoverProps & {
+	showLyrics?: boolean;
 	lines?: LyricLine[];
 	loopDelay?: number;
-	spotifyLogo?: boolean;
+	showSpotifyBadge?: boolean;
 };
-
 function VinylPlayer({
-	lyrics = true,
+	showLyrics = true,
 	lines,
 	loopDelay,
-	playing = true,
-	spotifyLogo = true,
+	isPlaying = true,
+	showSpotifyBadge = true,
 	...props
-}: VinylCoverProps & VinylPlayerProps) {
+}: VinylPlayerProps) {
 	return (
 		<div className="relative grid max-md:justify-items-center md:grid-cols-2">
 			<div className="translate-x-0 max-md:-translate-x-1/4 max-md:pt-8">
-				<VinylCover playing={playing} {...props} />
+				<VinylCover isPlaying={isPlaying} {...props} />
 			</div>
-			{lyrics && lines && (
-				<VinylLyrics lines={lines} loopDelay={loopDelay} playing={playing} />
+			{showLyrics && lines && (
+				<VinylLyrics
+					lines={lines}
+					loopDelay={loopDelay}
+					isPlaying={isPlaying}
+				/>
 			)}
-			{spotifyLogo && (
+			{showSpotifyBadge && (
 				<SpotifyIcon className="absolute right-0 bottom-0 size-5" />
 			)}
 		</div>

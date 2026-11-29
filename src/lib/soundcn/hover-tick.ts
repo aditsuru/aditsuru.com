@@ -1,4 +1,4 @@
-import type { SoundAsset } from "@/lib/sound-types";
+import type { SoundAsset } from "@/lib/soundcn/sound-types";
 
 export const hoverTickSound: SoundAsset = {
 	name: "hover-tick",
