@@ -22,4 +22,4 @@ export const USER = {
 	],
 };
 
-export const BRAND_ASSETS_URL = cdnUrl("brand/brand-assets-v1.zip");
+export const BRAND_ASSETS_URL = cdnUrl("brand/brand-assets-v2.zip");

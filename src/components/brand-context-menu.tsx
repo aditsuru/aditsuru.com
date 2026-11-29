@@ -31,18 +31,28 @@ function BrandContextMenu() {
 	};
 
 	const handleDownloadAssets = async () => {
-		const response = await fetch(BRAND_ASSETS_URL);
-		const blob = await response.blob();
-		const blobUrl = URL.createObjectURL(blob);
+		try {
+			const response = await fetch(BRAND_ASSETS_URL);
+			if (!response.ok) throw new Error();
 
-		const link = document.createElement("a");
-		link.href = blobUrl;
-		link.download = "aditsuru-brand-assets.zip";
-		document.body.appendChild(link);
-		link.click();
-		link.remove();
+			const blob = await response.blob();
+			const blobUrl = URL.createObjectURL(blob);
 
-		URL.revokeObjectURL(blobUrl);
+			const link = document.createElement("a");
+			link.href = blobUrl;
+			link.download = "aditsuru-brand-assets.zip";
+			document.body.appendChild(link);
+			link.click();
+			link.remove();
+
+			URL.revokeObjectURL(blobUrl);
+		} catch {
+			toast.add({
+				title:
+					"We ran into a snag while preparing the files. Please try again.",
+				type: "error",
+			});
+		}
 	};
 
 	return (
