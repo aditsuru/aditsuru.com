@@ -6,8 +6,8 @@ import {
 	GitHubContributionsFallback,
 } from "@/components/primitive/github-contributions";
 import { USER } from "@/data/user";
-import { type ActiveSeasonId, getCurrentSeason } from "@/lib/get-active-season";
 import { getCachedContributions } from "@/lib/get-cached-contributions";
+import { type ActiveSeasonId, getCurrentSeason } from "@/lib/season";
 
 const GITHUB_USERNAME = USER.handle;
 const GITHUB_PROFILE_URL = `https://github.com/${GITHUB_USERNAME}`;

@@ -3,7 +3,7 @@ import type {
 	VinylCoverProps,
 	VinylLyricsProps,
 } from "@/components/vinyl-player";
-import type { SeasonId } from "@/data/season-calendar";
+import type { FestivalId } from "@/data/seasons";
 
 const defaultLines: LyricLine[] = [
 	{
@@ -476,50 +476,50 @@ const halloweenLines: LyricLine[] = [
 	},
 ];
 
-type TrackItem = Pick<
+export type Track = Pick<
 	VinylCoverProps & VinylLyricsProps,
-	"cover" | "href" | "label" | "lines"
+	"coverSrc" | "href" | "ariaLabel" | "lines"
 >;
 
-type Track = {
-	default: TrackItem;
-} & Partial<Record<SeasonId, TrackItem>>;
+export type SeasonalTracks = {
+	default: Track;
+} & Partial<Record<FestivalId, Track>>;
 
-export const track: Track = {
+export const SEASONAL_TRACKS: SeasonalTracks = {
 	default: {
-		cover:
+		coverSrc:
 			"https://thumb.wikimedia.org/wikipedia/en/thumb/e/ec/The_Neighbourhood_-_The_Neighbourhood.jpg/250px-The_Neighbourhood_-_The_Neighbourhood.jpg",
 		href: "https://open.spotify.com/track/2xql0pid3EUwW38AsywxhV?si=bcedd84155b74cdb",
 		lines: defaultLines,
-		label: "Open Reflections by The Neighbourhood on Spotify",
+		ariaLabel: "Open Reflections by The Neighbourhood on Spotify",
 	},
 	diwali: {
-		cover:
+		coverSrc:
 			"https://thumb.wikimedia.org/wikipedia/en/thumb/3/3c/Kesariya_song_cover.jpg/250px-Kesariya_song_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
 		href: "https://open.spotify.com/track/6VBhH7CyP56BXjp8VsDFPZ?si=5effb5e131c54604",
 		lines: diwaliLines,
-		label: "Open Kesariya by Arijit Singh on Spotify",
+		ariaLabel: "Open Kesariya by Arijit Singh on Spotify",
 	},
 	christmas: {
-		cover:
+		coverSrc:
 			"https://thumb.wikimedia.org/wikipedia/en/thumb/b/b8/Sia_Snowman_Remix.jpeg/250px-Sia_Snowman_Remix.jpeg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
 		href: "https://open.spotify.com/track/7uoFMmxln0GPXQ0AcCBXRq?si=ec14f05660e44f31",
 		lines: christmasLines,
-		label: "Open Snowman by Sia on Spotify",
+		ariaLabel: "Open Snowman by Sia on Spotify",
 	},
 	holi: {
-		cover:
+		coverSrc:
 			"https://thumb.wikimedia.org/wikipedia/en/thumb/1/1d/Yeh_Jawaani_Hai_Deewani_Soundtrack.jpg/250px-Yeh_Jawaani_Hai_Deewani_Soundtrack.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
 		lines: holiLines,
 		href: "https://open.spotify.com/track/18e3XXYCv4Tx8uUl1mP3CN?si=2e4a04f886564606",
-		label:
+		ariaLabel:
 			"Open Balam Pichkari by Vishal Dadlani and Shalmali Kholgade on Spotify",
 	},
 	halloween: {
-		cover:
+		coverSrc:
 			"https://upload.wikimedia.org/wikipedia/en/9/9c/Thriller25.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled&_=20260505142808",
 		lines: halloweenLines,
 		href: "https://open.spotify.com/track/5T7ywazdGIydr6JCW6t02j?si=02a59e6a70334831",
-		label: "Open Thriller by Michael Jackson on Spotify",
+		ariaLabel: "Open Thriller by Michael Jackson on Spotify",
 	},
 };

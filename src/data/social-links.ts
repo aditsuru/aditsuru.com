@@ -30,13 +30,13 @@ export const SOCIAL = {
 		href: "https://instagram.com/aditsuru",
 		Icon: InstagramIcon,
 	},
-};
+} satisfies Record<string, SocialLink>;
 
-export const SOCIAL_LINKS: SocialLinks[] = Object.values(SOCIAL);
+export const SOCIAL_LINKS: SocialLink[] = Object.values(SOCIAL);
 
-type SocialLinks = {
+export type SocialLink = {
 	title: string;
 	handle: string;
 	href: string;
-	Icon: (props: React.SVGProps<SVGSVGElement>) => React.JSX.Element;
+	Icon: React.ComponentType<React.SVGProps<SVGSVGElement>>;
 };

@@ -1,26 +1,19 @@
 import { cacheLife } from "next/cache";
 import {
+	type FestivalId,
 	type MonthDay,
 	SEASONS,
+	type Season,
 	type SeasonId,
-	type SeasonKind,
 	type SeasonWindow,
-	SITE_TIME_ZONE,
-} from "@/data/season-calendar";
+} from "@/data/seasons";
+import { SITE_TIME_ZONE } from "@/data/site";
 
 const MS_PER_DAY = 86_400_000;
 const NO_PEAK_DISTANCE = Number.MAX_SAFE_INTEGER;
 
-type ConfiguredSeason = (typeof SEASONS)[number];
-
 /** "default" means no season or festival is active. */
 export type ActiveSeasonId = SeasonId | "default";
-
-export type ActiveSeason = {
-	id: ActiveSeasonId;
-	label: string;
-	kind: SeasonKind | "default";
-};
 
 export type GetActiveSeasonOptions = {
 	/** Moment to evaluate. Defaults to now. */
@@ -130,8 +123,17 @@ function matchWindow(window: SeasonWindow, today: CalendarDate) {
 	}
 }
 
-function toActiveSeason({ id, label, kind }: ConfiguredSeason): ActiveSeason {
-	return { id, label, kind };
+export type ActiveSeason =
+	| { id: "default"; label: "Default"; kind: "default" }
+	| { id: FestivalId; label: string; kind: "festival" }
+	| { id: Exclude<SeasonId, FestivalId>; label: string; kind: "season" };
+
+function toActiveSeason(season: Season): ActiveSeason {
+	if (season.kind === "festival") {
+		return { id: season.id, label: season.label, kind: season.kind };
+	}
+
+	return { id: season.id, label: season.label, kind: season.kind };
 }
 
 /**
@@ -199,6 +201,6 @@ export async function getCurrentSeason(
 
 	return getActiveSeason({
 		...options,
-		now: new Date(),
+		now,
 	});
 }

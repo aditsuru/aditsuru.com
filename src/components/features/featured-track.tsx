@@ -5,30 +5,32 @@ import {
 	HandwrittenNote,
 } from "@/components/primitive/handwritten-note";
 import { VinylPlayer } from "@/components/vinyl-player";
-import { track } from "@/data/vinyl-lyrics";
-import { getCurrentSeason } from "@/lib/get-active-season";
+import { SEASONAL_TRACKS } from "@/data/seasonal-tracks";
+import { getCurrentSeason } from "@/lib/season";
 
-async function VinylLyricsBase() {
-	const { id } = await getCurrentSeason();
+async function FeaturedTrackContent() {
+	const season = await getCurrentSeason();
 
 	const activeTrack =
-		track[id] && id !== "summer" && id !== "winter" ? track[id] : track.default;
+		season.kind === "festival"
+			? (SEASONAL_TRACKS[season.id] ?? SEASONAL_TRACKS.default)
+			: SEASONAL_TRACKS.default;
 
 	return <VinylPlayer {...activeTrack} />;
 }
 
-function VinylLyricsSkeleton() {
+function FeaturedTrackSkeleton() {
 	return (
 		<div className="animate-shimmer via-foreground/10 h-50 bg-linear-to-r from-transparent to-transparent" />
 	);
 }
 
-function VinylLyrics() {
+function FeaturedTrack() {
 	return (
 		<Panel className="relative">
 			<PanelContent className="overflow-x-clip py-4">
-				<Suspense fallback={<VinylLyricsSkeleton />}>
-					<VinylLyricsBase />
+				<Suspense fallback={<FeaturedTrackSkeleton />}>
+					<FeaturedTrackContent />
 				</Suspense>
 			</PanelContent>
 
@@ -40,4 +42,4 @@ function VinylLyrics() {
 	);
 }
 
-export { VinylLyrics };
+export { FeaturedTrack };
