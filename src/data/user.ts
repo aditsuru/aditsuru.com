@@ -3,19 +3,19 @@ export const USER = {
 	email: "me@aditsuru.com",
 	timeZone: "Asia/Kolkata",
 	handle: "aditsuru",
-	displayPfps: [
-		{
-			src: "https://avatars.githubusercontent.com/u/193064835?v=4",
-			alt: "Github pfp",
-		},
+	avatars: [
 		{
 			src: "/adi.png",
-			alt: "Ghibli PFP",
+			alt: "Ghibli Profile Picture",
+		},
+		{
+			src: "https://avatars.githubusercontent.com/u/193064835?v=4",
+			alt: "Github Profile Picture",
 		},
 	],
 	flipSentences: [
-		"I make things on the internet.",
 		"Design Engineer.",
+		"I make things on the internet.",
 		"Curious about how things work.",
 		"A little too picky about spacing.",
 	],

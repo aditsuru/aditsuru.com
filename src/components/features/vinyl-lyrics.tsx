@@ -1,9 +1,9 @@
 import { Suspense } from "react";
+import { Panel, PanelContent } from "@/components/layout/panel";
 import {
 	HandwrittenArrow,
 	HandwrittenNote,
-} from "@/components/handwritten-note";
-import { Panel, PanelContent } from "@/components/layout/panel";
+} from "@/components/primitive/handwritten-note";
 import { VinylPlayer } from "@/components/vinyl-player";
 import { track } from "@/data/vinyl-lyrics";
 import { getCurrentSeason } from "@/lib/get-active-season";

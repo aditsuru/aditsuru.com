@@ -1,13 +1,13 @@
 "use client";
 
-import { FlipSentences } from "@/components/flip-sentences";
-import {
-	HandwrittenArrow,
-	HandwrittenNote,
-} from "@/components/handwritten-note";
 import { VerifiedIcon } from "@/components/icons";
 import { ImageCycler, ImageCyclerItem } from "@/components/image-cycler";
 import { Panel } from "@/components/layout/panel";
+import { FlipSentences } from "@/components/primitive/flip-sentences";
+import {
+	HandwrittenArrow,
+	HandwrittenNote,
+} from "@/components/primitive/handwritten-note";
 import { SpotlightLogo } from "@/components/spotlight-logo";
 import { USER } from "@/data/user";
 import { useSound } from "@/hooks/soundcn/use-sound";
@@ -36,7 +36,7 @@ function Hero() {
 					transition="morph"
 					onIndexChange={() => playTick()}
 				>
-					{USER.displayPfps.map((item) => (
+					{USER.avatars.map((item) => (
 						<ImageCyclerItem
 							key={item.alt}
 							src={item.src}

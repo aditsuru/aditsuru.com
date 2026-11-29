@@ -1,10 +1,10 @@
 import { MailIcon } from "lucide-react";
+import { Panel, PanelContent } from "@/components/layout/panel";
+import { CopyButton } from "@/components/primitive/copy-button";
 import {
 	HandwrittenArrow,
 	HandwrittenNote,
-} from "@/components/handwritten-note";
-import { Panel, PanelContent } from "@/components/layout/panel";
-import { CopyButton } from "@/components/primitive/copy-button";
+} from "@/components/primitive/handwritten-note";
 import { Button } from "@/components/ui/button";
 import { SOCIAL_LINKS } from "@/data/social-links";
 import { USER } from "@/data/user";
