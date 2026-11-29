@@ -6,6 +6,7 @@ import {
 } from "@/components/primitive/handwritten-note";
 import { VinylPlayer } from "@/components/vinyl-player";
 import { SEASONAL_TRACKS } from "@/data/seasonal-tracks";
+import { cdnUrl } from "@/lib/cdn";
 import { getCurrentSeason } from "@/lib/season";
 
 async function FeaturedTrackContent() {
@@ -16,7 +17,12 @@ async function FeaturedTrackContent() {
 			? (SEASONAL_TRACKS[season.id] ?? SEASONAL_TRACKS.default)
 			: SEASONAL_TRACKS.default;
 
-	return <VinylPlayer {...activeTrack} />;
+	return (
+		<VinylPlayer
+			{...activeTrack}
+			vinylSrc={cdnUrl("/media/vinyl-record-v1.webp")}
+		/>
+	);
 }
 
 function FeaturedTrackSkeleton() {

@@ -30,13 +30,19 @@ function BrandContextMenu() {
 		}
 	};
 
-	const handleDownloadAssets = () => {
+	const handleDownloadAssets = async () => {
+		const response = await fetch(BRAND_ASSETS_URL);
+		const blob = await response.blob();
+		const blobUrl = URL.createObjectURL(blob);
+
 		const link = document.createElement("a");
-		link.href = BRAND_ASSETS_URL;
+		link.href = blobUrl;
 		link.download = "aditsuru-brand-assets.zip";
 		document.body.appendChild(link);
 		link.click();
 		link.remove();
+
+		URL.revokeObjectURL(blobUrl);
 	};
 
 	return (

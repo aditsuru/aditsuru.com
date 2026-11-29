@@ -1,10 +1,12 @@
+import { cdnUrl } from "@/lib/cdn";
+
 export const USER = {
 	displayName: "Aditya Chandra",
 	email: "me@aditsuru.com",
 	handle: "aditsuru",
 	avatars: [
 		{
-			src: "/adi.png",
+			src: cdnUrl("avatar/adi-v1.webp"),
 			alt: "Ghibli Profile Picture",
 		},
 		{
@@ -20,4 +22,4 @@ export const USER = {
 	],
 };
 
-export const BRAND_ASSETS_URL = "/brand-assets.zip";
+export const BRAND_ASSETS_URL = cdnUrl("brand/brand-assets-v1.zip");
