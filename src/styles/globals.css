@@ -430,7 +430,7 @@
 }
 
 @utility type-2 {
-	@apply text-[0.8rem] leading-[1.6] font-medium tracking-wide text-pretty;
+	@apply text-[0.95rem] leading-[1.6] font-medium tracking-wide text-pretty;
 }
 
 @utility type-3 {
