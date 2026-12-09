@@ -3,6 +3,7 @@ import { FeaturedTrack } from "@/components/features/featured-track";
 import { Greeting } from "@/components/features/greeting";
 import { Hero } from "@/components/features/hero";
 import { SocialLinks } from "@/components/features/social-links";
+import { Stack } from "@/components/features/stack";
 import {
 	Panel,
 	PanelContent,
@@ -28,6 +29,8 @@ export default function Page() {
 			<SocialLinks />
 			<PanelStripeDivider />
 			<FeaturedTrack />
+			<PanelStripeDivider />
+			<Stack />
 		</div>
 	);
 }
