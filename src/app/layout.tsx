@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Caveat, DM_Sans, Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
+import "@/styles/globals.css";
 import { Providers } from "@/app/providers";
 import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
@@ -151,11 +151,7 @@ export default function RootLayout({
 				<Providers>
 					<div className="relative isolate flex min-h-dvh flex-col">
 						<Navbar />
-						<main className="flex flex-1 flex-col overflow-x-clip px-2">
-							<div className="border-line mx-auto flex w-full flex-1 flex-col border-x md:max-w-3xl">
-								{children}
-							</div>
-						</main>
+						{children}
 						<Footer />
 					</div>
 				</Providers>

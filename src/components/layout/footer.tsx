@@ -30,7 +30,7 @@ export function Footer() {
 	return (
 		<footer className="screen-line-bottom max-w-screen overflow-x-clip px-2">
 			<div className="border-x-line mx-auto border-x group-has-data-[slot=layout-wide]/layout:container md:max-w-3xl">
-				<div className="screen-line-top screen-line-bottom before:z-1">
+				<div className="screen-line-bottom before:z-1">
 					<div className="stripe-divider h-12" />
 				</div>
 
