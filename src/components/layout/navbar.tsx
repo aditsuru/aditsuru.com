@@ -9,7 +9,7 @@ const NAV_ITEMS = [
 	{ title: "Components", href: "/components" },
 	{ title: "Blog", href: "/blog" },
 	{ title: "Projects", href: "/projects" },
-	{ title: "Favorites", href: "/favorites" },
+	{ title: "Picks", href: "/picks" },
 ] as const;
 
 function NavDivider() {

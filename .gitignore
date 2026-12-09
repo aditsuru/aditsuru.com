@@ -44,6 +44,8 @@ next-env.d.ts
 # Media
 *.mp4
 *.jpg
+*.webp
+*.png
 *.jpeg
 *.mp3
 *.zip

@@ -500,6 +500,18 @@
 	@apply underline decoration-current/30 decoration-1 underline-offset-3 transition-colors hover:decoration-current;
 }
 
+@utility screen-line-top-none {
+	&:before {
+		content: none;
+	}
+}
+
+@utility screen-line-bottom-none {
+	&:after {
+		content: none;
+	}
+}
+
 /* Shimmer */
 
 @theme inline {

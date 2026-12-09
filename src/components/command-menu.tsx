@@ -4,8 +4,8 @@ import {
 	BookOpenTextIcon,
 	BoxIcon,
 	BriefcaseIcon,
+	ClapperboardIcon,
 	GraduationCapIcon,
-	HeartIcon,
 	LayersIcon,
 	MonitorIcon,
 	MoonIcon,
@@ -38,7 +38,7 @@ const PAGES = [
 	{ title: "Components", href: "/components", Icon: ReactIcon },
 	{ title: "Blog", href: "/blog", Icon: BookOpenTextIcon },
 	{ title: "Projects", href: "/projects", Icon: BoxIcon },
-	{ title: "Favorites", href: "/favorites", Icon: HeartIcon },
+	{ title: "Picks", href: "/picks", Icon: ClapperboardIcon },
 ];
 
 const SECTIONS = [
