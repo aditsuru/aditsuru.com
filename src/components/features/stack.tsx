@@ -12,8 +12,11 @@ function Stack() {
 							className="border-line col-span-2 grid grid-cols-subgrid not-last:border-b"
 							key={list.category}
 						>
-							<h3 className="border-line type-2 flex items-center gap-2 border-r py-8 pr-6 pl-4">
-								<span aria-hidden="true" className="text-muted-foreground">
+							<h3 className="border-line type-2 flex items-center gap-2 border-r py-8 pr-4 pl-4 md:pr-6">
+								<span
+									aria-hidden="true"
+									className="text-muted-foreground max-md:hidden"
+								>
 									{String(index + 1).padStart(2, "0")}
 								</span>
 								{list.category}
