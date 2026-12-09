@@ -7,6 +7,7 @@ import {
 	GeminiIcon,
 	GitHubIcon,
 	GitIcon,
+	GraphQLIcon,
 	GSAPIcon,
 	JsIcon,
 	MongoDBIcon,
@@ -100,6 +101,7 @@ export const stack: StackCategory[] = [
 				href: "https://www.mongodb.com",
 			},
 			{ label: "Redis", Icon: RedisIcon, href: "https://redis.io" },
+			{ label: "GraphQL", Icon: GraphQLIcon, href: "https://graphql.org" },
 		],
 	},
 	{
