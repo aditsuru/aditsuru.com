@@ -1,16 +1,8 @@
-import Link from "next/link";
-
 import { BrandContextMenu } from "@/components/brand-context-menu";
 import { CommandMenu } from "@/components/command-menu";
+import { NavLinks } from "@/components/nav-links";
 import { ThemeToggle } from "@/components/primitive/theme-toggle";
 import { Separator } from "@/components/ui/separator";
-
-const NAV_ITEMS = [
-	{ title: "Components", href: "/components" },
-	{ title: "Blog", href: "/blog" },
-	{ title: "Projects", href: "/projects" },
-	{ title: "Picks", href: "/picks" },
-] as const;
 
 function NavDivider() {
 	return (
@@ -29,21 +21,7 @@ function Navbar() {
 			<div className="border-line mx-auto flex h-12 items-center justify-between border-x px-5 md:max-w-3xl">
 				<BrandContextMenu />
 				<div className="flex items-center gap-2.5">
-					<nav
-						aria-label="Main navigation"
-						className="flex items-center gap-4 px-1.5 max-sm:hidden"
-					>
-						{NAV_ITEMS.map(({ title, href }) => (
-							<Link
-								key={href}
-								href={href}
-								className="text-muted-foreground hover:text-foreground text-sm font-medium transition-colors"
-							>
-								{title}
-							</Link>
-						))}
-					</nav>
-
+					<NavLinks />
 					<NavDivider />
 					<CommandMenu />
 					<NavDivider />
