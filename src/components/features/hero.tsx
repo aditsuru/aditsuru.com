@@ -64,7 +64,9 @@ function Hero() {
 			</Panel>
 			<HandwrittenNote className="bottom-1/2 left-full z-20 ml-4 hidden w-30 flex-col items-start lg:flex">
 				<HandwrittenArrow className="size-8 -translate-x-3 -scale-x-100 rotate-180" />
-				<span className="-translate-y-1 -rotate-6">move your cursor</span>
+				<span className="-translate-y-1 -rotate-6">
+					{"move your cursor\nclick for a sound"}
+				</span>
 			</HandwrittenNote>
 		</div>
 	);

@@ -115,7 +115,7 @@ function PicksItem({
 				src={imageSrc}
 				alt={imageAlt ?? title}
 				loading="lazy"
-				className="h-full w-full rounded-[inherit] object-cover object-center outline-[1px] -outline-offset-1 outline-black/15 transition-transform duration-300 ease-out select-none group-hover:scale-105 motion-reduce:transition-none dark:outline-white/15"
+				className="pointer-events-none h-full w-full rounded-[inherit] object-cover object-center outline-[1px] -outline-offset-1 outline-black/15 transition-transform duration-300 ease-out select-none group-hover:scale-105 motion-reduce:transition-none dark:outline-white/15"
 				draggable={false}
 			/>
 
