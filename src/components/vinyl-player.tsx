@@ -41,7 +41,7 @@ function VinylCover({
 			<img
 				alt=""
 				src={coverSrc}
-				className="relative z-20 size-40 rounded-[inherit] outline-[1px] -outline-offset-1 outline-black/15 brightness-90 select-none sm:size-50 dark:outline-white/15"
+				className="pointer-events-none relative z-20 size-40 rounded-[inherit] outline-[1px] -outline-offset-1 outline-black/15 brightness-90 select-none sm:size-50 dark:outline-white/15"
 				draggable="false"
 				loading={loading}
 			/>
@@ -57,7 +57,7 @@ function VinylCover({
 				<img
 					alt=""
 					src={vinylSrc}
-					className="size-full scale-[1.25] select-none"
+					className="pointer-events-none size-full scale-[1.25] select-none"
 					draggable={false}
 					loading={loading}
 				/>

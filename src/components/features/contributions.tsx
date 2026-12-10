@@ -20,21 +20,23 @@ const LEVEL_0 =
 const SEASON_THEMES = {
 	default: "",
 
-	winter: [
-		LEVEL_0,
-		'**:data-[level="1"]:fill-[#b6e3ff] dark:**:data-[level="1"]:fill-[#0c2d6b]',
-		'**:data-[level="2"]:fill-[#54aeff] dark:**:data-[level="2"]:fill-[#1158c7]',
-		'**:data-[level="3"]:fill-[#0969da] dark:**:data-[level="3"]:fill-[#58a6ff]',
-		'**:data-[level="4"]:fill-[#0a3069] dark:**:data-[level="4"]:fill-[#cae8ff]',
-	],
+	// temporarily remove winter and summer themes
 
-	summer: [
-		LEVEL_0,
-		'**:data-[level="1"]:fill-[#b2f0e0] dark:**:data-[level="1"]:fill-[#05332e]',
-		'**:data-[level="2"]:fill-[#5fd3bc] dark:**:data-[level="2"]:fill-[#0f6b60]',
-		'**:data-[level="3"]:fill-[#1a9e8f] dark:**:data-[level="3"]:fill-[#1fa595]',
-		'**:data-[level="4"]:fill-[#0b5d56] dark:**:data-[level="4"]:fill-[#5eead4]',
-	],
+	// winter: [
+	// 	LEVEL_0,
+	// 	'**:data-[level="1"]:fill-[#b6e3ff] dark:**:data-[level="1"]:fill-[#0c2d6b]',
+	// 	'**:data-[level="2"]:fill-[#54aeff] dark:**:data-[level="2"]:fill-[#1158c7]',
+	// 	'**:data-[level="3"]:fill-[#0969da] dark:**:data-[level="3"]:fill-[#58a6ff]',
+	// 	'**:data-[level="4"]:fill-[#0a3069] dark:**:data-[level="4"]:fill-[#cae8ff]',
+	// ],
+
+	// summer: [
+	// 	LEVEL_0,
+	// 	'**:data-[level="1"]:fill-[#b2f0e0] dark:**:data-[level="1"]:fill-[#05332e]',
+	// 	'**:data-[level="2"]:fill-[#5fd3bc] dark:**:data-[level="2"]:fill-[#0f6b60]',
+	// 	'**:data-[level="3"]:fill-[#1a9e8f] dark:**:data-[level="3"]:fill-[#1fa595]',
+	// 	'**:data-[level="4"]:fill-[#0b5d56] dark:**:data-[level="4"]:fill-[#5eead4]',
+	// ],
 
 	holi: [
 		LEVEL_0,
@@ -67,7 +69,8 @@ const SEASON_THEMES = {
 		'**:data-[level="3"]:fill-[#f68c41] dark:**:data-[level="3"]:fill-[#984b10]',
 		'**:data-[level="4"]:fill-[#1f2328] dark:**:data-[level="4"]:fill-[#e3d04f]',
 	],
-} satisfies Record<ActiveSeasonId, string | string[]>; // fails to compile if a season is missing
+} satisfies Partial<Record<ActiveSeasonId, string | string[]>>; // fails to compile if a season is missing
+// temporarily added Partial<> to remove seasons
 
 const contributionsTheme = cva("", {
 	variants: { season: SEASON_THEMES },
@@ -78,6 +81,12 @@ async function Contributions() {
 	const contributions = getCachedContributions(GITHUB_USERNAME);
 	const season = await getCurrentSeason();
 
+	// temporarily fall back to default for seasons
+	const className =
+		season.kind === "festival"
+			? contributionsTheme({ season: season.id })
+			: contributionsTheme({ season: "default" });
+
 	return (
 		<Panel>
 			<PanelContent>
@@ -85,7 +94,7 @@ async function Contributions() {
 					<GitHubContributions
 						contributions={contributions}
 						githubProfileUrl={GITHUB_PROFILE_URL}
-						className={contributionsTheme({ season: season.id })}
+						className={className}
 					/>
 				</Suspense>
 			</PanelContent>
