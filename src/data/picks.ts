@@ -1,9 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import {
-	ClapperboardIcon,
-	Gamepad2Icon,
-	TvMinimalPlayIcon,
-} from "lucide-react";
+import { ClapperboardIcon, Gamepad2Icon, TvIcon } from "lucide-react";
 import { cdnUrl } from "@/lib/cdn";
 
 export type PickEntry = {
@@ -51,13 +47,18 @@ export const picks: PickCollectionData[] = [
 		],
 	},
 	{
-		title: "Anime",
-		icon: TvMinimalPlayIcon,
+		title: "Animation",
+		icon: TvIcon,
 		items: [
 			{
 				title: "Cyberpunk: Edgerunners",
 				imageSrc: cdnUrl("/posters/cyberpunk-v1.webp"),
 				imdbId: "tt12590266",
+			},
+			{
+				title: "Spider-Man: Across the Spider-Verse",
+				imageSrc: cdnUrl("/posters/across-the-spider-verse-v1.webp"),
+				imdbId: "tt9362722",
 			},
 			{
 				title: "Arcane",
