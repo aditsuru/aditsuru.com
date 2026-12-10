@@ -6,13 +6,13 @@ function Stack() {
 		<Panel>
 			<PanelTitle render={<h2>Stack</h2>} />
 			<PanelContent className="p-0">
-				<ul className="grid grid-cols-[auto_1fr]">
+				<ul className="grid grid-cols-[1fr_2fr] md:grid-cols-[auto_1fr]">
 					{stack.map((list, index) => (
 						<li
 							className="border-line col-span-2 grid grid-cols-subgrid not-last:border-b"
 							key={list.category}
 						>
-							<h3 className="border-line type-2 flex items-center gap-2 border-r py-8 pr-6 pl-4">
+							<h3 className="border-line type-2 flex gap-1 border-r py-8 pr-4 pl-4 text-wrap max-md:flex-col md:items-center md:gap-2 md:pr-6">
 								<span aria-hidden="true" className="text-muted-foreground">
 									{String(index + 1).padStart(2, "0")}
 								</span>

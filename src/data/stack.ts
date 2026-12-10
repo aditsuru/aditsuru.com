@@ -2,6 +2,7 @@ import {
 	BaseUIIcon,
 	BunIcon,
 	ClaudeIcon,
+	CloudflareIcon,
 	DockerIcon,
 	FigmaIcon,
 	GeminiIcon,
@@ -122,6 +123,11 @@ export const stack: StackCategory[] = [
 				href: "https://www.docker.com",
 			},
 			{ label: "Vercel", Icon: VercelIcon, href: "https://vercel.com" },
+			{
+				label: "Cloudflare",
+				Icon: CloudflareIcon,
+				href: "https://www.cloudflare.com",
+			},
 		],
 	},
 	{

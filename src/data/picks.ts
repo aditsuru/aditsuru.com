@@ -30,7 +30,7 @@ export const picks: PickCollectionData[] = [
 			},
 			{
 				title: "Oppenheimer",
-				imageSrc: cdnUrl("/posters/oppenheimer-v1.webp"),
+				imageSrc: cdnUrl("/posters/oppenheimer-v2.webp"),
 				imdbId: "tt15398776",
 			},
 			{
