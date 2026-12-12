@@ -21,28 +21,23 @@ export const picks: PickCollectionData[] = [
 		items: [
 			{
 				title: "Interstellar",
-				imageSrc: cdnUrl("/posters/interstellar-v1.webp"),
+				imageSrc: cdnUrl("/posters/interstellar-v2.webp"),
 				imdbId: "tt0816692",
 			},
 			{
 				title: "Oppenheimer",
-				imageSrc: cdnUrl("/posters/oppenheimer-v2.webp"),
+				imageSrc: cdnUrl("/posters/oppenheimer-v3.webp"),
 				imdbId: "tt15398776",
 			},
 			{
 				title: "Inception",
-				imageSrc: cdnUrl("/posters/inception-v1.webp"),
+				imageSrc: cdnUrl("/posters/inception-v3.webp"),
 				imdbId: "tt1375666",
 			},
 			{
 				title: "The Social Network",
 				imageSrc: cdnUrl("/posters/the-social-network-v1.webp"),
 				imdbId: "tt1285016",
-			},
-			{
-				title: "Obsession",
-				imageSrc: cdnUrl("/posters/obsession-v1.webp"),
-				imdbId: "tt37287335",
 			},
 		],
 	},
@@ -62,23 +57,23 @@ export const picks: PickCollectionData[] = [
 			},
 			{
 				title: "Arcane",
-				imageSrc: cdnUrl("/posters/arcane-v1.webp"),
+				imageSrc: cdnUrl("/posters/arcane-v2.webp"),
 				imdbId: "tt11126994",
+			},
+			{
+				title: "Chainsaw Man",
+				imageSrc: cdnUrl("/posters/chainsaw-man-v2.webp"),
+				imdbId: "tt13616990",
+			},
+			{
+				title: "Jujutsu Kaisen",
+				imageSrc: cdnUrl("/posters/jujutsu-kaisen-v2.webp"),
+				imdbId: "tt12343534",
 			},
 			{
 				title: "Takopi's Original Sin",
 				imageSrc: cdnUrl("/posters/takopis-original-sin-v1.webp"),
 				imdbId: "tt36988358",
-			},
-			{
-				title: "Jujutsu Kaisen",
-				imageSrc: cdnUrl("/posters/jujutsu-kaisen-v1.webp"),
-				imdbId: "tt12343534",
-			},
-			{
-				title: "Chainsaw Man",
-				imageSrc: cdnUrl("/posters/chainsaw-man-v1.webp"),
-				imdbId: "tt13616990",
 			},
 			{
 				title: "Frieren: Beyond Journey's End",
@@ -108,7 +103,7 @@ export const picks: PickCollectionData[] = [
 			},
 			{
 				title: "The Last of Us",
-				imageSrc: cdnUrl("/posters/the-last-of-us-v1.webp"),
+				imageSrc: cdnUrl("/posters/the-last-of-us-v2.webp"),
 				imdbId: "tt6298000",
 			},
 			{
