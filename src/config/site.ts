@@ -7,3 +7,7 @@ export const LICENSE = {
 };
 
 export const SITE_TIME_ZONE = "Asia/Kolkata";
+
+export const UTM_PARAMS = {
+	utm_source: "aditsuru.com",
+};

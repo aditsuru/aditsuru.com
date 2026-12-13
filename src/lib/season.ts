@@ -1,4 +1,5 @@
 import { cacheLife } from "next/cache";
+import { SITE_TIME_ZONE } from "@/config/site";
 import {
 	type FestivalId,
 	type MonthDay,
@@ -7,7 +8,6 @@ import {
 	type SeasonId,
 	type SeasonWindow,
 } from "@/data/seasons";
-import { SITE_TIME_ZONE } from "@/data/site";
 
 const MS_PER_DAY = 86_400_000;
 const NO_PEAK_DISTANCE = Number.MAX_SAFE_INTEGER;
