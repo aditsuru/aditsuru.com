@@ -1,5 +1,6 @@
 import { About } from "@/components/features/about";
 import { Contributions } from "@/components/features/contributions";
+import { Experiences } from "@/components/features/experiences";
 import { FeaturedTrack } from "@/components/features/featured-track";
 import { Hero } from "@/components/features/hero";
 import { SocialLinks } from "@/components/features/social-links";
@@ -19,6 +20,8 @@ export default function Page() {
 			<FeaturedTrack />
 			<PanelStripeDivider />
 			<Stack />
+			<PanelStripeDivider />
+			<Experiences />
 		</div>
 	);
 }
