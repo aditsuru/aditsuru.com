@@ -563,3 +563,8 @@
 .dark .inline-icon-invert {
 	filter: none;
 }
+
+/* Image outline */
+@utility outline-subtle {
+	@apply outline-[1px] -outline-offset-1 outline-black/15 motion-reduce:transition-none dark:outline-white/15;
+}

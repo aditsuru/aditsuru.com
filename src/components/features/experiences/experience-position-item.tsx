@@ -129,7 +129,10 @@ export function ExperiencePositionItem({
 	);
 }
 
-async function formatDuration(start: string, end?: string): Promise<string> {
+export async function formatDuration(
+	start: string,
+	end?: string
+): Promise<string> {
 	const startHasMonth = start.includes(".");
 	const endHasMonth = end ? end.includes(".") : true;
 
