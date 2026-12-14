@@ -1,4 +1,5 @@
 import { cdnUrl } from "@/lib/cdn";
+import { emoji } from "@/lib/emoji";
 
 export const USER = {
 	displayName: "Aditya Chandra",
@@ -22,9 +23,9 @@ export const USER = {
 	],
 	about: `- Alright, let's do this one last time—I'm Adi, a **Design Engineer** who is still figuring things out, and I do that by building along the way.
 - For the past few years, I've been designing websites, writing full-stack code, and obsessing over animations.
-- Always pushing my frontend craft further, writing clean, dependable code, and open to freelance projects.
+- I've always been pushing my frontend skills further, writing clean and dependable code! Open to freelance projects.
   
-And I’m pretty sure you know the rest—if not, keep scrolling! [spidey-icon]`,
+And I'm pretty ${emoji("spidey-eyes")} sure you know the rest—if not, keep scrolling!`,
 };
 
 export const BRAND_ASSETS_URL = cdnUrl("brand/brand-assets-v2.zip");
