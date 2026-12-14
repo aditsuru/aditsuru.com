@@ -1,10 +1,23 @@
-import { Panel, PanelContent, PanelTitle } from "@/components/layout/panel";
+import {
+	Panel,
+	PanelContent,
+	PanelHeader,
+	PanelTitle,
+} from "@/components/layout/panel";
+import { PanelTitleCopy } from "@/components/layout/panel-title-copy";
 import { stack } from "@/data/stack";
+
+const ID = "stack";
 
 function Stack() {
 	return (
-		<Panel>
-			<PanelTitle render={<h2>Stack</h2>} />
+		<Panel id={ID}>
+			<PanelHeader>
+				<PanelTitle>
+					Stack
+					<PanelTitleCopy id={ID} />
+				</PanelTitle>
+			</PanelHeader>
 			<PanelContent className="p-0">
 				<ul className="grid grid-cols-[1fr_2fr] md:grid-cols-[auto_1fr]">
 					{stack.map((list, index) => (

@@ -396,6 +396,11 @@
 		@apply bg-selection text-selection-foreground;
 	}
 
+	html {
+		scroll-behavior: smooth;
+		scroll-padding-top: 80px;
+	}
+
 	body {
 		@apply bg-background tabular-nums text-foreground antialiased;
 		font-synthesis-weight: none;
@@ -557,4 +562,9 @@
 
 .dark .inline-icon-invert {
 	filter: none;
+}
+
+/* Image outline */
+@utility outline-subtle {
+	@apply outline-[1px] -outline-offset-1 outline-black/15 motion-reduce:transition-none dark:outline-white/15;
 }

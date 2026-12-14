@@ -9,9 +9,11 @@ import { Button } from "@/components/ui/button";
 import { SOCIAL_LINKS } from "@/data/social-links";
 import { USER } from "@/data/user";
 
+const ID = "socials";
+
 export function SocialLinks() {
 	return (
-		<Panel className="py-2">
+		<Panel className="screen-line-top-none py-2" id={ID}>
 			<h2 className="sr-only">Social links</h2>
 
 			<PanelContent>

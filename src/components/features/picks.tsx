@@ -6,6 +6,7 @@ import {
 	Panel,
 	PanelContent,
 	PanelDivider,
+	PanelHeader,
 	PanelTitle,
 } from "@/components/layout/panel";
 import { picks } from "@/data/picks";
@@ -14,7 +15,10 @@ import { cn } from "@/lib/utils";
 function Picks() {
 	return (
 		<Panel>
-			<PanelTitle render={<h1>My Top Picks</h1>} />
+			<PanelHeader>
+				<PanelTitle render={<h1>My Top Picks</h1>} />
+			</PanelHeader>
+
 			<PanelDivider />
 			<PanelContent className="p-0">
 				{picks.map((collection) => (
@@ -115,7 +119,7 @@ function PicksItem({
 				src={imageSrc}
 				alt={imageAlt ?? title}
 				loading="lazy"
-				className="pointer-events-none h-full w-full rounded-[inherit] object-cover object-center outline-[1px] -outline-offset-1 outline-black/15 transition-transform duration-300 ease-out select-none group-hover:scale-105 motion-reduce:transition-none dark:outline-white/15"
+				className="outline-subtle pointer-events-none h-full w-full rounded-[inherit] object-cover object-center transition-transform duration-300 ease-out select-none group-hover:scale-105 motion-reduce:transition-none"
 				draggable={false}
 			/>
 

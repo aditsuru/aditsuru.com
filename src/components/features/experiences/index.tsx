@@ -1,5 +1,11 @@
 import { ChevronDownIcon } from "lucide-react";
-import { Panel, PanelContent, PanelTitle } from "@/components/layout/panel";
+import {
+	Panel,
+	PanelContent,
+	PanelHeader,
+	PanelTitle,
+} from "@/components/layout/panel";
+import { PanelTitleCopy } from "@/components/layout/panel-title-copy";
 import {
 	Collapsible,
 	CollapsibleContent,
@@ -12,10 +18,17 @@ import type { Experience } from "./experience-types";
 
 const MAX = 3;
 
+const ID = "experience";
+
 export function Experiences() {
 	return (
-		<Panel className="screen-line-bottom-none">
-			<PanelTitle>Background</PanelTitle>
+		<Panel className="screen-line-bottom-none" id={ID}>
+			<PanelHeader>
+				<PanelTitle>
+					Background
+					<PanelTitleCopy id={ID} />
+				</PanelTitle>
+			</PanelHeader>
 
 			<PanelContent className="py-0">
 				<ExperienceList experiences={EXPERIENCES.slice(0, MAX)} />
