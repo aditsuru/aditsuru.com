@@ -102,8 +102,8 @@ export const SEASONS = [
 		window: {
 			type: "yearly-dates",
 			peaks: DIWALI_DATES,
-			daysBefore: 5,
-			daysAfter: 3,
+			daysBefore: 4,
+			daysAfter: 5,
 		},
 	},
 	{
@@ -114,8 +114,8 @@ export const SEASONS = [
 		window: {
 			type: "fixed-date",
 			peak: { month: 12, day: 25 },
-			daysBefore: 10,
-			daysAfter: 3,
+			daysBefore: 3,
+			daysAfter: 4,
 		},
 	},
 	{
@@ -126,8 +126,8 @@ export const SEASONS = [
 		window: {
 			type: "fixed-date",
 			peak: { month: 10, day: 31 },
-			daysBefore: 7,
-			daysAfter: 3,
+			daysBefore: 3,
+			daysAfter: 4,
 		},
 	},
 ] as const satisfies readonly SeasonDefinition[];

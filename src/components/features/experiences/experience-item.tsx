@@ -1,0 +1,79 @@
+import { UTM_PARAMS } from "@/config/site";
+import { addQueryParams } from "@/lib/url";
+import { ExperiencePositionItem } from "./experience-position-item";
+import type { Experience } from "./experience-types";
+
+export function ExperienceItem({ experience }: { experience: Experience }) {
+	return (
+		<div
+			id={`experience-${experience.id}`}
+			className="group/experience screen-line-bottom scroll-mt-14 space-y-4 py-4"
+		>
+			<div className="flex items-start gap-3 sm:items-center">
+				<div className="[&_svg]:text-muted-foreground flex size-6 shrink-0 items-center justify-center select-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5">
+					{experience.companyLogo ? (
+						<img
+							src={experience.companyLogo}
+							alt={`${experience.companyName} logo`}
+							width={24}
+							height={24}
+							className="rounded-full grayscale transition-[filter] duration-300 ease-[cubic-bezier(0.42,0,0.58,1)] group-hover/experience:grayscale-0"
+							loading="lazy"
+							aria-hidden
+						/>
+					) : (
+						(experience.companyIcon ?? (
+							<span className="flex size-2 rounded-full bg-zinc-300 dark:bg-zinc-600" />
+						))
+					)}
+				</div>
+
+				<div className="flex min-w-0 flex-1 flex-col gap-x-3 gap-y-1 pr-1 sm:flex-row sm:items-baseline sm:justify-between">
+					<h3 className="text-xl/6 font-medium">
+						{experience.companyWebsite ? (
+							<a
+								className="link"
+								href={addQueryParams(experience.companyWebsite, UTM_PARAMS)}
+								target="_blank"
+								rel="noopener"
+							>
+								{experience.companyName}
+							</a>
+						) : (
+							experience.companyName
+						)}
+					</h3>
+
+					{experience.location && experience.locationType && (
+						<dl className="text-muted-foreground flex min-w-0 items-center gap-1.5 text-sm whitespace-nowrap">
+							<dt className="sr-only">Location</dt>
+							<dd className="truncate">{experience.location}</dd>
+
+							<dt className="sr-only">Location type</dt>
+							<dd>({experience.locationType})</dd>
+
+							{experience.isCurrentEmployer && (
+								<>
+									<dt className="sr-only">Employment status</dt>
+									<dd>
+										<span className="sr-only">Current</span>
+										<span className="relative flex size-2.5 translate-px items-center justify-center">
+											<span className="bg-info absolute inline-flex size-2.5 animate-ping rounded-full opacity-50" />
+											<span className="bg-info relative inline-flex size-1.5 rounded-full" />
+										</span>
+									</dd>
+								</>
+							)}
+						</dl>
+					)}
+				</div>
+			</div>
+
+			<div className="before:bg-border relative space-y-4 before:absolute before:left-3 before:h-full before:w-px">
+				{experience.positions.map((position) => (
+					<ExperiencePositionItem key={position.id} position={position} />
+				))}
+			</div>
+		</div>
+	);
+}

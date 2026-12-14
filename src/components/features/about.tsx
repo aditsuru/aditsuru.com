@@ -19,7 +19,7 @@ function About() {
 
 			<HandwrittenNote className="top-2 left-full ml-4 hidden w-30 flex-col items-start lg:flex">
 				<span className="-rotate-6">spider-verse intro</span>
-				<HandwrittenArrow className="size-7 -translate-x-3 translate-y-2 scale-x-100 rotate-18" />
+				<HandwrittenArrow className="size-7 -translate-x-3 translate-y-2 scale-x-100 rotate-12" />
 			</HandwrittenNote>
 		</Panel>
 	);

@@ -1,9 +1,9 @@
-import { LICENSE, SOURCE_CODE_GITHUB_URL } from "@/config/site";
+import { LICENSE, SOURCE_CODE_GITHUB_URL, UTM_PARAMS } from "@/config/site";
 import { SOCIAL } from "@/data/social-links";
 import type { BuildInfo } from "@/lib/build-info";
 import { getBuildInfo, getStack } from "@/lib/build-info";
+import { addQueryParams } from "@/lib/url";
 import { cn } from "@/lib/utils";
-
 // Imported here rather than through `@/config/site`, which client components
 // pull in, to keep the manifest out of client bundles.
 import packageJson from "../../../package.json";
@@ -143,14 +143,14 @@ export function Footer() {
 							</ul>
 						</Field>
 
-						<Field className="col-span-2" label="Design and Components by">
+						<Field className="col-span-2" label="Design inspired by">
 							<a
 								className="link-underline"
-								href="https://x.com/iamncdai"
+								href={addQueryParams("https://chanhdai.com", UTM_PARAMS)}
 								target="_blank"
 								rel="noopener"
 							>
-								@iamncdai
+								chanhdai.com
 							</a>
 						</Field>
 
