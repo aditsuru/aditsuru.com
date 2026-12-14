@@ -101,31 +101,6 @@ export const picks: PickCollectionData[] = [
 				imageSrc: cdnUrl("/posters/to-the-moon-v1.webp"),
 				imdbId: "tt3892998",
 			},
-			{
-				title: "The Last of Us",
-				imageSrc: cdnUrl("/posters/the-last-of-us-v2.webp"),
-				imdbId: "tt6298000",
-			},
-			{
-				title: "Grand Theft Auto VI",
-				imageSrc: cdnUrl("/posters/gta-6-v1.webp"),
-				imdbId: "tt18282598",
-			},
-			{
-				title: "MiSide",
-				imageSrc: cdnUrl("/posters/miside-v1.webp"),
-				imdbId: "tt35079486",
-			},
-			{
-				title: "Left 4 Dead 2",
-				imageSrc: cdnUrl("/posters/left-4-dead-2-v1.webp"),
-				imdbId: "tt1543024",
-			},
-			{
-				title: "Elden Ring",
-				imageSrc: cdnUrl("/posters/elden-ring-v1.webp"),
-				imdbId: "tt10562854",
-			},
 		],
 	},
 ];

@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@import "./typeset.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -525,4 +526,35 @@
 			transform: translateX(100%);
 		}
 	}
+}
+
+/* Typeset */
+
+.typeset-description {
+	--typeset-size: 15px;
+	--typeset-leading: 1.6;
+	--typeset-flow: 1em;
+
+	font-size: var(--typeset-size);
+}
+
+/* An image or SVG that sits in a line of text like an emoji */
+.inline-icon {
+	display: inline-block;
+	height: var(--icon-size, 1em);
+	width: auto;
+	aspect-ratio: var(--icon-ratio, 1);
+	max-width: none;
+	margin: 0;
+	border-radius: 0;
+	vertical-align: calc((var(--icon-size, 1em) - 1em) / -2 - 0.175em);
+	pointer-events: none;
+}
+
+.inline-icon-invert {
+	filter: invert(1);
+}
+
+.dark .inline-icon-invert {
+	filter: none;
 }

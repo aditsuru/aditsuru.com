@@ -7,7 +7,7 @@ export const env = createEnv({
 
 	// Public variables
 	client: {
-		NEXT_PUBLIC_CDN_URL: z.url(),
+		NEXT_PUBLIC_CDN_URL: z.url().default("http://localhost:3000"),
 	},
 
 	experimental__runtimeEnv: {

@@ -1,4 +1,4 @@
-import { SITE_TIME_ZONE, SOURCE_CODE_GITHUB_URL } from "@/data/site";
+import { SITE_TIME_ZONE, SOURCE_CODE_GITHUB_URL } from "@/config/site";
 
 import packageJson from "../../package.json";
 
