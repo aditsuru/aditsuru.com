@@ -6,6 +6,7 @@ import {
 	Panel,
 	PanelContent,
 	PanelDivider,
+	PanelHeader,
 	PanelTitle,
 } from "@/components/layout/panel";
 import { picks } from "@/data/picks";
@@ -14,7 +15,10 @@ import { cn } from "@/lib/utils";
 function Picks() {
 	return (
 		<Panel>
-			<PanelTitle render={<h1>My Top Picks</h1>} />
+			<PanelHeader>
+				<PanelTitle render={<h1>My Top Picks</h1>} />
+			</PanelHeader>
+
 			<PanelDivider />
 			<PanelContent className="p-0">
 				{picks.map((collection) => (

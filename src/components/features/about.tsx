@@ -1,5 +1,10 @@
 import { Greeting } from "@/components/features/greeting";
-import { Panel, PanelContent, PanelTitle } from "@/components/layout/panel";
+import {
+	Panel,
+	PanelContent,
+	PanelHeader,
+	PanelTitle,
+} from "@/components/layout/panel";
 import { Markdown } from "@/components/markdown";
 import {
 	HandwrittenArrow,
@@ -7,10 +12,14 @@ import {
 } from "@/components/primitive/handwritten-note";
 import { USER } from "@/data/user";
 
+const ID = "about";
+
 function About() {
 	return (
-		<Panel>
-			<PanelTitle render={<Greeting />} />
+		<Panel id={ID}>
+			<PanelHeader>
+				<PanelTitle render={<Greeting />} />
+			</PanelHeader>
 			<PanelContent>
 				<div className="typeset typeset-description [&_li]:ps-0.5 [&_ul]:ps-3.5">
 					<Markdown>{USER.about}</Markdown>

@@ -5,7 +5,6 @@ import {
 	BoxIcon,
 	BriefcaseIcon,
 	ClapperboardIcon,
-	GraduationCapIcon,
 	LayersIcon,
 	MonitorIcon,
 	MoonIcon,
@@ -13,7 +12,7 @@ import {
 	SunIcon,
 	UserIcon,
 } from "lucide-react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
 import { useState } from "react";
 import { useHotkeys } from "react-hotkeys-hook";
@@ -42,47 +41,36 @@ const PAGES = [
 ];
 
 const SECTIONS = [
+	{ title: "About", id: "about", keywords: ["bio", "me"], Icon: UserIcon },
 	{
-		title: "About",
-		href: "/#about-section",
-		keywords: ["bio", "me"],
-		Icon: UserIcon,
-	},
-	{
-		title: "Projects",
-		href: "/#projects-section",
-		keywords: ["work", "portfolio"],
-		Icon: BoxIcon,
-	},
-	{
-		title: "Experience",
-		href: "/#experience-section",
-		keywords: ["jobs", "career", "work history"],
-		Icon: BriefcaseIcon,
-	},
-	{
-		title: "Education",
-		href: "/#education-section",
-		keywords: ["school", "university", "degree"],
-		Icon: GraduationCapIcon,
-	},
-	{
-		title: "Stack",
-		href: "/#stack-section",
-		keywords: ["tech", "tools", "skills"],
-		Icon: LayersIcon,
+		title: "Socials",
+		id: "socials",
+		keywords: ["links", "contact", "profiles"],
+		Icon: XIcon,
 	},
 	{
 		title: "Blog",
-		href: "/#blog-section",
+		id: "blog",
 		keywords: ["posts", "articles", "writing"],
 		Icon: BookOpenTextIcon,
 	},
 	{
-		title: "Socials",
-		href: "/#socials-section",
-		keywords: ["links", "contact", "profiles"],
-		Icon: XIcon,
+		title: "Projects",
+		id: "projects",
+		keywords: ["work", "portfolio"],
+		Icon: BoxIcon,
+	},
+	{
+		title: "Stack",
+		id: "stack",
+		keywords: ["tech", "tools", "skills"],
+		Icon: LayersIcon,
+	},
+	{
+		title: "Experience",
+		id: "experience",
+		keywords: ["jobs", "career", "work history"],
+		Icon: BriefcaseIcon,
 	},
 ];
 
@@ -96,6 +84,7 @@ export const CommandMenu = () => {
 	const [open, setOpen] = useState(false);
 	const router = useRouter();
 	const { setTheme } = useTheme();
+	const pathname = usePathname();
 
 	useHotkeys("mod+k", (e: Event) => {
 		e.preventDefault();
@@ -105,6 +94,21 @@ export const CommandMenu = () => {
 	const go = (href: string) => {
 		setOpen(false);
 		router.push(href);
+	};
+
+	const goToSection = (id: string) => {
+		setOpen(false);
+
+		if (pathname === "/") {
+			// wait for the dialog to close and release the scroll lock
+			setTimeout(() => {
+				document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+				history.replaceState(null, "", `#${id}`);
+			}, 150);
+		} else {
+			// from another page, navigate to home with the hash
+			router.push(`/#${id}`);
+		}
 	};
 
 	const changeTheme = (theme: (typeof THEMES)[number]["value"]) => {
@@ -150,12 +154,12 @@ export const CommandMenu = () => {
 						</CommandGroup>
 
 						<CommandGroup heading="Sections">
-							{SECTIONS.map(({ title, href, keywords, Icon }) => (
+							{SECTIONS.map(({ title, id, keywords, Icon }) => (
 								<CommandItem
-									key={href}
+									key={id}
 									value={`${title} section`}
 									keywords={keywords}
-									onSelect={() => go(href)}
+									onSelect={() => goToSection(id)}
 								>
 									<Icon className={ICON_STYLE} />
 									{title}

@@ -396,6 +396,11 @@
 		@apply bg-selection text-selection-foreground;
 	}
 
+	html {
+		scroll-behavior: smooth;
+		scroll-padding-top: 80px;
+	}
+
 	body {
 		@apply bg-background tabular-nums text-foreground antialiased;
 		font-synthesis-weight: none;
