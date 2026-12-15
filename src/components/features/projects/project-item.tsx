@@ -11,6 +11,7 @@ import { cn } from "@/lib/utils";
 
 export type ProjectItemProps = {
 	id: string;
+	featured?: boolean;
 	title: string;
 	description: string;
 	demoUrl: string;

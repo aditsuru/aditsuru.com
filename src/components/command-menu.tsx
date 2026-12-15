@@ -9,6 +9,7 @@ import {
 	MonitorIcon,
 	MoonIcon,
 	SearchIcon,
+	StarIcon,
 	SunIcon,
 	UserIcon,
 } from "lucide-react";
@@ -55,10 +56,10 @@ const SECTIONS = [
 		Icon: BookOpenTextIcon,
 	},
 	{
-		title: "Projects",
-		id: "projects",
-		keywords: ["work", "portfolio"],
-		Icon: BoxIcon,
+		title: "Featured",
+		id: "featured",
+		keywords: ["featured", "work", "portfolio", "projects"],
+		Icon: StarIcon,
 	},
 	{
 		title: "Stack",
@@ -69,7 +70,7 @@ const SECTIONS = [
 	{
 		title: "Experience",
 		id: "experience",
-		keywords: ["jobs", "career", "work history"],
+		keywords: ["jobs", "career", "work history", "background"],
 		Icon: BriefcaseIcon,
 	},
 ];

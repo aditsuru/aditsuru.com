@@ -2,29 +2,19 @@
 
 import type { LucideIcon } from "lucide-react";
 import { type ReactNode, useId } from "react";
-import {
-	Panel,
-	PanelContent,
-	PanelDivider,
-	PanelHeader,
-	PanelTitle,
-} from "@/components/layout/panel";
+import { Panel, PanelContent, PanelTitleSup } from "@/components/layout/panel";
 import { picks } from "@/data/picks";
 import { cn } from "@/lib/utils";
 
 function Picks() {
 	return (
 		<Panel>
-			<PanelHeader>
-				<PanelTitle render={<h1>My Top Picks</h1>} />
-			</PanelHeader>
-
-			<PanelDivider />
 			<PanelContent className="p-0">
 				{picks.map((collection) => (
 					<PicksCollection
 						title={collection.title}
 						Icon={collection.icon}
+						count={collection.items.length}
 						key={collection.title}
 						className="[[data-slot=picks-collection]+&]:screen-line-top-none"
 					>
@@ -50,6 +40,7 @@ function Picks() {
 type PicksCollectionProps = {
 	title: string;
 	Icon?: LucideIcon;
+	count: number;
 	children: ReactNode;
 	className?: string;
 };
@@ -65,6 +56,7 @@ type PicksItemProps = {
 function PicksCollection({
 	title,
 	Icon,
+	count,
 	children,
 	className,
 }: PicksCollectionProps) {
@@ -77,13 +69,16 @@ function PicksCollection({
 			aria-labelledby={headingId}
 		>
 			{/* Heading */}
-			<div className="px-4 py-2">
+			<div className="flex px-4 py-2">
 				<h2 className="type-4 flex items-center gap-2" id={headingId}>
 					{Icon && (
 						<span className="shrink-0">{<Icon className="size-4.5" />}</span>
 					)}
 					<span>{title}</span>
 				</h2>
+				<PanelTitleSup className="top-[-0.175em] text-xs font-semibold">
+					({count})
+				</PanelTitleSup>
 			</div>
 
 			{/* Grid */}

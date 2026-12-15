@@ -7,6 +7,7 @@ import {
 	PanelContent,
 	PanelHeader,
 	PanelTitle,
+	PanelTitleSup,
 } from "@/components/layout/panel";
 import { PanelTitleCopy } from "@/components/layout/panel-title-copy";
 import { ChevronDownIcon } from "@/components/primitive/animated-icons/chevron-down-icon";
@@ -21,28 +22,31 @@ import { cn } from "@/lib/utils";
 
 const MAX = 2;
 
-const ID = "projects";
+const ID = "featured";
+
+const FEATURED_PROJECTS = PROJECTS.filter((item) => item.featured);
 
 function Projects() {
 	return (
 		<Panel id={ID}>
 			<PanelHeader className="screen-line-bottom-none">
 				<PanelTitle>
-					Projects
+					Featured<span className="sr-only"> Projects</span>
+					<PanelTitleSup>({PROJECTS.length})</PanelTitleSup>
 					<PanelTitleCopy id={ID} />
 				</PanelTitle>
 			</PanelHeader>
 			<PanelContent className="p-0">
 				<ProjectsGrid>
-					<ProjectsList projects={PROJECTS.slice(0, MAX)} />
+					<ProjectsList projects={FEATURED_PROJECTS.slice(0, MAX)} />
 				</ProjectsGrid>
 
-				{PROJECTS.length > MAX && (
+				{FEATURED_PROJECTS.length > MAX && (
 					<Collapsible className="group/collapsible screen-line-bottom">
 						<CollapsibleContent
 							render={
 								<ProjectsGrid className="screen-line-top-none [&_li:first-child]:screen-line-top-none pt-0">
-									<ProjectsList projects={PROJECTS.slice(MAX)} />
+									<ProjectsList projects={FEATURED_PROJECTS.slice(MAX)} />
 								</ProjectsGrid>
 							}
 						/>
@@ -75,7 +79,7 @@ function Projects() {
 	);
 }
 
-function ProjectsList({ projects }: { projects: ProjectItemProps[] }) {
+export function ProjectsList({ projects }: { projects: ProjectItemProps[] }) {
 	return (
 		<>
 			{projects.map((project) => (
@@ -85,7 +89,7 @@ function ProjectsList({ projects }: { projects: ProjectItemProps[] }) {
 	);
 }
 
-function ProjectsGrid({
+export function ProjectsGrid({
 	className,
 	children,
 	...props
