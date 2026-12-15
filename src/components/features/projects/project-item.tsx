@@ -1,5 +1,5 @@
 /** biome-ignore-all lint/suspicious/noArrayIndexKey: none */
-import { InfinityIcon } from "lucide-react";
+import { ExternalLinkIcon, InfinityIcon, LinkIcon } from "lucide-react";
 import { Suspense } from "react";
 import { formatDuration } from "@/components/features/experiences/experience-position-item";
 import { Markdown } from "@/components/markdown";
@@ -59,12 +59,13 @@ function ProjectItem({
 			<div className="mt-2 flex flex-col gap-2 p-2">
 				<h3 className="type-4">
 					<a
-						className="hover:link-underline"
+						className="inline-flex items-center gap-1"
 						href={addQueryParams(demoUrl, UTM_PARAMS)}
 						target="_blank"
 						rel="noopener"
 					>
 						{title}
+						<LinkIcon className="text-muted-foreground size-3.5 translate-y-[0.5px] lg:hidden" />
 					</a>
 				</h3>
 
