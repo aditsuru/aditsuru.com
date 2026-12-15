@@ -2,6 +2,7 @@
 
 import { ArrowUpRightIcon, DownloadIcon } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { AditsuruMark, getMarkSVG } from "@/components/aditsuru-mark";
 import {
 	ContextMenu,
@@ -14,6 +15,8 @@ import { toast } from "@/components/ui/toast";
 import { BRAND_ASSETS_URL } from "@/data/user";
 
 function BrandContextMenu() {
+	const pathname = usePathname();
+
 	const handleOpenInNewTab = () => {
 		window.open("/", "_blank", "noopener,noreferrer");
 	};
@@ -58,7 +61,17 @@ function BrandContextMenu() {
 	return (
 		<ContextMenu>
 			<ContextMenuTrigger>
-				<Link href="/" aria-label="Home" className="flex shrink-0 items-center">
+				<Link
+					href="/"
+					aria-label="Home"
+					className="flex shrink-0 items-center"
+					onClick={(e) => {
+						if (pathname === "/") {
+							e.preventDefault();
+							window.scrollTo({ top: 0, behavior: "instant" });
+						}
+					}}
+				>
 					<AditsuruMark className="text-foreground size-8" />
 				</Link>
 			</ContextMenuTrigger>

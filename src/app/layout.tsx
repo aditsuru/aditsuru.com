@@ -1,5 +1,11 @@
 import type { Metadata } from "next";
-import { Caveat, DM_Sans, Geist, Geist_Mono } from "next/font/google";
+import {
+	Caveat,
+	DM_Sans,
+	Geist,
+	Geist_Mono,
+	IBM_Plex_Serif,
+} from "next/font/google";
 import "@/styles/globals.css";
 import { Providers } from "@/app/providers";
 import { Footer } from "@/components/layout/footer";
@@ -28,6 +34,13 @@ export const dmSans = DM_Sans({
 	subsets: ["latin"],
 	display: "swap",
 	variable: "--font-dm-sans",
+});
+
+export const ibmPlexSerif = IBM_Plex_Serif({
+	weight: ["400", "500"],
+	subsets: ["latin"],
+	display: "swap",
+	variable: "--font-serif",
 });
 
 export const metadata: Metadata = {
@@ -143,7 +156,8 @@ export default function RootLayout({
 				geistMono.variable,
 				geist.variable,
 				fontHandwritten.variable,
-				dmSans.variable
+				dmSans.variable,
+				ibmPlexSerif.variable
 			)}
 			suppressHydrationWarning
 		>
