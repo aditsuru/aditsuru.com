@@ -5,12 +5,8 @@ import { PanelDivider } from "@/components/layout/panel";
 export default function Page() {
 	return (
 		<div>
-			<PageHeader
-				eyebrow="Picks"
-				title="Things I'd recommend without being asked."
-			/>
+			<PageHeader eyebrow="Picks" title="A Few Personal Favorites." />
 			<PanelDivider />
-
 			<Picks />
 		</div>
 	);

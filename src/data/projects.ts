@@ -30,7 +30,7 @@ export const PROJECTS: ProjectItemProps[] = [
 		title: "aditsuru.com",
 		description:
 			"A digital space for my projects, experiments, and creative work. Open source on [GitHub](https://github.com/aditsuru/aditsuru.com).",
-		demoUrl: "https://aditsuru.com",
+		demoUrl: "https://github.com/aditsuru/aditsuru.com",
 		skills: ["TypeScript", "Next.js", "React", "Tailwind CSS", "shadcn/ui"],
 		start: "10.2026",
 		coverSrc: cdnUrl("projects/aditsuru-com-v1.webp"),

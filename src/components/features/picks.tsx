@@ -10,7 +10,7 @@ function Picks() {
 	return (
 		<Panel>
 			<PanelContent className="p-0">
-				{picks.map((collection) => (
+				{picks.map((collection, collectionIndex) => (
 					<PicksCollection
 						title={collection.title}
 						Icon={collection.icon}
@@ -18,11 +18,15 @@ function Picks() {
 						key={collection.title}
 						className="[[data-slot=picks-collection]+&]:screen-line-top-none"
 					>
-						{collection.items.map((entry) => (
+						{collection.items.map((entry, index) => (
 							<PicksItem
 								key={entry.imdbId ?? entry.imageSrc}
 								title={entry.title}
 								imageSrc={entry.imageSrc}
+								loading={collectionIndex === 0 && index <= 5 ? "eager" : "lazy"}
+								fetchPriority={
+									collectionIndex === 0 && index <= 5 ? "high" : "auto"
+								}
 								href={
 									entry.imdbId
 										? `https://www.imdb.com/title/${entry.imdbId}/`
@@ -50,6 +54,8 @@ type PicksItemProps = {
 	imageSrc: string;
 	imageAlt?: string;
 	href?: string;
+	loading: "eager" | "lazy";
+	fetchPriority: "high" | "low" | "auto";
 	className?: string;
 };
 
@@ -102,6 +108,8 @@ function PicksItem({
 	title,
 	imageSrc,
 	imageAlt,
+	loading,
+	fetchPriority,
 	href,
 	className,
 }: PicksItemProps) {
@@ -113,7 +121,8 @@ function PicksItem({
 			<img
 				src={imageSrc}
 				alt={imageAlt ?? title}
-				loading="lazy"
+				loading={loading}
+				fetchPriority={fetchPriority}
 				className="outline-subtle pointer-events-none h-full w-full rounded-[inherit] object-cover object-center transition-transform duration-300 ease-out select-none group-hover:scale-105 motion-reduce:transition-none"
 				draggable={false}
 			/>
