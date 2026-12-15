@@ -41,6 +41,7 @@ function ProjectItem({
 		<li
 			className={cn(
 				"max-lg:nth-[2n]:screen-line-top max-lg:nth-[2n]:screen-line-bottom",
+				"max-lg:last:screen-line-bottom-none!",
 				"lg:nth-[2n+1]:screen-line-top lg:nth-[2n+1]:screen-line-bottom",
 				"group/project hover:bg-accent-muted p-2 transition-[background-color] ease-out",
 				className
@@ -52,13 +53,13 @@ function ProjectItem({
 				width={1200}
 				height={630}
 				loading="eager"
-				className="outline-subtle aspect-1200/630 object-cover object-center grayscale transition-[filter] duration-300 ease-[cubic-bezier(0.42,0,0.58,1)] select-none group-hover/project:grayscale-0"
+				className="outline-subtle aspect-1200/630 object-cover object-center grayscale transition-[filter] duration-300 ease-[cubic-bezier(0.42,0,0.58,1)] select-none group-hover/project:grayscale-0 [@media(hover:none)]:grayscale-0"
 			/>
 
 			<div className="mt-2 flex flex-col gap-2 p-2">
 				<h3 className="type-4">
 					<a
-						className="link hover:underline"
+						className="hover:link-underline"
 						href={addQueryParams(demoUrl, UTM_PARAMS)}
 						target="_blank"
 						rel="noopener"
