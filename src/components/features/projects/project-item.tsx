@@ -1,5 +1,5 @@
 /** biome-ignore-all lint/suspicious/noArrayIndexKey: none */
-import { ExternalLinkIcon, InfinityIcon, LinkIcon } from "lucide-react";
+import { InfinityIcon, LinkIcon } from "lucide-react";
 import { Suspense } from "react";
 import { formatDuration } from "@/components/features/experiences/experience-position-item";
 import { Markdown } from "@/components/markdown";
