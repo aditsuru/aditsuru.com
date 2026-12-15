@@ -4,6 +4,7 @@ import { cdnUrl } from "@/lib/cdn";
 export const PROJECTS: ProjectItemProps[] = [
 	{
 		id: "glimpse",
+		featured: true,
 		title: "Glimpse",
 		description:
 			"A full-stack social platform with a Redis-backed trending feed, grouped notifications, and built-in moderation for reports, bans, and DMCA takedowns. Open source on [GitHub](https://github.com/aditsuru/glimpse).",
@@ -25,6 +26,7 @@ export const PROJECTS: ProjectItemProps[] = [
 	},
 	{
 		id: "aditsuru.com",
+		featured: true,
 		title: "aditsuru.com",
 		description:
 			"A digital space for my projects, experiments, and creative work. Open source on [GitHub](https://github.com/aditsuru/aditsuru.com).",
@@ -37,6 +39,7 @@ export const PROJECTS: ProjectItemProps[] = [
 	},
 	{
 		id: "stackclub",
+		featured: true,
 		title: "StackClub",
 		description:
 			"A freelance agency landing page with smooth GSAP animations, including the logo, branding, and graphics I designed for it.",
