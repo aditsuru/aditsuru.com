@@ -4,8 +4,9 @@ import { USER } from "@/data/user";
 export function Quote() {
 	return (
 		<Panel>
+			<h2 className="sr-only">Personal motto</h2>
 			<PanelContent className="px-8 py-12 md:px-12 md:py-16">
-				<blockquote className="text-foreground relative ml-1.5 w-full font-serif text-xl md:text-2xl">
+				<div className="text-foreground relative ml-1.5 w-full font-serif text-xl md:text-2xl">
 					<span
 						className="text-muted-foreground absolute -left-3 select-none"
 						aria-hidden="true"
@@ -19,7 +20,7 @@ export function Quote() {
 					>
 						”
 					</span>
-				</blockquote>
+				</div>
 			</PanelContent>
 		</Panel>
 	);

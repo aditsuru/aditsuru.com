@@ -53,6 +53,7 @@ function ProjectItem({
 				width={1200}
 				height={630}
 				loading="eager"
+				fetchPriority="high"
 				className="outline-subtle aspect-1200/630 object-cover object-center grayscale transition-[filter] duration-300 ease-[cubic-bezier(0.42,0,0.58,1)] select-none group-hover/project:grayscale-0 [@media(hover:none)]:grayscale-0"
 			/>
 
