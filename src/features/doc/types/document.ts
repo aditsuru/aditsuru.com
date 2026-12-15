@@ -1,12 +1,23 @@
-export type DocMetadata = {
-	title: string;
-	description?: string;
-	createdAt: string;
-	updatedAt?: string;
-	pinned?: boolean;
-	/** Derived from the content subfolder, not written in frontmatter. */
-	category: string;
-};
+import * as z from "zod";
+
+const isoDate = z
+	.union([z.string().min(1), z.date()])
+	.pipe(z.coerce.date())
+	.transform((d) => d.toISOString());
+
+export const frontmatterSchema = z.object({
+	title: z.string().trim().min(1),
+	description: z.string().trim().min(1),
+	cover: z.string().trim().min(1),
+	createdAt: isoDate,
+	updatedAt: isoDate.optional(),
+	pinned: z.boolean().optional(),
+});
+
+export type Frontmatter = z.infer<typeof frontmatterSchema>;
+
+/** `category` is derived from the content subfolder, not written in frontmatter. */
+export type DocMetadata = Frontmatter & { category: string };
 
 export type Doc = {
 	metadata: DocMetadata;

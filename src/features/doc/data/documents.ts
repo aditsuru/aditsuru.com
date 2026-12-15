@@ -1,94 +1,91 @@
+/** biome-ignore-all lint/style/noNonNullAssertion: none */
 import "server-only";
 
-import fs from "node:fs";
-import path from "node:path";
 import matter from "gray-matter";
-import { cache } from "react";
+import { cacheLife, cacheTag } from "next/cache";
+import { DOC_GITHUB_CONFIG } from "@/config/site";
+import { env } from "@/env";
+import { type Doc, frontmatterSchema } from "@/features/doc/types/document";
 
-import type { Doc, DocMetadata } from "@/features/doc/types/document";
+const { OWNER, REPO, BRANCH, CACHE_TAG } = DOC_GITHUB_CONFIG;
 
-function parseFrontmatter(fileContent: string) {
-	const file = matter(fileContent);
+const BATCH_SIZE = 10;
 
-	return {
-		metadata: file.data as DocMetadata,
-		content: file.content,
-	};
+const headers = {
+	Accept: "application/vnd.github+json",
+	Authorization: `Bearer ${env.GITHUB_TOKEN}`,
+	"X-GitHub-Api-Version": "2026-03-10",
+};
+
+type TreeEntry = {
+	path: string;
+	type: "blob" | "tree";
+	sha: string;
+	size?: number;
+};
+
+export async function getTree(): Promise<TreeEntry[]> {
+	const res = await fetch(
+		`https://api.github.com/repos/${OWNER}/${REPO}/git/trees/${BRANCH}?recursive=1`,
+		{ headers }
+	);
+
+	if (!res.ok) throw new Error(`Tree fetch failed: ${res.status}`);
+
+	const data = await res.json();
+
+	if (data.truncated) {
+		console.warn("Tree truncated. Walk sub-trees non-recursively instead.");
+	}
+
+	return (data.tree as TreeEntry[]).filter(
+		(e) => e.type === "blob" && e.path.endsWith(".mdx")
+	);
 }
 
-function getMDXFiles(dir: string) {
-	return fs.readdirSync(dir).filter((file) => path.extname(file) === ".mdx");
-}
-
-function readMDXFile(filePath: string) {
-	const rawContent = fs.readFileSync(filePath, "utf-8");
-	return parseFrontmatter(rawContent);
-}
-
-/**
- * Reads MDX docs from `dir`, grouping them by their immediate subfolder.
- * The subfolder name is the doc's category (e.g. `content/components/*.mdx`
- * yields docs with `category: "components"`), so category is derived from the
- * file location rather than declared in frontmatter. Files placed directly in
- * `dir` are ignored; only category folders are read.
- */
-function getMDXData(dir: string) {
-	const categoryDirs = fs
-		.readdirSync(dir, { withFileTypes: true })
-		.filter((entry) => entry.isDirectory());
-
-	return categoryDirs.flatMap((categoryDir) => {
-		const category = categoryDir.name;
-		const categoryPath = path.join(dir, category);
-
-		return getMDXFiles(categoryPath).map<Doc>((file) => {
-			const { metadata, content } = readMDXFile(path.join(categoryPath, file));
-
-			const slug = path.basename(file, path.extname(file));
-
-			return {
-				metadata: { ...metadata, category },
-				slug,
-				content,
-			};
-		});
-	});
-}
-
-export const getAllDocs = cache(() => {
-	return getMDXData(path.join(process.cwd(), "src/features/doc/content")).sort(
-		(a, b) => {
-			if (a.metadata.pinned && !b.metadata.pinned) return -1;
-			if (!a.metadata.pinned && b.metadata.pinned) return 1;
-
-			return (
-				new Date(b.metadata.createdAt).getTime() -
-				new Date(a.metadata.createdAt).getTime()
-			);
+export async function getSource(path: string): Promise<string> {
+	const res = await fetch(
+		`https://api.github.com/repos/${OWNER}/${REPO}/contents/${path}?ref=${BRANCH}`,
+		{
+			headers: { ...headers, Accept: "application/vnd.github.raw+json" },
 		}
 	);
-});
 
-export function getDocBySlug(slug: string) {
-	return getAllDocs().find((doc) => doc.slug === slug);
+	if (!res.ok)
+		throw new Error(`Content fetch failed for ${path}: ${res.status}`);
+
+	return res.text();
 }
 
-export function getDocsByCategory(category: string) {
-	return getAllDocs().filter((doc) => doc.metadata?.category === category);
-}
+export async function getDocs(): Promise<Doc[]> {
+	"use cache";
+	cacheLife("max");
+	cacheTag(CACHE_TAG);
 
-/** Categories derived from the doc's content subfolder. */
-export const BLOG_CATEGORY = "blog";
-export const COMPONENTS_CATEGORY = "components";
+	const tree = await getTree();
 
-/** Blog posts: docs under the `blog/` content folder. */
-export function getBlogPosts() {
-	return getDocsByCategory(BLOG_CATEGORY);
-}
+	const docs = (
+		await mapInBatches(tree, BATCH_SIZE, async (item) => {
+			const parts = item.path.replace(/\.mdx$/, "").split("/");
+			const category = parts.at(-2);
 
-/** Component docs: docs under the `components/` content folder. */
-export function getComponentDocs() {
-	return getDocsByCategory(COMPONENTS_CATEGORY);
+			if (!category) {
+				console.error(`[docs] Skipping ${item.path}: no category folder`);
+				return null;
+			}
+
+			const parsed = parseDoc(await getSource(item.path), item.path);
+			if (!parsed) return null;
+
+			return {
+				slug: parts.at(-1)!,
+				content: parsed.content,
+				metadata: { ...parsed.metadata, category },
+			};
+		})
+	).filter((d): d is NonNullable<typeof d> => d !== null);
+
+	return sortDocs(docs);
 }
 
 export function findNeighbour(docs: Doc[], slug: string) {
@@ -104,4 +101,53 @@ export function findNeighbour(docs: Doc[], slug: string) {
 	}
 
 	return { previous: null, next: null };
+}
+
+function parseDoc(raw: string, path: string) {
+	let file: matter.GrayMatterFile<string>;
+	try {
+		file = matter(raw);
+	} catch (error) {
+		console.error(`[docs] Skipping ${path}: invalid YAML`, error);
+		return null;
+	}
+
+	const result = frontmatterSchema.safeParse(file.data);
+
+	if (!result.success) {
+		const problems = result.error.issues
+			.map((i) => `${i.path.map(String).join(".") || "(root)"}: ${i.message}`)
+			.join("; ");
+		console.error(`[docs] Skipping ${path}: ${problems}`);
+		return null;
+	}
+
+	return { metadata: result.data, content: file.content };
+}
+
+function toTime(value: string | Date): number {
+	const t = new Date(value).getTime();
+	return Number.isNaN(t) ? 0 : t;
+}
+
+function sortDocs(docs: Doc[]): Doc[] {
+	return [...docs].sort((a, b) => {
+		const pinDiff = Number(!!b.metadata.pinned) - Number(!!a.metadata.pinned);
+		if (pinDiff !== 0) return pinDiff; // pinned docs first
+
+		return toTime(b.metadata.createdAt) - toTime(a.metadata.createdAt); // latest first
+	});
+}
+
+async function mapInBatches<T, R>(
+	items: T[],
+	size: number,
+	fn: (item: T) => Promise<R>
+): Promise<R[]> {
+	const results: R[] = [];
+	for (let i = 0; i < items.length; i += size) {
+		const batch = items.slice(i, i + size);
+		results.push(...(await Promise.all(batch.map(fn))));
+	}
+	return results;
 }

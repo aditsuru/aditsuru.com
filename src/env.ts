@@ -3,7 +3,10 @@ import * as z from "zod";
 
 export const env = createEnv({
 	// Server-only secrets
-	server: {},
+	server: {
+		GITHUB_TOKEN: z.string(),
+		GITHUB_WEBHOOK_SECRET: z.string(),
+	},
 
 	// Public variables
 	client: {
