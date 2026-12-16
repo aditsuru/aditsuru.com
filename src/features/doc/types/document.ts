@@ -12,6 +12,7 @@ export const frontmatterSchema = z.object({
 	createdAt: isoDate,
 	updatedAt: isoDate.optional(),
 	pinned: z.boolean().optional(),
+	featured: z.boolean().optional(),
 });
 
 export type Frontmatter = z.infer<typeof frontmatterSchema>;
@@ -24,3 +25,5 @@ export type Doc = {
 	slug: string;
 	content: string;
 };
+
+export type DocListItem = Omit<Doc, "content">;

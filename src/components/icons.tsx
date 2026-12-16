@@ -13,6 +13,23 @@ export function ReactIcon(props: IconProps) {
 	);
 }
 
+export function SearchIcon(props: IconProps) {
+	return (
+		<svg
+			viewBox="0 0 24 24"
+			fill="none"
+			stroke="currentColor"
+			strokeWidth="1.75"
+			strokeLinecap="round"
+			aria-hidden
+			{...props}
+		>
+			<circle cx="10.5" cy="10.5" r="7.5" />
+			<path d="M21 21L16 16" />
+		</svg>
+	);
+}
+
 export function VerifiedIcon(props: React.ComponentProps<"svg">) {
 	return (
 		<svg
