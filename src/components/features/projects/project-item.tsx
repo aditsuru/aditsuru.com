@@ -21,6 +21,7 @@ export type ProjectItemProps = {
 	coverSrc: string;
 	coverAlt: string;
 	className?: string;
+	loading?: "lazy" | "eager";
 };
 
 function ProjectItem({
@@ -33,6 +34,7 @@ function ProjectItem({
 	className,
 	coverSrc,
 	coverAlt,
+	loading = "lazy",
 }: ProjectItemProps) {
 	const isOngoing = !end;
 	const duration = formatDuration(start, end);
@@ -52,8 +54,8 @@ function ProjectItem({
 				alt={coverAlt}
 				width={1200}
 				height={630}
-				loading="eager"
-				fetchPriority="high"
+				loading={loading}
+				fetchPriority={loading === "eager" ? "high" : "auto"}
 				className="outline-subtle aspect-1200/630 object-cover object-center grayscale transition-[filter] duration-300 ease-[cubic-bezier(0.42,0,0.58,1)] select-none group-hover/project:grayscale-0 [@media(hover:none)]:grayscale-0"
 			/>
 

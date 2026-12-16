@@ -38,7 +38,7 @@ function Projects() {
 			</PanelHeader>
 			<PanelContent className="p-0">
 				<ProjectsGrid>
-					<ProjectsList projects={FEATURED_PROJECTS.slice(0, MAX)} />
+					<ProjectList projects={FEATURED_PROJECTS.slice(0, MAX)} />
 				</ProjectsGrid>
 
 				{FEATURED_PROJECTS.length > MAX && (
@@ -46,7 +46,7 @@ function Projects() {
 						<CollapsibleContent
 							render={
 								<ProjectsGrid className="screen-line-top-none [&_li:first-child]:screen-line-top-none pt-0">
-									<ProjectsList projects={FEATURED_PROJECTS.slice(MAX)} />
+									<ProjectList projects={FEATURED_PROJECTS.slice(MAX)} />
 								</ProjectsGrid>
 							}
 						/>
@@ -79,11 +79,23 @@ function Projects() {
 	);
 }
 
-export function ProjectsList({ projects }: { projects: ProjectItemProps[] }) {
+export function ProjectList({
+	projects,
+	loading = "lazy",
+}: {
+	projects: ProjectItemProps[];
+	loading?: "lazy" | "eager";
+}) {
 	return (
 		<>
-			{projects.map((project) => (
-				<ProjectItem key={project.id} {...project} />
+			{projects.map((project, index) => (
+				<ProjectItem
+					key={project.id}
+					{...project}
+					loading={
+						loading === "eager" ? (index <= 3 ? "eager" : "lazy") : "lazy"
+					}
+				/>
 			))}
 		</>
 	);

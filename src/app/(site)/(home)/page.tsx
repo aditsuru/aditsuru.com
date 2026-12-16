@@ -1,4 +1,5 @@
 import { About } from "@/components/features/about";
+import { FeaturedBlogList } from "@/components/features/blog";
 import { Contributions } from "@/components/features/contributions";
 import { Experiences } from "@/components/features/experiences";
 import { FeaturedTrack } from "@/components/features/featured-track";
@@ -20,6 +21,8 @@ export default function Page() {
 			<SocialLinks />
 			<PanelStripeDivider />
 			<FeaturedTrack />
+			<PanelStripeDivider />
+			<FeaturedBlogList />
 			<PanelStripeDivider />
 			<Projects />
 			<PanelStripeDivider />
