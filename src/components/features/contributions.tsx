@@ -79,23 +79,24 @@ const contributionsTheme = cva("", {
 
 async function Contributions() {
 	const contributions = getCachedContributions(GITHUB_USERNAME);
-	const season = await getCurrentSeason();
-
-	// temporarily fall back to default for seasons
-	const className =
+	const promise = getCurrentSeason().then((season) =>
+		// temporarily fall back to default for seasons
 		season.kind === "festival"
 			? contributionsTheme({ season: season.id })
-			: contributionsTheme({ season: "default" });
+			: contributionsTheme({ season: "default" })
+	);
 
 	return (
 		<Panel>
 			<PanelContent>
 				<Suspense fallback={<GitHubContributionsFallback />}>
-					<GitHubContributions
-						contributions={contributions}
-						githubProfileUrl={GITHUB_PROFILE_URL}
-						className={className}
-					/>
+					{promise.then((className) => (
+						<GitHubContributions
+							contributions={contributions}
+							githubProfileUrl={GITHUB_PROFILE_URL}
+							className={className}
+						/>
+					))}
 				</Suspense>
 			</PanelContent>
 		</Panel>
