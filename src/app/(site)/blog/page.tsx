@@ -24,7 +24,7 @@ export default async function Page() {
 		<div>
 			<PageHeader
 				eyebrow="Blog"
-				title="Things I made because I couldn't stop thinking about them."
+				title="Stories, notes, and things I learn along the way."
 			/>
 			<PanelStripeDivider />
 
