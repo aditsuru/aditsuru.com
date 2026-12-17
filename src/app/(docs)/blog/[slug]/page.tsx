@@ -27,6 +27,7 @@ import {
 	TooltipContent,
 	TooltipTrigger,
 } from "@/components/ui/tooltip";
+import { FramedImage } from "@/features/doc/components/embed";
 import { findNeighbour, getDocs } from "@/features/doc/data/documents";
 // import type { Doc } from "@/features/doc/types/document";
 // import { JSON_LD_ID } from "@/config/json-ld"
@@ -217,11 +218,7 @@ export default async function Page({ params }: PageProps<"/blog/[slug]">) {
 
 					<DocContentCol>
 						<div className="typeset max-w-none px-(--page-padding) py-8 [--page-padding:--spacing(6)]">
-							<p className="text-muted-foreground">
-								{doc.metadata.description}
-							</p>
-
-							<img
+							<FramedImage
 								alt="cover"
 								src={doc.metadata.cover}
 								width={1200}
@@ -231,11 +228,15 @@ export default async function Page({ params }: PageProps<"/blog/[slug]">) {
 								className="outline-subtle aspect-1200/630 rounded-xl object-cover object-center select-none"
 							/>
 
+							<p className="text-muted-foreground text-center">
+								{doc.metadata.description}
+							</p>
+
 							<div className="mt-4 lg:hidden">
 								<TOCInline items={toc} />
 							</div>
 
-							<div>
+							<div className="mt-8">
 								<MDX source={doc.content} />
 							</div>
 						</div>
@@ -244,7 +245,7 @@ export default async function Page({ params }: PageProps<"/blog/[slug]">) {
 					</DocContentCol>
 
 					<DocRightCol>
-						<div className="sticky top-[calc(var(--doc-cols-top,0)+(--spacing(3)))] translate-x-2 opacity-0 in-data-doc-cols-ready:opacity-100">
+						<div className="sticky top-1/2 translate-x-2 -translate-y-1/2 opacity-0 in-data-doc-cols-ready:opacity-100">
 							<TOCMinimap items={toc} />
 						</div>
 					</DocRightCol>
