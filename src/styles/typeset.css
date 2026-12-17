@@ -3,6 +3,8 @@
  * https://ui.shadcn.com/docs/typeset.
  */
 
+@import "katex/dist/katex.min.css";
+
 @layer components {
 	.typeset {
 		--typeset-font-body: inherit;

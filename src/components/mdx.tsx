@@ -1,8 +1,10 @@
 import { remarkHeading } from "fumadocs-core/mdx-plugins/remark-heading";
 import { MDXRemote, type MDXRemoteProps } from "next-mdx-remote/rsc";
 import rehypeExternalLinks from "rehype-external-links";
+import rehypeKatex from "rehype-katex";
 import rehypeSlug from "rehype-slug";
 import remarkGfm from "remark-gfm";
+import remarkMath from "remark-math";
 import { Callout } from "@/components/callout";
 import {
 	Table,
@@ -72,15 +74,19 @@ const components: MDXRemoteProps["components"] = {
 	YouTubeEmbed,
 	IframeEmbed,
 	FramedImage,
+	Spacer: ({ size = "2rem" }: { size?: string }) => (
+		<div style={{ height: size }} aria-hidden="true" />
+	),
 };
 
 const options: MDXRemoteProps["options"] = {
 	mdxOptions: {
-		remarkPlugins: [remarkGfm, remarkHeading],
+		remarkPlugins: [remarkGfm, remarkMath, remarkHeading],
 		rehypePlugins: [
 			[rehypeExternalLinks, { target: "_blank", rel: "nofollow noopener" }],
 			rehypeSlug,
 			[rehypeAddQueryParams, UTM_PARAMS],
+			rehypeKatex,
 		],
 	},
 };
