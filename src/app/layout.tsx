@@ -163,9 +163,9 @@ export default function RootLayout({
 		>
 			<body>
 				<Providers>
-					<div className="relative isolate flex min-h-dvh flex-col">
+					<div className="relative isolate flex min-h-dvh flex-col overflow-x-clip">
 						<Navbar />
-						{children}
+						<main>{children}</main>
 						<Footer />
 					</div>
 				</Providers>

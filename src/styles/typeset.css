@@ -11,6 +11,7 @@
 		--typeset-size: 1em;
 		--typeset-leading: 1.75;
 		--typeset-flow: 1.25em;
+		--typeset-body: var(--color-zinc-700, oklch(0.37 0.013 285.805));
 	}
 }
 
@@ -19,7 +20,7 @@
 		font-family: var(--typeset-font-body);
 		font-size: calc(var(--typeset-size) * 1.125);
 		line-height: var(--typeset-leading);
-		color: var(--color-foreground, currentColor);
+		color: var(--typeset-body);
 		overflow-wrap: break-word;
 		margin-trim: block-start;
 
@@ -35,6 +36,10 @@
 			--color-border,
 			color-mix(in oklab, currentColor 20%, transparent)
 		);
+	}
+
+	:where(.dark) .typeset {
+		--typeset-body: var(--color-zinc-300, oklch(0.871 0.006 286.286));
 	}
 
 	.typeset
@@ -56,8 +61,14 @@
 		&:where(h1, h2, h3, h4, h5, h6) {
 			color: var(--color-foreground, currentColor);
 			font-family: var(--typeset-font-heading);
-			font-weight: 600;
+			font-weight: 500;
+			letter-spacing: -0.025em;
+			text-wrap: pretty;
 			margin-block-end: 0;
+
+			@media (min-width: 48rem) {
+				text-wrap: balance;
+			}
 		}
 		&:where(h1) {
 			font-size: 1.75em;
@@ -104,13 +115,12 @@
 		&:where(h1 + *, h2 + *, h3 + *, h4 + *, h5 + *, h6 + *) {
 			margin-block-start: 1em;
 		}
-		&:where(:is(h1, h2, h3, h4) :is(code)) {
-			font-size: 0.9em;
-		}
 
 		/* Links. */
 		&:where(a) {
 			@apply link-underline;
+			font-weight: 400;
+			color: var(--color-foreground, currentColor);
 		}
 		&:where(a:focus-visible) {
 			outline: 2px solid var(--color-ring, currentColor);
@@ -120,10 +130,12 @@
 
 		/* Inline semantics. */
 		&:where(strong, b) {
-			font-weight: 600;
+			font-weight: 500;
+			color: var(--color-foreground, currentColor);
 		}
+
 		&:where(:is(h1, h2, h3, h4) :is(strong, b)) {
-			font-weight: 600;
+			font-weight: 500;
 		}
 		&:where(mark) {
 			background-color: color-mix(
@@ -202,9 +214,10 @@
 		}
 		&:where(ul > li)::marker {
 			color: color-mix(in oklab, currentColor 25%, transparent);
+			font-size: 0.75rem;
 		}
 		&:where(ol > li)::marker {
-			color: color-mix(in oklab, currentColor 25%, transparent);
+			color: var(--typeset-muted);
 		}
 
 		/* GFM task lists. */
@@ -240,6 +253,7 @@
 			border-block-end-width: 2px;
 			border-radius: min(calc(var(--radius, 0.5em) * 0.6), 0.35em);
 			padding: 0.0625em 0.35em;
+			color: var(--color-foreground, currentColor);
 		}
 
 		/* Definition lists. */
@@ -263,14 +277,21 @@
 
 		/* Inline code. */
 		&:where(:not(pre) > code) {
-			background-color: var(
-				--color-muted,
-				color-mix(in oklab, currentColor 8%, transparent)
+			background-color: color-mix(
+				in oklab,
+				var(--color-muted) 50%,
+				transparent
 			);
+			border: 1px solid var(--color-border, var(--typeset-rule));
+			border-radius: 0.375rem;
 			font-family: var(--typeset-font-mono);
-			font-size: 0.85em;
-			border-radius: min(calc(var(--radius, 0.5em) * 0.6), 0.35em);
-			padding: 0.125em 0.3em;
+			font-size: 0.875rem;
+			font-weight: 400;
+			padding: 1px 0.25rem;
+
+			@media (min-resolution: 2dppx) {
+				border-width: 0.5px;
+			}
 		}
 
 		/* Code blocks. */
@@ -300,7 +321,10 @@
 
 		/* Blockquote. */
 		&:where(blockquote) {
-			border-inline-start: 2px solid var(--typeset-rule);
+			border-inline-start: 1px solid var(--color-line, var(--typeset-rule));
+			color: var(--typeset-muted);
+			font-style: normal;
+			font-weight: 400;
 			padding-inline-start: 1em;
 			margin-block-start: var(--typeset-flow);
 			margin-block-end: 0;
@@ -310,7 +334,7 @@
 		/* Dividers. */
 		&:where(hr) {
 			border: 0;
-			border-block-start: 1px solid var(--typeset-rule);
+			border-block-start: 1px solid var(--color-line, var(--typeset-rule));
 			margin-block-start: calc(var(--typeset-flow) * 2.4);
 			margin-block-end: 0;
 		}
@@ -363,7 +387,7 @@
 		}
 
 		/* Tables. Separators sit on cells, not tr:last-child: append-safe.
-       Bare tables stay real tables (keep their semantics) and wrap to fit. */
+		   Bare tables stay real tables (keep their semantics) and wrap to fit. */
 		&:where(table) {
 			max-width: 100%;
 			font-size: 1em;
@@ -377,8 +401,8 @@
 		}
 
 		/* Horizontal scroll for any wide block. Wrap it and the wrapper owns the
-       flow margin. Tables shrink to fit, so widen the table to make it scroll
-       instead of compress. */
+		   flow margin. Tables shrink to fit, so widen the table to make it scroll
+		   instead of compress. */
 		&:where(.typeset-scroll) {
 			overflow-x: auto;
 			margin-block-start: var(--typeset-flow);
@@ -429,13 +453,6 @@
 			}
 			&:where(h1, h2, h3, h4) {
 				break-after: avoid;
-			}
-		}
-
-		/* Forced colors strips the code background, so give it a border. */
-		@media (forced-colors: active) {
-			&:where(:not(pre) > code) {
-				border: 1px solid;
 			}
 		}
 	}
