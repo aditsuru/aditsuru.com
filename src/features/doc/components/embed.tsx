@@ -51,10 +51,15 @@ export function FramedImage({
 }) {
 	const image = (
 		<img
-			{...props}
-			className={cn("outline-subtle", className)}
+			className={cn(
+				"outline-subtle aspect-1200/630 object-cover object-center select-none",
+				className
+			)}
 			loading={loading}
 			fetchPriority={loading === "eager" ? "high" : "auto"}
+			width={1200}
+			height={630}
+			{...props}
 		/>
 	);
 

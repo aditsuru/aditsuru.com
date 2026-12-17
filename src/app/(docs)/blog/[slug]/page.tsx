@@ -221,11 +221,8 @@ export default async function Page({ params }: PageProps<"/blog/[slug]">) {
 							<FramedImage
 								alt="cover"
 								src={doc.metadata.cover}
-								width={1200}
-								height={630}
 								loading="eager"
 								fetchPriority="high"
-								className="outline-subtle aspect-1200/630 rounded-xl object-cover object-center select-none"
 							/>
 
 							<p className="text-muted-foreground text-center">
