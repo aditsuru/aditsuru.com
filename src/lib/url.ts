@@ -1,3 +1,5 @@
+import { env } from "@/env";
+
 export function urlToName(url: string) {
 	return url.replace(/(^\w+:|^)\/\//, "");
 }
@@ -17,4 +19,8 @@ export function addQueryParams(
 	} catch {
 		return urlString;
 	}
+}
+
+export function absoluteUrl(path: string) {
+	return `${env.NEXT_PUBLIC_APP_URL}${path}`;
 }
