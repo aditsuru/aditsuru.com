@@ -22,9 +22,9 @@ export default function Page() {
 			<PanelStripeDivider />
 			<FeaturedTrack />
 			<PanelStripeDivider />
-			<FeaturedBlogList />
-			<PanelStripeDivider />
 			<Projects />
+			<PanelStripeDivider />
+			<FeaturedBlogList />
 			<PanelStripeDivider />
 			<Stack />
 			<PanelStripeDivider />

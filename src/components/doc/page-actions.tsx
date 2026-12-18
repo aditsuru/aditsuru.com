@@ -6,7 +6,6 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import {
 	ClaudeIcon,
 	CursorIcon,
-	GitHubIcon,
 	GrokIcon,
 	OpenAIIcon,
 	SciraIcon,
@@ -100,12 +99,6 @@ export function ViewOptions({
 		const q = getPrompt(fullMarkdownUrl, isComponent);
 
 		const _items = [
-			{
-				title: "Open in GitHub",
-				// Source files remain .mdx even though the public URL uses .md
-				href: `https://github.com/ncdai/chanhdai.com/blob/main/src/features/doc/content/${markdownUrl.replace(/^\//, "").replace(/\.md$/, ".mdx")}`,
-				icon: GitHubIcon,
-			},
 			{
 				title: "Open in ChatGPT",
 				href: `https://chatgpt.com/?${new URLSearchParams({
