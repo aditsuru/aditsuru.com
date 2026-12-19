@@ -245,7 +245,7 @@ export function docToMarkdown(doc: Doc) {
 		"",
 		`> ${description}`,
 		"",
-		`- URL: ${getAbsoluteUrl(getRelativeUrl(doc.slug))}`,
+		`- URL: ${getAbsoluteUrl(getRelativeUrl(doc.slug)).replace(".md", "")}`,
 		`- Published: ${createdAt.slice(0, 10)}`,
 		...(updatedAt ? [`- Updated: ${updatedAt.slice(0, 10)}`] : []),
 	];
