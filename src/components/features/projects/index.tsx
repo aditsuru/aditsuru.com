@@ -16,6 +16,10 @@ import {
 	CollapsibleContent,
 	CollapsibleTrigger,
 } from "@/components/primitive/collapsible";
+import {
+	HandwrittenArrow,
+	HandwrittenNote,
+} from "@/components/primitive/handwritten-note";
 import { Button } from "@/components/ui/button";
 import { PROJECTS } from "@/data/projects";
 import { cn } from "@/lib/utils";
@@ -36,7 +40,7 @@ function Projects() {
 					<PanelTitleCopy id={ID} />
 				</PanelTitle>
 			</PanelHeader>
-			<PanelContent className="p-0">
+			<PanelContent className="relative p-0">
 				<ProjectsGrid>
 					<ProjectList projects={FEATURED_PROJECTS.slice(0, MAX)} />
 				</ProjectsGrid>
@@ -74,6 +78,10 @@ function Projects() {
 						</div>
 					</Collapsible>
 				)}
+				<HandwrittenNote className="-top-2 right-full mr-4 hidden w-25 flex-col items-end lg:flex">
+					<span className="-rotate-6">crafted by me</span>
+					<HandwrittenArrow className="size-7 translate-x-3 -scale-x-100 -rotate-6" />
+				</HandwrittenNote>
 			</PanelContent>
 		</Panel>
 	);

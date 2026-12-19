@@ -25,7 +25,7 @@ export const USER = {
 - For the past few years, I've been designing websites, writing full-stack code, and obsessing over animations.
 - I've always been pushing my frontend skills further, writing clean and dependable code! Open to freelance projects.
   
-And I'm pretty ${emoji("spidey-eyes")} sure you know the rest—if not, keep scrolling!`,
+And I'm pretty sure you know the rest—if not, keep scrolling! ${emoji("spidey-eyes")}`,
 	quote:
 		"If there’s something you want in life, you have to go all out to claim it for yourself. Life’s more fun that way.",
 };

@@ -30,7 +30,7 @@ export default async function Page() {
 
 			<Panel>
 				<PanelContent>
-					<Suspense fallback={<div className="h-10" />}>
+					<Suspense fallback={<div className="h-8" />}>
 						<PostSearchInput />
 					</Suspense>
 				</PanelContent>

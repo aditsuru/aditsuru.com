@@ -143,7 +143,7 @@ export function Footer() {
 							</ul>
 						</Field>
 
-						<Field className="col-span-2" label="Design inspired by">
+						<Field className="col-span-2" label="Adapted from">
 							<a
 								className="link-underline"
 								href={addQueryParams("https://chanhdai.com", UTM_PARAMS)}

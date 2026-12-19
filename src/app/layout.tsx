@@ -10,6 +10,7 @@ import "@/styles/globals.css";
 import { Providers } from "@/app/providers";
 import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
+import { ScrollToTop } from "@/components/scroll-to-top";
 import { cn } from "@/lib/utils";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
@@ -168,6 +169,7 @@ export default function RootLayout({
 						<main>{children}</main>
 						<Footer />
 					</div>
+					<ScrollToTop />
 				</Providers>
 			</body>
 		</html>

@@ -6,8 +6,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import {
 	ClaudeIcon,
 	CursorIcon,
-	GitHubIcon,
 	GrokIcon,
+	MarkdownIcon,
 	OpenAIIcon,
 	SciraIcon,
 	V0Icon,
@@ -24,11 +24,14 @@ import {
 	DropdownMenuItem,
 	DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { getAbsoluteUrl, getRawUrl } from "@/features/doc/lib/url";
+import type { Doc } from "@/features/doc/types/document";
 import type { CopyState } from "@/hooks/use-copy-to-clipboard";
+import { docToMarkdown } from "../../features/doc/data/raw";
 
 const RESET_DELAY_MS = 1500;
 
-export function LLMCopyButton({ content }: { content: string }) {
+export function LLMCopyButton({ doc }: { doc: Doc }) {
 	const [state, setState] = useState<CopyState>("idle");
 	const resetTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
@@ -42,7 +45,7 @@ export function LLMCopyButton({ content }: { content: string }) {
 		if (state !== "idle") return;
 
 		try {
-			await navigator.clipboard.writeText(content);
+			await navigator.clipboard.writeText(docToMarkdown(doc));
 			success();
 			setState("done");
 		} catch {
@@ -85,26 +88,22 @@ Be ready to answer follow-up questions and help debug issues based on the docume
 }
 
 export function ViewOptions({
-	markdownUrl,
+	slug,
 	isComponent = false,
 }: {
-	markdownUrl: string;
+	slug: string;
 	isComponent?: boolean;
 }) {
 	const items = useMemo(() => {
-		const fullMarkdownUrl =
-			typeof window !== "undefined"
-				? new URL(markdownUrl, window.location.origin).toString()
-				: markdownUrl;
+		const fullMarkdownUrl = getAbsoluteUrl(getRawUrl(slug));
 
 		const q = getPrompt(fullMarkdownUrl, isComponent);
 
 		const _items = [
 			{
-				title: "Open in GitHub",
-				// Source files remain .mdx even though the public URL uses .md
-				href: `https://github.com/ncdai/chanhdai.com/blob/main/src/features/doc/content/${markdownUrl.replace(/^\//, "").replace(/\.md$/, ".mdx")}`,
-				icon: GitHubIcon,
+				title: "View as Markdown",
+				href: fullMarkdownUrl,
+				icon: MarkdownIcon,
 			},
 			{
 				title: "Open in ChatGPT",
@@ -155,7 +154,7 @@ export function ViewOptions({
 		}
 
 		return _items;
-	}, [markdownUrl, isComponent]);
+	}, [slug, isComponent]);
 
 	return (
 		<DropdownMenu>
@@ -194,19 +193,18 @@ export function ViewOptions({
 }
 
 export function LLMCopyButtonWithViewOptions({
-	content,
-	markdownUrl,
+	doc,
 	isComponent = false,
 }: {
-	content: string;
-	markdownUrl: string;
+	doc: Doc;
+
 	isComponent?: boolean;
 }) {
 	return (
 		<ButtonGroup>
-			<LLMCopyButton content={content} />
+			<LLMCopyButton doc={doc} />
 			<ButtonGroupSeparator className="border-secondary border-y-4 data-vertical:my-0 dark:bg-white/20" />
-			<ViewOptions markdownUrl={markdownUrl} isComponent={isComponent} />
+			<ViewOptions slug={doc.slug} isComponent={isComponent} />
 		</ButtonGroup>
 	);
 }
