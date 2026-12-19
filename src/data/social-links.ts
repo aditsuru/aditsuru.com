@@ -7,7 +7,8 @@ import {
 
 export const SOCIAL = {
 	twitter: {
-		title: "Twitter",
+		title: "X (formerly Twitter)",
+		hideTitle: true,
 		handle: "@aditsuru",
 		href: "https://x.com/aditsuru",
 		Icon: XIcon,
@@ -36,6 +37,7 @@ export const SOCIAL_LINKS: SocialLink[] = Object.values(SOCIAL);
 
 export type SocialLink = {
 	title: string;
+	hideTitle?: boolean;
 	handle: string;
 	href: string;
 	Icon: React.ComponentType<React.SVGProps<SVGSVGElement>>;

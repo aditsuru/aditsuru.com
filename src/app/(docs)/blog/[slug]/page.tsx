@@ -127,10 +127,7 @@ export default async function Page({ params }: PageProps<"/blog/[slug]">) {
 						/>
 
 						<div className="flex items-center gap-2">
-							<LLMCopyButtonWithViewOptions
-								markdownUrl={`/blog/${doc.slug}.md`}
-								content={doc.content}
-							/>
+							<LLMCopyButtonWithViewOptions doc={doc} />
 
 							<DocShareMenu
 								title={doc.metadata.title}
@@ -217,7 +214,7 @@ export default async function Page({ params }: PageProps<"/blog/[slug]">) {
 					<DocLeftCol />
 
 					<DocContentCol>
-						<div className="typeset max-w-none px-(--page-padding) py-8 [--page-padding:--spacing(6)]">
+						<div className="typeset max-w-none px-(--page-padding) pt-6 pb-8 [--page-padding:--spacing(6)]">
 							<FramedImage
 								alt="cover"
 								src={doc.metadata.cover}
@@ -225,7 +222,7 @@ export default async function Page({ params }: PageProps<"/blog/[slug]">) {
 								fetchPriority="high"
 							/>
 
-							<p className="text-muted-foreground text-center">
+							<p className="text-muted-foreground max-md:text-base md:text-center">
 								{doc.metadata.description}
 							</p>
 

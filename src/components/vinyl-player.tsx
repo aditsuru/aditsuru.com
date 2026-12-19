@@ -175,7 +175,7 @@ function VinylLyrics({
 					{active && (
 						<motion.p
 							key={line}
-							className="font-lyrics col-start-1 row-start-1 text-[1.35rem] leading-[1.2] font-bold tracking-tighter text-balance"
+							className="font-lyrics col-start-1 row-start-1 text-[1.35rem] leading-[1.2] font-bold tracking-tighter text-pretty"
 							initial={{ opacity: 0 }}
 							animate={{ opacity: 1 }}
 							exit={{ opacity: 0 }}

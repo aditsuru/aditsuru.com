@@ -34,7 +34,11 @@ export function SocialLinks() {
 								render={
 									<a href={item.href} target="_blank" rel="noopener">
 										<item.Icon />
-										{item.title}
+										{item.hideTitle ? (
+											<span className="sr-only">{item.title}</span>
+										) : (
+											item.title
+										)}
 									</a>
 								}
 							/>
