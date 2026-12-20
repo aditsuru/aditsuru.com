@@ -2,6 +2,7 @@ import { remark } from "remark";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 import remarkMdx from "remark-mdx";
+import { USER } from "@/data/user";
 import { env } from "@/env";
 import { getAbsoluteUrl, getRelativeUrl } from "@/features/doc/lib/url";
 import type { Doc } from "@/features/doc/types/document";
@@ -245,6 +246,7 @@ export function docToMarkdown(doc: Doc) {
 		"",
 		`> ${description}`,
 		"",
+		`- Author: ${USER.fullName}`,
 		`- URL: ${getAbsoluteUrl(getRelativeUrl(doc.slug)).replace(".md", "")}`,
 		`- Published: ${createdAt.slice(0, 10)}`,
 		...(updatedAt ? [`- Updated: ${updatedAt.slice(0, 10)}`] : []),
