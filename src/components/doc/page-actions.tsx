@@ -24,14 +24,11 @@ import {
 	DropdownMenuItem,
 	DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { getAbsoluteUrl, getRawUrl } from "@/features/doc/lib/url";
-import type { Doc } from "@/features/doc/types/document";
 import type { CopyState } from "@/hooks/use-copy-to-clipboard";
-import { docToMarkdown } from "../../features/doc/data/raw";
 
 const RESET_DELAY_MS = 1500;
 
-export function LLMCopyButton({ doc }: { doc: Doc }) {
+export function LLMCopyButton({ markdown }: { markdown: string }) {
 	const [state, setState] = useState<CopyState>("idle");
 	const resetTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
@@ -45,7 +42,7 @@ export function LLMCopyButton({ doc }: { doc: Doc }) {
 		if (state !== "idle") return;
 
 		try {
-			await navigator.clipboard.writeText(docToMarkdown(doc));
+			await navigator.clipboard.writeText(markdown);
 			success();
 			setState("done");
 		} catch {
@@ -88,21 +85,19 @@ Be ready to answer follow-up questions and help debug issues based on the docume
 }
 
 export function ViewOptions({
-	slug,
+	rawUrl,
 	isComponent = false,
 }: {
-	slug: string;
+	rawUrl: string;
 	isComponent?: boolean;
 }) {
 	const items = useMemo(() => {
-		const fullMarkdownUrl = getAbsoluteUrl(getRawUrl(slug));
-
-		const q = getPrompt(fullMarkdownUrl, isComponent);
+		const q = getPrompt(rawUrl, isComponent);
 
 		const _items = [
 			{
 				title: "View as Markdown",
-				href: fullMarkdownUrl,
+				href: rawUrl,
 				icon: MarkdownIcon,
 			},
 			{
@@ -154,7 +149,7 @@ export function ViewOptions({
 		}
 
 		return _items;
-	}, [slug, isComponent]);
+	}, [rawUrl, isComponent]);
 
 	return (
 		<DropdownMenu>
@@ -193,18 +188,19 @@ export function ViewOptions({
 }
 
 export function LLMCopyButtonWithViewOptions({
-	doc,
+	markdown,
+	rawUrl,
 	isComponent = false,
 }: {
-	doc: Doc;
-
+	markdown: string;
+	rawUrl: string;
 	isComponent?: boolean;
 }) {
 	return (
 		<ButtonGroup>
-			<LLMCopyButton doc={doc} />
+			<LLMCopyButton markdown={markdown} />
 			<ButtonGroupSeparator className="border-secondary border-y-4 data-vertical:my-0 dark:bg-white/20" />
-			<ViewOptions slug={doc.slug} isComponent={isComponent} />
+			<ViewOptions rawUrl={rawUrl} isComponent={isComponent} />
 		</ButtonGroup>
 	);
 }

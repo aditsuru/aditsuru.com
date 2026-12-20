@@ -28,7 +28,17 @@ import {
 	TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { FramedImage } from "@/features/doc/components/embed";
-import { findNeighbour, getDocs } from "@/features/doc/data/documents";
+import {
+	findNeighbour,
+	getDocsByCategory,
+} from "@/features/doc/data/documents";
+import { getDocMarkdown } from "@/features/doc/data/markdown";
+import { BLOG_CATEGORY } from "@/features/doc/lib/constants";
+import {
+	getAbsoluteUrl,
+	getDocPath,
+	getDocRawPath,
+} from "@/features/doc/lib/url";
 // import type { Doc } from "@/features/doc/types/document";
 // import { JSON_LD_ID } from "@/config/json-ld"
 // import { jsonLdBreadcrumbList, JsonLdScript } from "@/lib/json-ld"
@@ -37,7 +47,7 @@ import { findNeighbour, getDocs } from "@/features/doc/data/documents";
 export const instant = false;
 
 export async function generateStaticParams() {
-	const docs = await getDocs();
+	const docs = await getDocsByCategory(BLOG_CATEGORY);
 	return docs.map((doc) => ({ slug: doc.slug }));
 }
 
@@ -71,7 +81,7 @@ export async function generateStaticParams() {
 
 export default async function Page({ params }: PageProps<"/blog/[slug]">) {
 	const slug = (await params).slug;
-	const allDocs = await getDocs();
+	const allDocs = await getDocsByCategory(BLOG_CATEGORY);
 	const doc = allDocs.find((d) => d.slug === slug);
 
 	if (!doc) {
@@ -79,6 +89,8 @@ export default async function Page({ params }: PageProps<"/blog/[slug]">) {
 	}
 
 	const toc = getTableOfContents(doc.content);
+	const markdown = await getDocMarkdown(BLOG_CATEGORY, slug);
+	const rawUrl = getAbsoluteUrl(getDocRawPath(BLOG_CATEGORY, slug));
 
 	const { previous, next } = findNeighbour(allDocs, slug);
 
@@ -104,8 +116,10 @@ export default async function Page({ params }: PageProps<"/blog/[slug]">) {
 			/> */}
 
 			<DocKeyboardShortcuts
-				previous={previous ? (`/blog/${previous.slug}` as Route) : null}
-				next={next ? (`/blog/${next.slug}` as Route) : null}
+				previous={
+					previous ? (getDocPath(BLOG_CATEGORY, previous.slug) as Route) : null
+				}
+				next={next ? (getDocPath(BLOG_CATEGORY, next.slug) as Route) : null}
 			/>
 
 			<DocPageRoot>
@@ -127,11 +141,14 @@ export default async function Page({ params }: PageProps<"/blog/[slug]">) {
 						/>
 
 						<div className="flex items-center gap-2">
-							<LLMCopyButtonWithViewOptions doc={doc} />
+							<LLMCopyButtonWithViewOptions
+								markdown={markdown}
+								rawUrl={rawUrl}
+							/>
 
 							<DocShareMenu
 								title={doc.metadata.title}
-								url={`/blog/${doc.slug}`}
+								url={getDocPath(BLOG_CATEGORY, doc.slug)}
 							/>
 
 							{previous && (
@@ -145,7 +162,7 @@ export default async function Page({ params }: PageProps<"/blog/[slug]">) {
 												nativeButton={false}
 												render={
 													<Link
-														href={`/blog/${previous.slug}`}
+														href={getDocPath(BLOG_CATEGORY, previous.slug)}
 														aria-label="Previous post"
 													>
 														<ArrowLeftIcon strokeWidth={1.75} />
@@ -176,7 +193,7 @@ export default async function Page({ params }: PageProps<"/blog/[slug]">) {
 												nativeButton={false}
 												render={
 													<Link
-														href={`/blog/${next.slug}`}
+														href={getDocPath(BLOG_CATEGORY, next.slug)}
 														aria-label="Next post"
 													>
 														<ArrowRightIcon strokeWidth={1.75} />

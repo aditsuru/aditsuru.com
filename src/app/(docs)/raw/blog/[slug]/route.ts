@@ -1,28 +1,33 @@
 import type { NextRequest } from "next/server";
-import { getDocs } from "@/features/doc/data/documents";
-import { docToMarkdown } from "@/features/doc/data/raw";
+import { getDocsByCategory } from "@/features/doc/data/documents";
+import { getDocMarkdown } from "@/features/doc/data/markdown";
+import { BLOG_CATEGORY } from "@/features/doc/lib/constants";
+
+const EXTENSION = ".md";
+
+export async function generateStaticParams() {
+	const docs = await getDocsByCategory(BLOG_CATEGORY);
+	return docs.map((doc) => ({ slug: `${doc.slug}${EXTENSION}` }));
+}
 
 export async function GET(
 	_request: NextRequest,
 	{ params }: { params: Promise<{ slug: string }> }
 ) {
-	const { slug } = await params;
-	const cleanSlug = slug.replace(".md", "");
+	const { slug: param } = await params;
 
-	const post = [...(await getDocs())].find((p) => p.slug === cleanSlug);
-
-	if (!post) {
+	if (!param.endsWith(EXTENSION)) {
 		return new Response("Not Found", { status: 404 });
 	}
 
-	const markdown = docToMarkdown({
-		content: post.content,
-		metadata: post.metadata,
-		slug,
-	});
+	const slug = param.slice(0, -EXTENSION.length);
+	const docs = await getDocsByCategory(BLOG_CATEGORY);
 
-	return new Response(markdown, {
-		status: 200,
+	if (!docs.some((doc) => doc.slug === slug)) {
+		return new Response("Not Found", { status: 404 });
+	}
+
+	return new Response(await getDocMarkdown(BLOG_CATEGORY, slug), {
 		headers: {
 			"Content-Type": "text/markdown; charset=utf-8",
 			"Content-Disposition": "inline",

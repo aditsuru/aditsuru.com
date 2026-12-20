@@ -1,10 +1,15 @@
+import "server-only";
+
+import { cacheLife, cacheTag } from "next/cache";
 import { remark } from "remark";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 import remarkMdx from "remark-mdx";
+import { DOC_GITHUB_CONFIG } from "@/config/site";
 import { USER } from "@/data/user";
 import { env } from "@/env";
-import { getAbsoluteUrl, getRelativeUrl } from "@/features/doc/lib/url";
+import { getDocsByCategory } from "@/features/doc/data/documents";
+import { getAbsoluteUrl, getDocPath } from "@/features/doc/lib/url";
 import type { Doc } from "@/features/doc/types/document";
 
 type MdNode = {
@@ -247,10 +252,24 @@ export function docToMarkdown(doc: Doc) {
 		`> ${description}`,
 		"",
 		`- Author: ${USER.fullName}`,
-		`- URL: ${getAbsoluteUrl(getRelativeUrl(doc.slug)).replace(".md", "")}`,
+		`- URL: ${getAbsoluteUrl(getDocPath(doc.metadata.category, doc.slug))}`,
 		`- Published: ${createdAt.slice(0, 10)}`,
 		...(updatedAt ? [`- Updated: ${updatedAt.slice(0, 10)}`] : []),
 	];
 
 	return `${header.join("\n")}\n\n${convertBody(doc.content)}\n`;
+}
+
+export async function getDocMarkdown(category: string, slug: string) {
+	"use cache";
+	cacheLife("max");
+	cacheTag(DOC_GITHUB_CONFIG.CACHE_TAG);
+
+	const doc = (await getDocsByCategory(category)).find((d) => d.slug === slug);
+
+	if (!doc) {
+		throw new Error(`[docs] No markdown for ${category}/${slug}`);
+	}
+
+	return docToMarkdown(doc);
 }
