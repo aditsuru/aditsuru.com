@@ -2,7 +2,7 @@ import { cdnUrl } from "@/lib/cdn";
 import { emoji } from "@/lib/emoji";
 
 export const USER = {
-	displayName: "Aditya Chandra",
+	fullName: "Aditya Chandra",
 	email: "me@aditsuru.com",
 	handle: "aditsuru",
 	avatars: [

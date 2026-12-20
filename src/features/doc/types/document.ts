@@ -13,6 +13,7 @@ export const frontmatterSchema = z.object({
 	updatedAt: isoDate.optional(),
 	pinned: z.boolean().optional(),
 	featured: z.boolean().optional(),
+	draft: z.boolean().optional(),
 });
 
 export type Frontmatter = z.infer<typeof frontmatterSchema>;

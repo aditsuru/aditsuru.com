@@ -43,16 +43,16 @@ export async function getTree(): Promise<TreeEntry[]> {
 	);
 }
 
-export async function getSource(path: string): Promise<string> {
+async function getSource(sha: string): Promise<string> {
+	"use cache";
+	cacheLife("max");
+
 	const res = await fetch(
-		`https://api.github.com/repos/${OWNER}/${REPO}/contents/${path}?ref=${BRANCH}`,
-		{
-			headers: { ...headers, Accept: "application/vnd.github.raw+json" },
-		}
+		`https://api.github.com/repos/${OWNER}/${REPO}/git/blobs/${sha}`,
+		{ headers: { ...headers, Accept: "application/vnd.github.raw+json" } }
 	);
 
-	if (!res.ok)
-		throw new Error(`Content fetch failed for ${path}: ${res.status}`);
+	if (!res.ok) throw new Error(`Blob fetch failed for ${sha}: ${res.status}`);
 
 	return res.text();
 }
@@ -74,7 +74,7 @@ export async function getDocs(): Promise<Doc[]> {
 				return null;
 			}
 
-			const parsed = parseDoc(await getSource(item.path), item.path);
+			const parsed = parseDoc(await getSource(item.sha), item.path);
 			if (!parsed) return null;
 
 			return {
@@ -86,6 +86,16 @@ export async function getDocs(): Promise<Doc[]> {
 	).filter((d): d is NonNullable<typeof d> => d !== null);
 
 	return sortDocs(docs);
+}
+
+export async function getDocsByCategory(category: string) {
+	const includeDrafts = process.env.NODE_ENV === "development";
+
+	return (await getDocs()).filter(
+		(doc) =>
+			doc.metadata.category === category &&
+			(includeDrafts || doc.metadata.draft !== true)
+	);
 }
 
 export function findNeighbour(docs: Doc[], slug: string) {

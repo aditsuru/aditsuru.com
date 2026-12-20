@@ -55,12 +55,12 @@ export const EXPERIENCES: Experience[] = [
 				id: "1",
 				title: "Community Lead",
 				employmentPeriod: {
-					start: "12.2024", // Update with your exact start/end dates
+					start: "12.2024",
 					end: "05.2026",
 				},
 				employmentType: "Community",
 				icon: <LightbulbIcon />,
-				description: `- Built and managed an online tech community of 100–200 members focused on learning and collaboration.
+				description: `- Built and managed an online tech community of 200–300 members focused on learning and collaboration.
 - Coordinated multiple projects, managing task distribution, team collaboration, timelines, and progress toward delivery.
 - Organized group discussions, peer learning sessions, and open-source prototype builds on [Discord](https://discord.gg/HP2YPGSrWU).
 - Guided members through foundational programming concepts, workflows, and project planning.`,
