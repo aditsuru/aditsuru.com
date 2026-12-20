@@ -11,12 +11,13 @@ import {
 } from "@/components/layout/panel";
 import { PanelTitleCopy } from "@/components/layout/panel-title-copy";
 import { Button } from "@/components/ui/button";
-import { getDocs } from "@/features/doc/data/documents";
+import { getDocsByCategory } from "@/features/doc/data/documents";
+import { BLOG_CATEGORY } from "@/features/doc/lib/constants";
 
 const ID = "blog";
 
 async function FeaturedBlogList() {
-	const posts = await getDocs();
+	const posts = await getDocsByCategory(BLOG_CATEGORY);
 
 	const featured = [...posts].filter((item) => item.metadata.featured);
 

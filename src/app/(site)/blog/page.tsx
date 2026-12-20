@@ -13,11 +13,12 @@ import {
 	PanelTitle,
 	PanelTitleSup,
 } from "@/components/layout/panel";
-import { getDocs } from "@/features/doc/data/documents";
+import { getDocsByCategory } from "@/features/doc/data/documents";
+import { BLOG_CATEGORY } from "@/features/doc/lib/constants";
 import type { Doc } from "@/features/doc/types/document";
 
 export default async function Page() {
-	const posts = await getDocs();
+	const posts = await getDocsByCategory(BLOG_CATEGORY);
 	const items = posts.map((p) => ({ slug: p.slug, metadata: p.metadata })); // no content
 
 	return (

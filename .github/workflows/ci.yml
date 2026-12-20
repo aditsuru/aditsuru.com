@@ -28,4 +28,13 @@ jobs:
         run: bun run typecheck
 
       - name: Build
+        if: >-
+          github.event_name == 'push' ||
+          github.event.pull_request.head.repo.full_name == github.repository
+
+        env:
+          NEXT_PUBLIC_GITHUB_CONTRIBUTIONS_API_URL: "https://github-contributions-api.jogruber.de/v4"
+          GITHUB_WEBHOOK_SECRET: "ci-build-placeholder-not-used-at-runtime"
+          GITHUB_TOKEN: ${{ secrets.GH_PAT }}
+
         run: bun run build
