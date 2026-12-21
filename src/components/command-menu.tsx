@@ -1,13 +1,13 @@
 "use client";
 
 import {
-	BookOpenTextIcon,
 	BoxIcon,
 	BriefcaseIcon,
 	ClapperboardIcon,
 	LayersIcon,
 	MonitorIcon,
 	MoonIcon,
+	NewspaperIcon,
 	SearchIcon,
 	StarIcon,
 	SunIcon,
@@ -36,7 +36,7 @@ const ICON_STYLE = "text-muted-foreground size-4";
 const PAGES = [
 	{ title: "Home", href: "/", Icon: AditsuruMark },
 	{ title: "Components", href: "/components", Icon: ReactIcon },
-	{ title: "Blog", href: "/blog", Icon: BookOpenTextIcon },
+	{ title: "Blog", href: "/blog", Icon: NewspaperIcon },
 	{ title: "Projects", href: "/projects", Icon: BoxIcon },
 	{ title: "Picks", href: "/picks", Icon: ClapperboardIcon },
 ];
@@ -53,7 +53,7 @@ const SECTIONS = [
 		title: "Blog",
 		id: "blog",
 		keywords: ["posts", "articles", "writing"],
-		Icon: BookOpenTextIcon,
+		Icon: NewspaperIcon,
 	},
 	{
 		title: "Featured",
@@ -81,7 +81,13 @@ const THEMES = [
 	{ title: "System", value: "system", Icon: MonitorIcon },
 ] as const;
 
-export const CommandMenu = () => {
+export type CommandDocItem = {
+	title: string;
+	href: string;
+	group: "Blog" | "Components";
+};
+
+export const CommandMenu = ({ docs }: { docs: CommandDocItem[] }) => {
 	const [open, setOpen] = useState(false);
 	const router = useRouter();
 	const { setTheme } = useTheme();
@@ -166,6 +172,21 @@ export const CommandMenu = () => {
 									{title}
 								</CommandItem>
 							))}
+						</CommandGroup>
+
+						<CommandGroup heading="Blog">
+							{docs
+								.filter(({ group }) => group === "Blog")
+								.map(({ title, href }) => (
+									<CommandItem
+										key={href}
+										value={`${title} page`}
+										onSelect={() => go(href)}
+									>
+										<NewspaperIcon className={ICON_STYLE} />
+										{title}
+									</CommandItem>
+								))}
 						</CommandGroup>
 
 						<CommandGroup heading="Theme">

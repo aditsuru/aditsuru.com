@@ -60,7 +60,7 @@ function ProjectItem({
 			/>
 
 			<div className="mt-2 flex flex-col gap-2 p-2">
-				<h3 className="type-4">
+				<h3 className="type-4 wrap-anywhere">
 					<a
 						className="inline-flex items-center gap-1"
 						href={addQueryParams(demoUrl, UTM_PARAMS)}
