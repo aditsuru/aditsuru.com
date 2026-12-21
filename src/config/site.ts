@@ -16,5 +16,5 @@ export const DOC_GITHUB_CONFIG = {
 	OWNER: "aditsuru",
 	REPO: "aditsuru.com-blogs",
 	BRANCH: "main",
-	CACHE_TAG: "blog-documents",
+	CACHE_TAG: "documents",
 };
