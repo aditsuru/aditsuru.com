@@ -49,7 +49,7 @@ export async function POST(request: Request) {
 		return NextResponse.json({ ok: true, ignored: payload.ref });
 	}
 
-	revalidateTag(DOC_GITHUB_CONFIG.CACHE_TAG, "max");
+	revalidateTag(DOC_GITHUB_CONFIG.CACHE_TAG, { expire: 0 });
 
 	return NextResponse.json({ revalidated: true });
 }
