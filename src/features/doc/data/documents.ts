@@ -5,76 +5,40 @@ import matter from "gray-matter";
 import { cacheLife, cacheTag } from "next/cache";
 import { DOC_GITHUB_CONFIG } from "@/config/site";
 import { env } from "@/env";
+import { listGithubFiles } from "@/features/doc/data/sources/github";
+import { listLocalFiles } from "@/features/doc/data/sources/local";
 import { type Doc, frontmatterSchema } from "@/features/doc/types/document";
 
-const { OWNER, REPO, BRANCH, CACHE_TAG } = DOC_GITHUB_CONFIG;
+const { CACHE_TAG } = DOC_GITHUB_CONFIG;
 
 const BATCH_SIZE = 10;
 
-const headers = {
-	Accept: "application/vnd.github+json",
-	Authorization: `Bearer ${env.GITHUB_TOKEN}`,
-	"X-GitHub-Api-Version": "2026-03-10",
-};
+function listFiles() {
+	const localDir = env.CONTENT_LOCAL_DIR;
 
-type TreeEntry = {
-	path: string;
-	type: "blob" | "tree";
-	sha: string;
-	size?: number;
-};
-
-export async function getTree(): Promise<TreeEntry[]> {
-	const res = await fetch(
-		`https://api.github.com/repos/${OWNER}/${REPO}/git/trees/${BRANCH}?recursive=1`,
-		{ headers }
-	);
-
-	if (!res.ok) throw new Error(`Tree fetch failed: ${res.status}`);
-
-	const data = await res.json();
-
-	if (data.truncated) {
-		console.warn("Tree truncated. Walk sub-trees non-recursively instead.");
-	}
-
-	return (data.tree as TreeEntry[]).filter(
-		(e) => e.type === "blob" && e.path.endsWith(".mdx")
-	);
+	return process.env.NODE_ENV === "development" && localDir
+		? listLocalFiles(localDir)
+		: listGithubFiles();
 }
 
-async function getSource(sha: string): Promise<string> {
-	"use cache";
-	cacheLife("max");
-
-	const res = await fetch(
-		`https://api.github.com/repos/${OWNER}/${REPO}/git/blobs/${sha}`,
-		{ headers: { ...headers, Accept: "application/vnd.github.raw+json" } }
-	);
-
-	if (!res.ok) throw new Error(`Blob fetch failed for ${sha}: ${res.status}`);
-
-	return res.text();
-}
-
-export async function getDocs(): Promise<Doc[]> {
+async function getDocs(): Promise<Doc[]> {
 	"use cache";
 	cacheLife("max");
 	cacheTag(CACHE_TAG);
 
-	const tree = await getTree();
+	const files = await listFiles();
 
 	const docs = (
-		await mapInBatches(tree, BATCH_SIZE, async (item) => {
-			const parts = item.path.replace(/\.mdx$/, "").split("/");
+		await mapInBatches(files, BATCH_SIZE, async (file) => {
+			const parts = file.path.replace(/\.mdx$/, "").split("/");
 			const category = parts.at(-2);
 
 			if (!category) {
-				console.error(`[docs] Skipping ${item.path}: no category folder`);
+				console.error(`[docs] Skipping ${file.path}: no category folder`);
 				return null;
 			}
 
-			const parsed = parseDoc(await getSource(item.sha), item.path);
+			const parsed = parseDoc(await file.read(), file.path);
 			if (!parsed) return null;
 
 			return {

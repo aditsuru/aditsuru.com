@@ -6,6 +6,7 @@ export const env = createEnv({
 	server: {
 		GITHUB_TOKEN: z.string(),
 		GITHUB_WEBHOOK_SECRET: z.string(),
+		CONTENT_LOCAL_DIR: z.string().optional(),
 	},
 
 	// Public variables
