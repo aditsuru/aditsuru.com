@@ -11,6 +11,7 @@ import {
 	DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { toast } from "@/components/ui/toast";
+import { track } from "@/lib/events";
 
 export function DocShareMenu({ title, url }: { title: string; url: string }) {
 	const absoluteUrl = url.startsWith("http")
@@ -43,9 +44,12 @@ export function DocShareMenu({ title, url }: { title: string; url: string }) {
 				finalFocus={false}
 			>
 				<DropdownMenuItem
-					onClick={() => {
-						copyText(absoluteUrl);
-						toast.add({ type: "success", title: "Link copied" });
+					onClick={async () => {
+						const ok = await copyText(absoluteUrl);
+						if (ok) {
+							track("doc_shared", { method: "copy_link" });
+							toast.add({ type: "success", title: "Link copied" });
+						}
 					}}
 				>
 					<LinkIcon strokeWidth={1.75} />
@@ -53,6 +57,7 @@ export function DocShareMenu({ title, url }: { title: string; url: string }) {
 				</DropdownMenuItem>
 
 				<DropdownMenuItem
+					onClick={() => track("doc_shared", { method: "x" })}
 					render={
 						<a
 							href={`https://x.com/intent/tweet?url=${urlEncoded}`}
@@ -66,6 +71,7 @@ export function DocShareMenu({ title, url }: { title: string; url: string }) {
 				</DropdownMenuItem>
 
 				<DropdownMenuItem
+					onClick={() => track("doc_shared", { method: "linkedin" })}
 					render={
 						<a
 							href={`https://www.linkedin.com/sharing/share-offsite?url=${urlEncoded}`}
@@ -82,7 +88,10 @@ export function DocShareMenu({ title, url }: { title: string; url: string }) {
 					<DropdownMenuItem
 						closeOnClick={false}
 						onClick={() => {
-							navigator.share({ title, url: absoluteUrl }).catch(() => {});
+							navigator
+								.share({ title, url: absoluteUrl })
+								.then(() => track("doc_shared", { method: "native" }))
+								.catch(() => {});
 						}}
 					>
 						<EllipsisIcon strokeWidth={1.75} />

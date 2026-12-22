@@ -25,6 +25,7 @@ import {
 	DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import type { CopyState } from "@/hooks/use-copy-to-clipboard";
+import { type DocLLMAction, track } from "@/lib/events";
 
 const RESET_DELAY_MS = 1500;
 
@@ -43,6 +44,7 @@ export function LLMCopyButton({ markdown }: { markdown: string }) {
 
 		try {
 			await navigator.clipboard.writeText(markdown);
+			track("doc_llm_action", { action: "copy_markdown" });
 			success();
 			setState("done");
 		} catch {
@@ -94,13 +96,20 @@ export function ViewOptions({
 	const items = useMemo(() => {
 		const q = getPrompt(rawUrl, isComponent);
 
-		const _items = [
+		const _items: Array<{
+			action: DocLLMAction;
+			title: string;
+			href: string;
+			icon: typeof MarkdownIcon;
+		}> = [
 			{
+				action: "view_markdown",
 				title: "View as Markdown",
 				href: rawUrl,
 				icon: MarkdownIcon,
 			},
 			{
+				action: "chatgpt",
 				title: "Open in ChatGPT",
 				href: `https://chatgpt.com/?${new URLSearchParams({
 					hints: "search",
@@ -109,6 +118,7 @@ export function ViewOptions({
 				icon: OpenAIIcon,
 			},
 			{
+				action: "claude",
 				title: "Open in Claude",
 				href: `https://claude.ai/new?${new URLSearchParams({
 					q,
@@ -116,6 +126,7 @@ export function ViewOptions({
 				icon: ClaudeIcon,
 			},
 			{
+				action: "cursor",
 				title: "Open in Cursor",
 				href: `https://cursor.com/link/prompt?${new URLSearchParams({
 					text: q,
@@ -123,6 +134,7 @@ export function ViewOptions({
 				icon: CursorIcon,
 			},
 			{
+				action: "grok",
 				title: "Open in Grok",
 				href: `https://grok.com/?${new URLSearchParams({
 					q,
@@ -130,6 +142,7 @@ export function ViewOptions({
 				icon: GrokIcon,
 			},
 			{
+				action: "scira",
 				title: "Open in Scira AI",
 				href: `https://scira.ai/?${new URLSearchParams({
 					q,
@@ -140,6 +153,7 @@ export function ViewOptions({
 
 		if (isComponent) {
 			_items.splice(2, 0, {
+				action: "v0",
 				title: "Open in v0",
 				href: `https://v0.app/?${new URLSearchParams({
 					q,
@@ -173,9 +187,10 @@ export function ViewOptions({
 				collisionPadding={16}
 				finalFocus={false}
 			>
-				{items.map(({ title, href, icon: Icon }) => (
+				{items.map(({ action, title, href, icon: Icon }) => (
 					<DropdownMenuItem
 						key={href}
+						onClick={() => track("doc_llm_action", { action })}
 						render={<a href={href} rel="noopener" target="_blank" />}
 					>
 						<Icon />

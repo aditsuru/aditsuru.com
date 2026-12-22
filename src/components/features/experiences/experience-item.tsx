@@ -1,3 +1,4 @@
+import { TrackedAnchor } from "@/components/tracked-anchor";
 import { UTM_PARAMS } from "@/config/site";
 import { addQueryParams } from "@/lib/url";
 import { ExperiencePositionItem } from "./experience-position-item";
@@ -31,14 +32,16 @@ export function ExperienceItem({ experience }: { experience: Experience }) {
 				<div className="flex min-w-0 flex-1 flex-col gap-x-3 gap-y-1 pr-1 sm:flex-row sm:items-baseline sm:justify-between">
 					<h3 className="text-xl/6 font-medium">
 						{experience.companyWebsite ? (
-							<a
+							<TrackedAnchor
 								className="link"
 								href={addQueryParams(experience.companyWebsite, UTM_PARAMS)}
 								target="_blank"
 								rel="noopener"
+								event="experience_clicked"
+								properties={{ company: experience.companyName }}
 							>
 								{experience.companyName}
-							</a>
+							</TrackedAnchor>
 						) : (
 							experience.companyName
 						)}

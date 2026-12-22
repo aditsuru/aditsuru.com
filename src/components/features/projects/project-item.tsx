@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { formatDuration } from "@/components/features/experiences/experience-position-item";
 import { Markdown } from "@/components/markdown";
 import { Tag } from "@/components/primitive/tag";
+import { TrackedAnchor } from "@/components/tracked-anchor";
 import { Separator } from "@/components/ui/separator";
 import { UTM_PARAMS } from "@/config/site";
 import { addQueryParams } from "@/lib/url";
@@ -60,16 +61,18 @@ function ProjectItem({
 			/>
 
 			<div className="mt-2 flex flex-col gap-2 p-2">
-				<h3 className="type-4">
-					<a
+				<h3 className="type-4 wrap-anywhere">
+					<TrackedAnchor
 						className="inline-flex items-center gap-1"
 						href={addQueryParams(demoUrl, UTM_PARAMS)}
 						target="_blank"
 						rel="noopener"
+						event="project_clicked"
+						properties={{ project: title }}
 					>
 						{title}
 						<LinkIcon className="text-muted-foreground size-3.5 translate-y-[0.5px] lg:hidden" />
-					</a>
+					</TrackedAnchor>
 				</h3>
 
 				<dl className="text-muted-foreground flex items-center gap-2 text-sm">

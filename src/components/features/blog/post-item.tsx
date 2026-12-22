@@ -41,7 +41,7 @@ function PostItem({
 
 			<div className="flex flex-col gap-1 p-2">
 				<h3>
-					<Link href={buildBlogUrl(slug)} className="type-4 pr-3">
+					<Link href={buildBlogUrl(slug)} className="type-4 pr-3 wrap-anywhere">
 						{metadata.title}
 					</Link>
 

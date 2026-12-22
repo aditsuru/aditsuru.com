@@ -13,6 +13,8 @@ const { CACHE_TAG } = DOC_GITHUB_CONFIG;
 
 const BATCH_SIZE = 10;
 
+const INCLUDE_DRAFTS = process.env.NODE_ENV === "development";
+
 function listFiles() {
 	const localDir = env.CONTENT_LOCAL_DIR;
 
@@ -21,7 +23,7 @@ function listFiles() {
 		: listGithubFiles();
 }
 
-async function getDocs(): Promise<Doc[]> {
+export async function getDocs(): Promise<Doc[]> {
 	"use cache";
 	cacheLife("max");
 	cacheTag(CACHE_TAG);
@@ -47,19 +49,16 @@ async function getDocs(): Promise<Doc[]> {
 				metadata: { ...parsed.metadata, category },
 			};
 		})
-	).filter((d): d is NonNullable<typeof d> => d !== null);
+	).filter(
+		(d): d is NonNullable<typeof d> =>
+			d !== null && (INCLUDE_DRAFTS || d.metadata.draft !== true)
+	);
 
 	return sortDocs(docs);
 }
 
 export async function getDocsByCategory(category: string) {
-	const includeDrafts = process.env.NODE_ENV === "development";
-
-	return (await getDocs()).filter(
-		(doc) =>
-			doc.metadata.category === category &&
-			(includeDrafts || doc.metadata.draft !== true)
-	);
+	return (await getDocs()).filter((doc) => doc.metadata.category === category);
 }
 
 export function findNeighbour(docs: Doc[], slug: string) {

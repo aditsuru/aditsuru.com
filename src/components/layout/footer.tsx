@@ -1,3 +1,4 @@
+import { TrackedAnchor } from "@/components/tracked-anchor";
 import { LICENSE, SOURCE_CODE_GITHUB_URL, UTM_PARAMS } from "@/config/site";
 import { SOCIAL } from "@/data/social-links";
 import type { BuildInfo } from "@/lib/build-info";
@@ -8,8 +9,8 @@ import { cn } from "@/lib/utils";
 // pull in, to keep the manifest out of client bundles.
 import packageJson from "../../../package.json";
 
-const OPENPANEL_URL =
-	"https://openpanel.dev?utm_source=aditsuru.com&utm_medium=referral&utm_campaign=footer";
+const POSTHOG_URL =
+	"https://posthog.com?utm_source=aditsuru.com&utm_medium=referral&utm_campaign=footer";
 
 // Not derived from `SITE_INFO.url`: that follows `NEXT_PUBLIC_APP_URL` and
 // would read `localhost` in dev.
@@ -44,14 +45,16 @@ export function Footer() {
 
 					<dl className="bg-line grid grid-cols-2 gap-px font-mono md:grid-cols-4">
 						<Field label="Crafted by">
-							<a
+							<TrackedAnchor
 								className="link-underline"
 								href={xLink.href}
 								target="_blank"
 								rel="noopener"
+								event="social_clicked"
+								properties={{ platform: "x", location: "footer" }}
 							>
 								{xLink.handle}
-							</a>
+							</TrackedAnchor>
 						</Field>
 
 						<Field label="Build">
@@ -72,14 +75,16 @@ export function Footer() {
 						</Field>
 
 						<Field label="Source code">
-							<a
+							<TrackedAnchor
 								className="link-underline"
 								href={SOURCE_CODE_GITHUB_URL}
 								target="_blank"
 								rel="noopener"
+								event="footer_link_clicked"
+								properties={{ target: "source_code" }}
 							>
 								GitHub
-							</a>
+							</TrackedAnchor>
 						</Field>
 
 						<Field label="Version">
@@ -110,11 +115,11 @@ export function Footer() {
 						<Field label="Analytics">
 							<a
 								className="link-underline"
-								href={OPENPANEL_URL}
+								href={POSTHOG_URL}
 								target="_blank"
 								rel="noopener"
 							>
-								OpenPanel
+								PostHog
 							</a>
 						</Field>
 
@@ -144,47 +149,55 @@ export function Footer() {
 						</Field>
 
 						<Field className="col-span-2" label="Adapted from">
-							<a
+							<TrackedAnchor
 								className="link-underline"
 								href={addQueryParams("https://chanhdai.com", UTM_PARAMS)}
 								target="_blank"
 								rel="noopener"
+								event="footer_link_clicked"
+								properties={{ target: "adapted_from" }}
 							>
 								chanhdai.com
-							</a>
+							</TrackedAnchor>
 						</Field>
 
 						<Field label="Links">
 							<ul className="flex flex-col gap-1">
 								<li>
-									<a
+									<TrackedAnchor
 										className="link-underline"
 										href={xLink.href}
 										target="_blank"
 										rel="noopener"
+										event="social_clicked"
+										properties={{ platform: "x", location: "footer" }}
 									>
 										X
-									</a>
+									</TrackedAnchor>
 								</li>
 								<li>
-									<a
+									<TrackedAnchor
 										className="link-underline"
 										href={githubLink.href}
 										target="_blank"
 										rel="noopener"
+										event="social_clicked"
+										properties={{ platform: "github", location: "footer" }}
 									>
 										GitHub
-									</a>
+									</TrackedAnchor>
 								</li>
 								<li>
-									<a
+									<TrackedAnchor
 										className="link-underline"
 										href={linkedinLink.href}
 										target="_blank"
+										event="social_clicked"
+										properties={{ platform: "linkedin", location: "footer" }}
 										rel="noopener"
 									>
 										LinkedIn
-									</a>
+									</TrackedAnchor>
 								</li>
 							</ul>
 						</Field>

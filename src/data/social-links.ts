@@ -4,6 +4,7 @@ import {
 	LinkedInIcon,
 	XIcon,
 } from "@/components/icons";
+import type { SocialPlatform } from "@/lib/events";
 
 export const SOCIAL = {
 	twitter: {
@@ -12,24 +13,28 @@ export const SOCIAL = {
 		handle: "@aditsuru",
 		href: "https://x.com/aditsuru",
 		Icon: XIcon,
+		platform: "x",
 	},
 	github: {
 		title: "GitHub",
 		handle: "aditsuru",
 		href: "https://github.com/aditsuru",
 		Icon: GitHubIcon,
+		platform: "github",
 	},
 	linkedin: {
 		title: "LinkedIn",
 		handle: "aditsuru",
 		href: "https://linkedin.com/in/aditsuru",
 		Icon: LinkedInIcon,
+		platform: "linkedin",
 	},
 	instagram: {
 		title: "Instagram",
 		handle: "aditsuru",
 		href: "https://instagram.com/aditsuru",
 		Icon: InstagramIcon,
+		platform: "instagram",
 	},
 } satisfies Record<string, SocialLink>;
 
@@ -41,4 +46,5 @@ export type SocialLink = {
 	handle: string;
 	href: string;
 	Icon: React.ComponentType<React.SVGProps<SVGSVGElement>>;
+	platform: SocialPlatform;
 };

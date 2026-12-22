@@ -11,6 +11,7 @@ import {
 import { SpotlightLogo } from "@/components/spotlight-logo";
 import { USER } from "@/data/user";
 import { useSound } from "@/hooks/soundcn/use-sound";
+import { trackOnce } from "@/lib/events";
 import { hoverTickSound } from "@/lib/soundcn/hover-tick";
 
 function Hero() {
@@ -34,7 +35,10 @@ function Hero() {
 				<ImageCycler
 					className="relative z-20 size-30 shrink-0 rounded-full min-[24rem]:size-32 sm:size-40"
 					transition="morph"
-					onIndexChange={() => playTick()}
+					onIndexChange={() => {
+						playTick();
+						trackOnce("easter_egg_triggered", { name: "avatar_swap" });
+					}}
 				>
 					{USER.avatars.map((item) => (
 						<ImageCyclerItem
