@@ -4,7 +4,7 @@ const token = process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN;
 
 if (token && process.env.NODE_ENV === "production") {
 	posthog.init(token, {
-		api_host: "/relay",
+		api_host: "/drift",
 		ui_host: "https://us.posthog.com",
 		defaults: "2026-08-30",
 		cookieless_mode: "always",
