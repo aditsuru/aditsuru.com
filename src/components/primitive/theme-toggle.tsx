@@ -10,20 +10,22 @@ import {
 	TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { useClickSound } from "@/hooks/soundcn/use-click-sound";
+import { trackOnce } from "@/lib/events";
 
 export function ThemeToggle() {
 	const { resolvedTheme, systemTheme, setTheme } = useTheme();
 
 	const [click] = useClickSound();
 
-	const switchTheme = () => {
+	const switchTheme = (location: "navbar" | "hotkey") => {
 		const next = resolvedTheme === "dark" ? "light" : "dark";
 
 		click();
 		setTheme(next === systemTheme ? "system" : next);
+		trackOnce("theme_changed", { theme: next, location });
 	};
 
-	useHotkeys("d", () => switchTheme());
+	useHotkeys("d", () => switchTheme("hotkey"));
 
 	return (
 		<Tooltip>
@@ -34,7 +36,7 @@ export function ThemeToggle() {
 						variant="ghost"
 						size="icon-sm"
 						aria-label="Toggle mode"
-						onClick={() => switchTheme()}
+						onClick={() => switchTheme("navbar")}
 					>
 						<span
 							className="absolute size-12 pointer-fine:hidden"

@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/context-menu";
 import { toast } from "@/components/ui/toast";
 import { BRAND_ASSETS_URL } from "@/data/user";
+import { track, trackOnce } from "@/lib/events";
 
 function BrandContextMenu() {
 	const pathname = usePathname();
@@ -24,6 +25,10 @@ function BrandContextMenu() {
 	const handleCopyMark = async () => {
 		try {
 			await navigator.clipboard.writeText(getMarkSVG());
+			track("brand_asset_used", {
+				action: "copy_svg",
+				location: "context_menu",
+			});
 			toast.add({
 				title: "Mark as SVG copied",
 				type: "success",
@@ -49,6 +54,10 @@ function BrandContextMenu() {
 			link.remove();
 
 			URL.revokeObjectURL(blobUrl);
+			track("brand_asset_used", {
+				action: "download_assets",
+				location: "context_menu",
+			});
 		} catch {
 			toast.add({
 				title:
@@ -59,7 +68,13 @@ function BrandContextMenu() {
 	};
 
 	return (
-		<ContextMenu>
+		<ContextMenu
+			onOpenChange={(open) => {
+				if (open) {
+					trackOnce("easter_egg_triggered", { name: "brand_context_menu" });
+				}
+			}}
+		>
 			<ContextMenuTrigger>
 				<Link
 					href="/"

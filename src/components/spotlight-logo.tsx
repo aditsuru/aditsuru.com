@@ -11,6 +11,7 @@ import {
 } from "motion/react";
 import { useEffect, useId, useRef } from "react";
 import { useSound } from "@/hooks/soundcn/use-sound";
+import { trackOnce } from "@/lib/events";
 import { metalClickSound } from "@/lib/soundcn/metal-click";
 
 const transition: Transition = {
@@ -320,6 +321,7 @@ export function SpotlightLogo({ className, onPress }: SpotlightLogoProps) {
 			whileTap="pressed"
 			onTap={() => {
 				play();
+				trackOnce("easter_egg_triggered", { name: "spotlight_logo" });
 				onPress?.();
 			}}
 		>
