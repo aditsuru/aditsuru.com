@@ -28,7 +28,7 @@ export function TOCInline({
 	return (
 		<Collapsible
 			className={cn(
-				"not-typeset group/inline-toc bg-surface inset-ring-border/64 rounded-xl font-sans inset-ring-1",
+				"not-typeset group/inline-toc bg-background inset-ring-border font-sans inset-ring-1",
 				className
 			)}
 			onOpenChange={(open, eventDetails) => {

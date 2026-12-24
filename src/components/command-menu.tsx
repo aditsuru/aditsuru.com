@@ -353,7 +353,7 @@ export const CommandMenu = ({ docs }: { docs: CommandDocItem[] }) => {
 						</CommandGroup>
 					</CommandList>
 
-					<div className="text-muted-foreground border-line flex items-center justify-between border-t px-4 py-2 text-sm">
+					<div className="text-muted-foreground border-line flex items-center justify-between border-t px-4 py-2 text-sm max-sm:hidden">
 						<div className="pl-2px size-6">
 							<AditsuruMark />
 						</div>
