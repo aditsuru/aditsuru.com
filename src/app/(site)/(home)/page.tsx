@@ -4,6 +4,7 @@ import { Contributions } from "@/components/features/contributions";
 import { Experiences } from "@/components/features/experiences";
 import { FeaturedTrack } from "@/components/features/featured-track";
 import { Hero } from "@/components/features/hero";
+import Insights from "@/components/features/insights";
 import { Projects } from "@/components/features/projects";
 import { Quote } from "@/components/features/quote";
 import { SocialLinks } from "@/components/features/social-links";
@@ -14,7 +15,6 @@ export default function Page() {
 	return (
 		<div>
 			<Hero />
-			<PanelStripeDivider />
 			<Contributions />
 			<PanelStripeDivider />
 			<About />
@@ -29,6 +29,8 @@ export default function Page() {
 			<Stack />
 			<PanelStripeDivider />
 			<Experiences />
+			<PanelStripeDivider />
+			<Insights />
 			<PanelStripeDivider className="screen-line-bottom" />
 			<PanelDivider />
 			<Quote />

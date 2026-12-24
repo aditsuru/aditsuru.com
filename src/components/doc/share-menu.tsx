@@ -27,8 +27,8 @@ export function DocShareMenu({ title, url }: { title: string; url: string }) {
 			<DropdownMenuTrigger
 				render={
 					<Button
-						className="size-7 border-none active:scale-none"
-						variant="secondary"
+						className="size-7 active:scale-none"
+						variant="eink"
 						size="icon-sm"
 					/>
 				}
@@ -37,7 +37,7 @@ export function DocShareMenu({ title, url }: { title: string; url: string }) {
 			</DropdownMenuTrigger>
 
 			<DropdownMenuContent
-				className="w-fit"
+				className="w-fit rounded-none"
 				align="start"
 				alignOffset={-6}
 				collisionPadding={16}

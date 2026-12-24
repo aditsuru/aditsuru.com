@@ -87,7 +87,7 @@ function BrandContextMenu() {
 						}
 					}}
 				>
-					<AditsuruMark className="text-foreground size-8" />
+					<AditsuruMark className="text-foreground size-8.5" />
 				</Link>
 			</ContextMenuTrigger>
 			<ContextMenuContent className="border-border min-w-48 border">

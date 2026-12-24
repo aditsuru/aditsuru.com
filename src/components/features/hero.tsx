@@ -27,13 +27,13 @@ function Hero() {
 				with the container, so it can never run into the avatar.
 				Wide (container >= 42rem): same absolute placement and fixed height as before.
 			*/}
-			<div className="relative z-10 ml-auto max-w-143 px-3 pt-3 pb-2.5 @2xl:absolute @2xl:right-6 @2xl:bottom-22 @2xl:h-102 @2xl:max-w-none @2xl:p-0">
+			<div className="relative z-10 ml-auto max-w-143 px-3 pt-3 pb-2.5 @2xl:absolute @2xl:right-6 @2xl:bottom-30 @2xl:h-102 @2xl:max-w-none @2xl:p-0">
 				<SpotlightLogo className="h-auto! w-full! @2xl:h-full! @2xl:w-auto!" />
 			</div>
 
 			<Panel className="flex">
 				<ImageCycler
-					className="relative z-20 size-30 shrink-0 rounded-full min-[24rem]:size-32 sm:size-40"
+					className="relative z-30 size-30 shrink-0 rounded-full min-[24rem]:size-32 sm:size-40"
 					transition="morph"
 					onIndexChange={() => {
 						playTick();
@@ -66,12 +66,16 @@ function Hero() {
 					<HandwrittenArrow className="size-7 translate-x-3 -scale-x-100 -rotate-6" />
 				</HandwrittenNote>
 			</Panel>
+
 			<HandwrittenNote className="bottom-1/2 left-full z-20 ml-4 hidden w-30 flex-col items-start lg:flex">
 				<HandwrittenArrow className="size-8 -translate-x-3 -scale-x-100 rotate-180" />
 				<span className="-translate-y-1 -rotate-6">
 					{"move your cursor\nclick for a sound"}
 				</span>
 			</HandwrittenNote>
+
+			{/* Panel Strip Divider */}
+			<div className="before:diagonal-stripes bg-background before:bg-background relative z-20 h-8 before:absolute before:left-[-100vw] before:-z-1 before:h-full before:w-[200vw] before:content-['']"></div>
 		</div>
 	);
 }

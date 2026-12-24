@@ -3,6 +3,7 @@
 import {
 	BoxIcon,
 	BriefcaseIcon,
+	ChartSplineIcon,
 	ClapperboardIcon,
 	DownloadIcon,
 	LayersIcon,
@@ -78,6 +79,24 @@ const SECTIONS = [
 		id: "experience",
 		keywords: ["jobs", "career", "work history", "background"],
 		Icon: BriefcaseIcon,
+	},
+	{
+		title: "Insights",
+		id: "insights",
+		keywords: [
+			"analytics",
+			"stats",
+			"statistics",
+			"metrics",
+			"traffic",
+			"visitors",
+			"views",
+			"page views",
+			"sessions",
+			"chart",
+			"posthog",
+		],
+		Icon: ChartSplineIcon,
 	},
 ];
 
@@ -212,7 +231,7 @@ export const CommandMenu = ({ docs }: { docs: CommandDocItem[] }) => {
 		<>
 			<Button
 				variant="ghost"
-				className="group"
+				className="group rounded-none"
 				onClick={handleOpenClick}
 				aria-label="Open command menu"
 				aria-haspopup="dialog"

@@ -7,6 +7,9 @@ export const env = createEnv({
 		GITHUB_TOKEN: z.string(),
 		GITHUB_WEBHOOK_SECRET: z.string(),
 		CONTENT_LOCAL_DIR: z.string().optional(),
+
+		POSTHOG_PROJECT_ID: z.string().optional(),
+		POSTHOG_API_KEY: z.string().optional(),
 	},
 
 	// Public variables

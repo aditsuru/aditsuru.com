@@ -59,7 +59,7 @@ export function LLMCopyButton({ markdown }: { markdown: string }) {
 	return (
 		<Button
 			className="h-7 gap-1.5 border-none px-2 text-[0.8125rem] active:scale-none"
-			variant="secondary"
+			variant="eink"
 			size="sm"
 			aria-label="Copy page"
 			onClick={handleCopy}
@@ -168,10 +168,11 @@ export function ViewOptions({
 	return (
 		<DropdownMenu>
 			<DropdownMenuTrigger
+				className="rounded-none"
 				render={
 					<Button
 						className="size-7 border-none active:scale-none"
-						variant="secondary"
+						variant="eink"
 						size="icon-sm"
 						aria-label="View Options"
 					/>
@@ -181,7 +182,7 @@ export function ViewOptions({
 			</DropdownMenuTrigger>
 
 			<DropdownMenuContent
-				className="w-fit"
+				className="w-fit rounded-none"
 				align="start"
 				alignOffset={-6}
 				collisionPadding={16}
@@ -212,9 +213,9 @@ export function LLMCopyButtonWithViewOptions({
 	isComponent?: boolean;
 }) {
 	return (
-		<ButtonGroup>
+		<ButtonGroup className="border-foreground dark:border-muted-foreground border [&>[data-slot][data-slot][data-slot]]:rounded-none!">
 			<LLMCopyButton markdown={markdown} />
-			<ButtonGroupSeparator className="border-secondary border-y-4 data-vertical:my-0 dark:bg-white/20" />
+			<ButtonGroupSeparator className="border-foreground dark:border-muted-foreground dark:bg-muted-foreground bg-foreground border-y-4 data-vertical:my-0" />
 			<ViewOptions rawUrl={rawUrl} isComponent={isComponent} />
 		</ButtonGroup>
 	);
