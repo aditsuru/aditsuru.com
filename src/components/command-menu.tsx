@@ -1,10 +1,13 @@
 "use client";
 
 import {
+	ArrowDownIcon,
+	ArrowUpIcon,
 	BoxIcon,
 	BriefcaseIcon,
 	ChartSplineIcon,
 	ClapperboardIcon,
+	CornerDownLeftIcon,
 	DownloadIcon,
 	LayersIcon,
 	MailIcon,
@@ -248,7 +251,7 @@ export const CommandMenu = ({ docs }: { docs: CommandDocItem[] }) => {
 			<CommandDialog open={open} onOpenChange={setOpen} className="sm:max-w-lg">
 				<Command className="bg-background">
 					<CommandInput placeholder="Search…" aria-label="Search commands" />
-					<CommandList>
+					<CommandList className="mb-1">
 						<CommandEmpty>No results found.</CommandEmpty>
 
 						<CommandGroup heading="Pages">
@@ -349,6 +352,39 @@ export const CommandMenu = ({ docs }: { docs: CommandDocItem[] }) => {
 							))}
 						</CommandGroup>
 					</CommandList>
+
+					<div className="text-muted-foreground border-line flex items-center justify-between border-t px-4 py-2 text-sm">
+						<div className="pl-2px size-6">
+							<AditsuruMark />
+						</div>
+						<div className="flex items-center gap-4">
+							<div className="flex items-center gap-2">
+								<Kbd>esc</Kbd>
+								<span>To close</span>
+							</div>
+							<div className="flex items-center gap-2">
+								<Kbd>
+									<CornerDownLeftIcon />
+									<span className="sr-only">Enter</span>
+								</Kbd>
+								<span>To select</span>
+							</div>
+
+							<div className="flex items-center gap-2">
+								<KbdGroup>
+									<Kbd>
+										<ArrowUpIcon />
+										<span className="sr-only">Up</span>
+									</Kbd>
+									<Kbd>
+										<ArrowDownIcon />
+										<span className="sr-only">Down</span>
+									</Kbd>
+								</KbdGroup>
+								<span>To navigate</span>
+							</div>
+						</div>
+					</div>
 				</Command>
 			</CommandDialog>
 		</>
