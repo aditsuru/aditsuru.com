@@ -156,8 +156,8 @@ export default async function Page({ params }: PageProps<"/blog/[slug]">) {
 									<TooltipTrigger
 										render={
 											<Button
-												className="size-7 border-none"
-												variant="secondary"
+												className="size-7"
+												variant="eink"
 												size="icon-sm"
 												nativeButton={false}
 												render={
@@ -187,8 +187,8 @@ export default async function Page({ params }: PageProps<"/blog/[slug]">) {
 									<TooltipTrigger
 										render={
 											<Button
-												className="size-7 border-none"
-												variant="secondary"
+												className="size-7"
+												variant="eink"
 												size="icon-sm"
 												nativeButton={false}
 												render={
