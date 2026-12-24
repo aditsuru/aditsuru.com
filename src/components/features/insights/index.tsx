@@ -15,7 +15,7 @@ const ID = "insights";
 
 export default function Insights() {
 	return (
-		<Panel>
+		<Panel id={ID}>
 			<PanelHeader>
 				<PanelTitle>
 					Insights
