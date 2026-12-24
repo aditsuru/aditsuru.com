@@ -251,7 +251,7 @@ export const CommandMenu = ({ docs }: { docs: CommandDocItem[] }) => {
 			<CommandDialog open={open} onOpenChange={setOpen} className="sm:max-w-lg">
 				<Command className="bg-background">
 					<CommandInput placeholder="Search…" aria-label="Search commands" />
-					<CommandList className="mb-1">
+					<CommandList className="my-2">
 						<CommandEmpty>No results found.</CommandEmpty>
 
 						<CommandGroup heading="Pages">
