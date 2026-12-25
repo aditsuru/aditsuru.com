@@ -90,8 +90,9 @@ function CodeBlockCopyButton({
   variant = "ghost",
   size = "icon-xs",
   className,
+  onCopySuccess,
   ...props
-}: React.ComponentProps<typeof Button> & { value: string }) {
+}: React.ComponentProps<typeof Button> & { value: string, onCopySuccess?: () => void }) {
   const [copied, setCopied] = React.useState(false)
 
   React.useEffect(() => {
@@ -113,7 +114,11 @@ function CodeBlockCopyButton({
         size={size}
         aria-label={copied ? "Copied" : "Copy"}
         className={className}
-        onCopySuccess={() => setCopied(true)}
+        onCopySuccess={() => {
+          setCopied(true)
+          onCopySuccess?.()
+          }
+        }
         {...props}
       />
       <span aria-live="polite" className="sr-only">

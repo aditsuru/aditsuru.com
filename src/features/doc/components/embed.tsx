@@ -64,7 +64,7 @@ export function FramedImage({
 	);
 
 	return (
-		<figure className="[&_img]:rounded-xl">
+		<figure className="[&_img]:rounded-none">
 			{canZoom ? <ImageZoom>{image}</ImageZoom> : image}
 		</figure>
 	);
