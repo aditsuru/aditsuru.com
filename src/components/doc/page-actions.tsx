@@ -111,10 +111,7 @@ export function ViewOptions({
 			{
 				action: "chatgpt",
 				title: "Open in ChatGPT",
-				href: `https://chatgpt.com/?${new URLSearchParams({
-					hints: "search",
-					q,
-				})}`,
+				href: `https://chatgpt.com/?q=${encodeURIComponent(q)}`,
 				icon: OpenAIIcon,
 			},
 			{
