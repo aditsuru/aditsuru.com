@@ -1,10 +1,17 @@
+import { cacheLife } from "next/cache";
 import * as React from "react";
-
 // Change this to wherever your icons live
 import { getIconForLanguageExtension } from "@/components/icons";
+import { MdxCommandBlock } from "@/features/doc/components/mdx-command-block";
 import { highlightCode } from "@/lib/highlighter";
-
 import { MdxCodeBlockView } from "./mdx-code-block-view";
+
+async function highlightCached(code: string, language: string) {
+	"use cache";
+	cacheLife("max");
+
+	return highlightCode(code, language);
+}
 
 /** "1,3-5" -> Set {1, 3, 4, 5} */
 function parseRanges(value = "") {
@@ -53,6 +60,7 @@ function parseMeta(meta: string) {
 		copy: flag("copy", true),
 		wrap: flag("wrap"),
 		download: flag("download"),
+		pm: flag("pm"),
 	};
 }
 
@@ -75,13 +83,18 @@ export async function MdxCodeBlock({
 	const code = String(source ?? "").replace(/\n$/, "");
 	const { title, added, removed, highlighted, ...options } =
 		parseMeta(metastring);
+
+	if (parseMeta(metastring).pm) {
+		return <MdxCommandBlock command={code.trim()} />;
+	}
+
 	const cleanCode = code
 		.split("\n")
 		.filter((_, index) => !removed.has(index + 1))
 		.join("\n");
 
 	const highlightedLines =
-		(await highlightCode(code, language)) ?? code.split("\n");
+		(await highlightCached(code, language)) ?? code.split("\n");
 
 	const lines = highlightedLines.map((content, index) => {
 		const number = index + 1;

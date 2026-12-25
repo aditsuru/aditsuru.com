@@ -36,6 +36,7 @@
 		"date-fns": "^4.4.0",
 		"fumadocs-core": "^17.0.1",
 		"gray-matter": "^4.0.3",
+		"jotai": "^3.1.1",
 		"katex": "^0.19.1",
 		"lucide-react": "^1.81.0",
 		"motion": "^14.14.0",

@@ -189,8 +189,11 @@ export const CommandMenu = ({ docs }: { docs: CommandDocItem[] }) => {
 				title: "Mark as SVG copied",
 				type: "success",
 			});
-		} catch (error) {
-			console.error("Failed to copy SVG:", error);
+		} catch {
+			toast.add({
+				title: "Failed to copy SVG",
+				type: "error",
+			});
 		}
 	};
 
