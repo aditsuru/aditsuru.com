@@ -14,6 +14,7 @@ import {
 	CodeBlockLine,
 	CodeBlockTitle,
 } from "@/components/ui/code-block";
+import { track } from "@/lib/events";
 
 type MdxCodeBlockViewProps = {
 	code: string;
@@ -64,7 +65,13 @@ export function MdxCodeBlockView({
 					<DownloadIcon />
 				</Button>
 			)}
-			{copy && <CodeBlockCopyButton value={code} size="icon-sm" />}
+			{copy && (
+				<CodeBlockCopyButton
+					value={code}
+					size="icon-sm"
+					onCopySuccess={() => track("code_copied", { filename })}
+				/>
+			)}
 		</CodeBlockActions>
 	);
 

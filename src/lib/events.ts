@@ -1,4 +1,5 @@
 import posthog from "posthog-js";
+import type { PackageManager } from "@/components/code-block-command";
 
 export type SocialPlatform = "x" | "github" | "linkedin" | "instagram";
 
@@ -55,6 +56,9 @@ export type Events = {
 	};
 
 	blog_search: { query: string; query_length: number };
+
+	code_copied: { filename: string };
+	command_copied: { packageManager: PackageManager; command: string };
 };
 
 // Call from client components only
