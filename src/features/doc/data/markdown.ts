@@ -21,6 +21,8 @@ type MdNode = {
 	depth?: number;
 	attributes?: { type: string; name?: string; value?: unknown }[];
 	children?: MdNode[];
+	lang?: string | null;
+	meta?: string | null;
 };
 
 const siteUrl = env.NEXT_PUBLIC_APP_URL;
@@ -188,11 +190,35 @@ function convertElement(node: MdNode): MdNode[] {
 		case "TabsListInstallType":
 			return [];
 
+		case "code":
+			return [convertCode(node)];
+
 		default:
 			// Unknown or purely structural components (Steps, Tabs, fragments):
 			// keep what's inside, drop the tag.
 			return inline ? children : toBlocks(children);
 	}
+}
+
+/** Drop display-only fence options, and lines marked with remove={}. */
+function convertCode(node: MdNode): MdNode {
+	const meta = node.meta ?? "";
+	const title = meta.match(/title=(?:"[^"]*"|'[^']*')/)?.[0];
+	const ranges = meta.match(/remove=\{([\d,\s-]+)\}/)?.[1];
+	const removed = new Set<number>();
+
+	for (const part of ranges?.split(",") ?? []) {
+		const [start, end = start] = part.split("-").map(Number);
+		if (!start) continue;
+		for (let line = start; line <= end; line++) removed.add(line);
+	}
+
+	const value = (node.value ?? "")
+		.split("\n")
+		.filter((_, index) => !removed.has(index + 1))
+		.join("\n");
+
+	return { ...node, meta: title ?? null, value };
 }
 
 function convertNode(node: MdNode): MdNode[] {
