@@ -234,7 +234,7 @@ export const CommandMenu = ({ docs }: { docs: CommandDocItem[] }) => {
 		<>
 			<Button
 				variant="ghost"
-				className="group rounded-none"
+				className="group aria-expanded:bg-background rounded-none"
 				onClick={handleOpenClick}
 				aria-label="Open command menu"
 				aria-haspopup="dialog"

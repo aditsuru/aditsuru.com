@@ -39,7 +39,6 @@ export const PROJECTS: ProjectItemProps[] = [
 	},
 	{
 		id: "stackclub",
-		featured: true,
 		title: "StackClub",
 		description:
 			"A freelance agency landing page with smooth GSAP animations, including the logo, branding, and graphics I designed for it.",

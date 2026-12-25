@@ -10,6 +10,10 @@ import {
 	PanelTitleSup,
 } from "@/components/layout/panel";
 import { PanelTitleCopy } from "@/components/layout/panel-title-copy";
+import {
+	HandwrittenArrow,
+	HandwrittenNote,
+} from "@/components/primitive/handwritten-note";
 import { Button } from "@/components/ui/button";
 import { getDocsByCategory } from "@/features/doc/data/documents";
 import { BLOG_CATEGORY } from "@/features/doc/lib/constants";
@@ -56,6 +60,11 @@ async function FeaturedBlogList() {
 					</Button>
 				</div>
 			</PanelContent>
+
+			<HandwrittenNote className="bottom-10 left-full ml-4 hidden w-25 flex-col items-start lg:flex">
+				<HandwrittenArrow className="size-7 -translate-x-3 -scale-x-100 rotate-174" />
+				<span className="-rotate-6">notes to self</span>
+			</HandwrittenNote>
 		</Panel>
 	);
 }
