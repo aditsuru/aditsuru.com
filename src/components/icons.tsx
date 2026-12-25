@@ -615,6 +615,7 @@ export function getIconForLanguageExtension(language: string) {
 		case "css":
 			return <CssIcon />;
 		case "js":
+		case "javascript":
 			return <JsIcon />;
 		case "ts":
 		case "typescript":
@@ -622,6 +623,8 @@ export function getIconForLanguageExtension(language: string) {
 		case "jsx":
 		case "tsx":
 			return <ReactIcon />;
+		case "python":
+			return <PythonIcon />;
 		default:
 			return <FileTextIcon />;
 	}

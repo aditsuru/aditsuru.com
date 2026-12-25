@@ -1,3 +1,5 @@
+import { ArrowRightIcon } from "lucide-react";
+import Link from "next/link";
 import {
 	ProjectItem,
 	type ProjectItemProps,
@@ -10,12 +12,12 @@ import {
 	PanelTitleSup,
 } from "@/components/layout/panel";
 import { PanelTitleCopy } from "@/components/layout/panel-title-copy";
-import { ChevronDownIcon } from "@/components/primitive/animated-icons/chevron-down-icon";
-import {
-	Collapsible,
-	CollapsibleContent,
-	CollapsibleTrigger,
-} from "@/components/primitive/collapsible";
+// import { ChevronDownIcon } from "@/components/primitive/animated-icons/chevron-down-icon";
+// import {
+// 	Collapsible,
+// 	CollapsibleContent,
+// 	CollapsibleTrigger,
+// } from "@/components/primitive/collapsible";
 import {
 	HandwrittenArrow,
 	HandwrittenNote,
@@ -35,7 +37,7 @@ function Projects() {
 		<Panel id={ID}>
 			<PanelHeader className="screen-line-bottom-none">
 				<PanelTitle>
-					Featured<span className="sr-only"> Projects</span>
+					Projects
 					<PanelTitleSup>({PROJECTS.length})</PanelTitleSup>
 					<PanelTitleCopy id={ID} />
 				</PanelTitle>
@@ -45,7 +47,7 @@ function Projects() {
 					<ProjectList projects={FEATURED_PROJECTS.slice(0, MAX)} />
 				</ProjectsGrid>
 
-				{FEATURED_PROJECTS.length > MAX && (
+				{/* {FEATURED_PROJECTS.length > MAX && (
 					<Collapsible className="group/collapsible screen-line-bottom">
 						<CollapsibleContent
 							render={
@@ -77,7 +79,21 @@ function Projects() {
 							/>
 						</div>
 					</Collapsible>
-				)}
+				)} */}
+
+				<div className="flex justify-center py-4">
+					<Button
+						className="gap-2 pr-2.5 pl-3"
+						variant="eink"
+						size="sm"
+						nativeButton={false}
+						render={<Link href="/projects" />}
+					>
+						All projects
+						<ArrowRightIcon strokeWidth={1.75} />
+					</Button>
+				</div>
+
 				<HandwrittenNote className="-top-2 right-full mr-4 hidden w-25 flex-col items-end lg:flex">
 					<span className="-rotate-6">crafted by me</span>
 					<HandwrittenArrow className="size-7 translate-x-3 -scale-x-100 -rotate-6" />

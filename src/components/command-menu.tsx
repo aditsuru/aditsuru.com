@@ -189,8 +189,11 @@ export const CommandMenu = ({ docs }: { docs: CommandDocItem[] }) => {
 				title: "Mark as SVG copied",
 				type: "success",
 			});
-		} catch (error) {
-			console.error("Failed to copy SVG:", error);
+		} catch {
+			toast.add({
+				title: "Failed to copy SVG",
+				type: "error",
+			});
 		}
 	};
 
@@ -234,7 +237,7 @@ export const CommandMenu = ({ docs }: { docs: CommandDocItem[] }) => {
 		<>
 			<Button
 				variant="ghost"
-				className="group rounded-none"
+				className="group aria-expanded:bg-background rounded-none"
 				onClick={handleOpenClick}
 				aria-label="Open command menu"
 				aria-haspopup="dialog"
@@ -251,7 +254,7 @@ export const CommandMenu = ({ docs }: { docs: CommandDocItem[] }) => {
 			<CommandDialog open={open} onOpenChange={setOpen} className="sm:max-w-lg">
 				<Command className="bg-background">
 					<CommandInput placeholder="Search…" aria-label="Search commands" />
-					<CommandList className="mb-1">
+					<CommandList className="my-2">
 						<CommandEmpty>No results found.</CommandEmpty>
 
 						<CommandGroup heading="Pages">
@@ -353,7 +356,7 @@ export const CommandMenu = ({ docs }: { docs: CommandDocItem[] }) => {
 						</CommandGroup>
 					</CommandList>
 
-					<div className="text-muted-foreground border-line flex items-center justify-between border-t px-4 py-2 text-sm">
+					<div className="text-muted-foreground border-line flex items-center justify-between border-t px-4 py-2 text-sm max-sm:hidden">
 						<div className="pl-2px size-6">
 							<AditsuruMark />
 						</div>

@@ -28,7 +28,9 @@ import {
 	YouTubeEmbed,
 } from "@/features/doc/components/embed";
 import { Heading } from "@/features/doc/components/heading";
+import { MdxCodeBlock } from "@/features/doc/components/mdx-code-block";
 import { rehypeAddQueryParams } from "@/lib/rehype-add-query-params";
+import { rehypeCodeMeta } from "@/lib/rehype-code-meta";
 import { cn } from "@/lib/utils";
 
 const components: MDXRemoteProps["components"] = {
@@ -77,6 +79,7 @@ const components: MDXRemoteProps["components"] = {
 	Spacer: ({ size = "2rem" }: { size?: string }) => (
 		<div style={{ height: size }} aria-hidden="true" />
 	),
+	pre: MdxCodeBlock,
 };
 
 const options: MDXRemoteProps["options"] = {
@@ -87,6 +90,7 @@ const options: MDXRemoteProps["options"] = {
 			rehypeSlug,
 			[rehypeAddQueryParams, UTM_PARAMS],
 			rehypeKatex,
+			rehypeCodeMeta,
 		],
 	},
 };
