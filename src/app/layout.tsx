@@ -11,6 +11,8 @@ import { Providers } from "@/app/providers";
 import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
 import { ScrollToTop } from "@/components/scroll-to-top";
+import { APPLE_ICON, sharedOpenGraph } from "@/config/metadata";
+import { env } from "@/env";
 import { cn } from "@/lib/utils";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
@@ -45,80 +47,18 @@ export const ibmPlexSerif = IBM_Plex_Serif({
 });
 
 export const metadata: Metadata = {
-	metadataBase: new URL("https://aditsuru.com"),
-
+	metadataBase: env.NEXT_PUBLIC_APP_URL,
 	title: {
-		default: "Adi — Design Engineer & Full-Stack Developer",
-		template: "%s | Aditsuru",
+		default: "Adi — Design Engineer",
+		template: "%s | aditsuru",
 	},
-
 	description:
-		"I'm Adi, a self-taught design engineer and full-stack developer crafting thoughtful digital experiences with Next.js, TypeScript, PostgreSQL, GSAP, and Motion.",
-
-	applicationName: "Aditsuru",
-
-	authors: [
-		{
-			name: "Adi",
-			url: "https://aditsuru.com",
-		},
-	],
-
+		"I'm Adi, a self-taught design engineer building thoughtful web experiences with Next.js, TypeScript, PostgreSQL, GSAP and Motion.",
+	applicationName: "aditsuru",
+	authors: [{ name: "Adi", url: env.NEXT_PUBLIC_APP_URL }],
 	creator: "Adi",
-
-	keywords: [
-		"Adi",
-		"Aditsuru",
-		"Adi developer",
-		"Aditsuru developer",
-		"Design Engineer",
-		"Full-Stack Developer",
-		"Self-Taught Developer",
-		"Frontend Developer",
-		"Creative Developer",
-		"Next.js Developer",
-		"TypeScript Developer",
-		"React Developer",
-		"GSAP",
-		"Motion",
-		"PostgreSQL",
-		"Web Development",
-		"UI Engineering",
-		"Interactive Web Experiences",
-		"Web Animation",
-	],
-
-	alternates: {
-		canonical: "/",
-	},
-
-	openGraph: {
-		type: "website",
-		locale: "en_IN",
-		url: "https://aditsuru.com",
-		siteName: "Aditsuru",
-		title: "Adi — Design Engineer & Full-Stack Developer",
-		description:
-			"Building thoughtful digital experiences at the intersection of engineering and design. Explore my work, projects, and experiments.",
-		images: [
-			{
-				url: "/og.png",
-				width: 1200,
-				height: 630,
-				alt: "Adi — Design Engineer & Full-Stack Developer",
-			},
-		],
-	},
-
-	twitter: {
-		card: "summary_large_image",
-		title: "Adi — Design Engineer & Full-Stack Developer",
-		description:
-			"Building thoughtful digital experiences at the intersection of engineering and design.",
-		images: ["/og.png"],
-		creator: "@aditsuru",
-	},
-
+	openGraph: { ...sharedOpenGraph, type: "website" },
+	twitter: { card: "summary_large_image", creator: "@aditsuru" },
 	robots: {
 		index: true,
 		follow: true,
@@ -130,14 +70,7 @@ export const metadata: Metadata = {
 			"max-video-preview": -1,
 		},
 	},
-
-	icons: {
-		icon: "/favicon.ico",
-		shortcut: "/favicon.ico",
-		apple: "/apple-touch-icon.png",
-	},
-
-	category: "technology",
+	icons: { apple: APPLE_ICON },
 };
 
 export default function RootLayout({
