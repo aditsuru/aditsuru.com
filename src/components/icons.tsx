@@ -1,4 +1,4 @@
-import { FileTextIcon, TerminalSquareIcon } from "lucide-react";
+import { FileTextIcon, TerminalIcon, TerminalSquareIcon } from "lucide-react";
 
 type IconProps = React.ComponentProps<"svg">;
 
@@ -625,6 +625,9 @@ export function getIconForLanguageExtension(language: string) {
 			return <ReactIcon />;
 		case "python":
 			return <PythonIcon />;
+		case "bash":
+		case "terminal":
+			return <TerminalIcon />;
 		default:
 			return <FileTextIcon />;
 	}

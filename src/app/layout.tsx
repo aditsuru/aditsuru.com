@@ -161,6 +161,7 @@ export default function RootLayout({
 				ibmPlexSerif.variable
 			)}
 			suppressHydrationWarning
+			data-scroll-behavior="smooth"
 		>
 			<body>
 				<Providers>
