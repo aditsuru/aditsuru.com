@@ -1,24 +1,25 @@
 {
-	// TypeScript
+	// TypeScript: use the project's version and alias imports
 	"js/ts.tsdk.path": "node_modules/typescript/lib",
 	"js/ts.preferences.importModuleSpecifier": "non-relative",
 
-	// Biome
+	// Biome: format, fix and sort imports on save
 	"editor.defaultFormatter": "biomejs.biome",
 	"editor.formatOnSave": true,
 	"editor.codeActionsOnSave": {
 		"source.organizeImports.biome": "explicit",
 		"source.fixAll.biome": "explicit"
 	},
-	"biome.enabled": true,
+	"biome.lsp.bin": {
+		"linux-x64": "./node_modules/@biomejs/cli-linux-x64/biome"
+	},
 	"biome.requireConfiguration": true,
-	"biome.lsp.bin": "./node_modules/.bin/biome",
+	"biome.suggestInstallingGlobally": false,
 
-	// CSpell
-	"cSpell.enabled": true,
+	// CSpell: English, shown as information rather than errors
 	"cSpell.language": "en,en-US",
 	"cSpell.diagnosticLevel": "Information",
 
-	// Tailwind
-	"tailwindCSS.classFunctions": ["cva", "cn", "clsx", "cx"]
+	// Tailwind: suggest classes inside these helpers
+	"tailwindCSS.classFunctions": ["cva", "tv", "cn", "clsx", "cx", "twMerge"]
 }
