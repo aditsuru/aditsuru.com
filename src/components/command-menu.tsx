@@ -237,14 +237,14 @@ export const CommandMenu = ({ docs }: { docs: CommandDocItem[] }) => {
 		<>
 			<Button
 				variant="ghost"
-				className="group aria-expanded:bg-background rounded-none"
+				className="group rounded-none aria-expanded:bg-background"
 				onClick={handleOpenClick}
 				aria-label="Open command menu"
 				aria-haspopup="dialog"
 				aria-expanded={open}
 				aria-keyshortcuts="Control+K Meta+K"
 			>
-				<SearchIcon className="text-muted-foreground group-hover:text-foreground size-4.5 transition-all" />
+				<SearchIcon className="size-4.5 text-muted-foreground transition-all group-hover:text-foreground" />
 				<KbdGroup aria-hidden="true" className="hidden md:flex">
 					<Kbd>Ctrl</Kbd>
 					<Kbd>K</Kbd>
@@ -356,7 +356,7 @@ export const CommandMenu = ({ docs }: { docs: CommandDocItem[] }) => {
 						</CommandGroup>
 					</CommandList>
 
-					<div className="text-muted-foreground border-line flex items-center justify-between border-t px-4 py-2 text-sm max-sm:hidden">
+					<div className="flex items-center justify-between border-t border-line px-4 py-2 text-sm text-muted-foreground max-sm:hidden">
 						<div className="pl-2px size-6">
 							<AditsuruMark />
 						</div>

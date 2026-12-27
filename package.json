@@ -9,6 +9,11 @@
 		"email": "me@aditsuru.com",
 		"url": "https://aditsuru.com"
 	},
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/aditsuru/aditsuru.com.git"
+	},
 	"scripts": {
 		"dev": "next dev",
 		"build": "next build",

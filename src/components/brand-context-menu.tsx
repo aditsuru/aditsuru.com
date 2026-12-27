@@ -90,10 +90,10 @@ function BrandContextMenu() {
 						}
 					}}
 				>
-					<AditsuruMark className="text-foreground size-8.5" />
+					<AditsuruMark className="size-8.5 text-foreground" />
 				</Link>
 			</ContextMenuTrigger>
-			<ContextMenuContent className="border-border border-px min-w-48">
+			<ContextMenuContent className="border-px min-w-48 border-border">
 				<ContextMenuItem onClick={handleOpenInNewTab}>
 					<ArrowUpRightIcon />
 					Open Link In New Tab

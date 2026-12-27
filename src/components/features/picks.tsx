@@ -70,13 +70,13 @@ function PicksCollection({
 
 	return (
 		<section
-			className={cn("screen-line-top screen-line-bottom", className)}
+			className={cn("screen-line-bottom screen-line-top", className)}
 			data-slot="picks-collection"
 			aria-labelledby={headingId}
 		>
 			{/* Heading */}
 			<div className="flex px-4 py-2">
-				<h2 className="type-4 flex items-center gap-2" id={headingId}>
+				<h2 className="flex items-center gap-2 type-4" id={headingId}>
 					{Icon && (
 						<span className="shrink-0">{<Icon className="size-4.5" />}</span>
 					)}
@@ -88,14 +88,14 @@ function PicksCollection({
 			</div>
 
 			{/* Grid */}
-			<div className="screen-line-top screen-line-bottom relative -mx-px py-4">
+			<div className="relative -mx-px py-4 screen-line-bottom screen-line-top">
 				<div
 					aria-hidden="true"
 					className="pointer-events-none absolute inset-0 -z-1 grid grid-cols-2 gap-4 lg:grid-cols-3"
 				>
-					<div className="border-line border-r" />
-					<div className="border-line border-l lg:border-r" />
-					<div className="border-line hidden border-l lg:block" />
+					<div className="border-r border-line" />
+					<div className="border-l border-line lg:border-r" />
+					<div className="hidden border-l border-line lg:block" />
 				</div>
 
 				<ul className="grid grid-cols-2 gap-4 lg:grid-cols-3">{children}</ul>
@@ -123,7 +123,7 @@ function PicksItem({
 				alt={imageAlt ?? title}
 				loading={loading}
 				fetchPriority={fetchPriority}
-				className="outline-subtle pointer-events-none h-full w-full rounded-[inherit] object-cover object-center transition-transform duration-300 ease-out select-none group-hover:scale-105 motion-reduce:transition-none"
+				className="pointer-events-none h-full w-full rounded-[inherit] object-cover object-center transition-transform duration-300 ease-out select-none outline-subtle group-hover:scale-105 motion-reduce:transition-none"
 				draggable={false}
 			/>
 
@@ -142,8 +142,8 @@ function PicksItem({
 	return (
 		<li
 			className={cn(
-				"max-lg:nth-[2n+1]:screen-line-top max-lg:nth-[2n+1]:screen-line-bottom",
-				"lg:nth-[3n+1]:screen-line-top lg:nth-[3n+1]:screen-line-bottom",
+				"max-lg:nth-[2n+1]:screen-line-bottom max-lg:nth-[2n+1]:screen-line-top",
+				"lg:nth-[3n+1]:screen-line-bottom lg:nth-[3n+1]:screen-line-top",
 				"p-2",
 				className
 			)}
@@ -153,7 +153,7 @@ function PicksItem({
 					href={href}
 					target="_blank"
 					rel="noopener noreferrer"
-					className="focus-visible:outline-border group block cursor-default rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2"
+					className="group block cursor-default rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border"
 				>
 					{card}
 					<span className="sr-only"> on IMDb</span>

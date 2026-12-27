@@ -8,9 +8,9 @@ export function InsightsMetrics({ summary }: { summary: InsightsSummary }) {
 	return (
 		<div className="relative">
 			<div className="pointer-events-none absolute inset-0 -z-1 grid grid-cols-2 md:grid-cols-4">
-				<div className="border-line border-r" />
-				<div className="border-line border-r max-md:hidden" />
-				<div className="border-line border-r max-md:hidden" />
+				<div className="border-r border-line" />
+				<div className="border-r border-line max-md:hidden" />
+				<div className="border-r border-line max-md:hidden" />
 			</div>
 
 			<dl className="grid grid-cols-2 md:grid-cols-4">
@@ -61,7 +61,7 @@ function MetricLabel({ className, ...props }: React.ComponentProps<"div">) {
 		<dt
 			data-slot="metric-label"
 			className={cn(
-				"text-muted-foreground text-[0.625rem]/4 font-medium tracking-wider uppercase",
+				"text-[0.625rem]/4 font-medium tracking-wider text-muted-foreground uppercase",
 				className
 			)}
 			{...props}

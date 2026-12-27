@@ -51,7 +51,7 @@ const components: MDXRemoteProps["components"] = {
 		<div
 			className={cn(
 				"relative md:ml-3 md:pl-7",
-				"before:bg-line before:pointer-events-none before:absolute before:top-0 before:left-0 before:hidden before:h-full before:w-px before:-translate-x-1/2 before:md:flex",
+				"before:pointer-events-none before:absolute before:top-0 before:left-0 before:hidden before:h-full before:w-px before:-translate-x-1/2 before:bg-line before:md:flex",
 				className
 			)}
 			{...props}

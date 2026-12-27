@@ -17,7 +17,7 @@ const ID = "socials";
 
 export function SocialLinks() {
 	return (
-		<Panel className="screen-line-top-none py-2" id={ID}>
+		<Panel className="py-2 screen-line-top-none" id={ID}>
 			<h2 className="sr-only">Social links</h2>
 
 			<PanelContent>

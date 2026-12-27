@@ -383,7 +383,7 @@ export const ContributionGraphCalendar = ({
 	return (
 		<div
 			className={cn(
-				"no-scrollbar scroll-fade-x max-w-full overflow-x-auto overflow-y-hidden",
+				"no-scrollbar max-w-full scroll-fade-x overflow-x-auto overflow-y-hidden",
 				className
 			)}
 			{...props}
@@ -398,7 +398,7 @@ export const ContributionGraphCalendar = ({
 				{!hideMonthLabels && (
 					<g
 						data-slot="month-labels"
-						className="selection:fill-selection-foreground fill-current"
+						className="fill-current selection:fill-selection-foreground"
 					>
 						{monthLabels.map(({ label, weekIndex }) => (
 							<text
@@ -494,7 +494,7 @@ export const ContributionGraphLegend = ({
 			style={{ gap: blockMargin }}
 			{...props}
 		>
-			<span className="text-muted-foreground mr-1">
+			<span className="mr-1 text-muted-foreground">
 				{labels.legend?.less || "Less"}
 			</span>
 
@@ -516,7 +516,7 @@ export const ContributionGraphLegend = ({
 				)
 			)}
 
-			<span className="text-muted-foreground ml-1">
+			<span className="ml-1 text-muted-foreground">
 				{labels.legend?.more || "More"}
 			</span>
 		</div>

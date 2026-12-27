@@ -51,8 +51,8 @@ function Hero() {
 					))}
 				</ImageCycler>
 
-				<div className="border-line flex grow flex-col justify-end border-l">
-					<div className="border-line relative z-20 flex w-full items-center gap-2 border-y pl-4">
+				<div className="flex grow flex-col justify-end border-l border-line">
+					<div className="relative z-20 flex w-full items-center gap-2 border-y border-line pl-4">
 						<h1 className="type-4 sm:type-6">{USER.fullName}</h1>
 						<VerifiedIcon className="size-4.5 select-none" />
 					</div>
@@ -75,7 +75,7 @@ function Hero() {
 			</HandwrittenNote>
 
 			{/* Panel Strip Divider */}
-			<div className="before:diagonal-stripes bg-background before:bg-background relative z-20 h-8 before:absolute before:left-[-100vw] before:-z-1 before:h-full before:w-[200vw] before:content-['']"></div>
+			<div className="relative z-20 h-8 bg-background before:absolute before:left-[-100vw] before:-z-1 before:h-full before:w-[200vw] before:bg-background before:content-[''] before:diagonal-stripes"></div>
 		</div>
 	);
 }

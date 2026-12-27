@@ -11,15 +11,15 @@ export default function NotFound() {
 
 	return (
 		<div
-			className="screen-line-bottom border-line mx-auto flex h-[60svh] flex-col items-center justify-center gap-1 border-x md:max-w-3xl"
+			className="mx-auto flex h-[60svh] flex-col items-center justify-center gap-1 border-x border-line screen-line-bottom md:max-w-3xl"
 			ref={boxRef}
 		>
 			<ThrowableMark box={boxRef}>
-				<AditsuruMark className="text-muted-foreground size-12" />
+				<AditsuruMark className="size-12 text-muted-foreground" />
 			</ThrowableMark>
 
 			<h2 className="type-3">404 - Not Found</h2>
-			<p className="type-2 text-muted-foreground">
+			<p className="text-muted-foreground type-2">
 				The page you're looking for doesn't exist.
 			</p>
 			<Link href="/" className="mt-3">

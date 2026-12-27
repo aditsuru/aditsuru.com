@@ -14,7 +14,7 @@ export function PanelTitleCopy({
 	return (
 		<CopyButton
 			className={cn(
-				"text-muted-foreground absolute top-1 ml-1 size-7 shrink-0 border-none opacity-0 transition-opacity group-hover/panel-header:opacity-100 group-has-focus-visible/panel-header:opacity-100",
+				"absolute top-1 ml-1 size-7 shrink-0 border-none text-muted-foreground opacity-0 transition-opacity group-hover/panel-header:opacity-100 group-has-focus-visible/panel-header:opacity-100",
 				className
 			)}
 			variant="ghost"

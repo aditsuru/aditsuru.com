@@ -38,8 +38,8 @@ export function PostListWithSearch({
 					<PostList posts={filtered as Doc[]} />
 				</BlogGrid>
 			) : (
-				<div className="screen-line-top screen-line-bottom flex justify-center py-12">
-					<p className="type-2 font-mono">No matching posts found.</p>
+				<div className="flex justify-center py-12 screen-line-bottom screen-line-top">
+					<p className="font-mono type-2">No matching posts found.</p>
 				</div>
 			)}
 		</>
