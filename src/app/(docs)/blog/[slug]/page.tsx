@@ -1,11 +1,8 @@
 import { getTableOfContents } from "fumadocs-core/content/toc";
 import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react";
-import type { Route } from "next";
+import type { Metadata, Route } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-
-// import type { BlogPosting as PageSchema, WithContext } from "schema-dts"
-
 import { DocKeyboardShortcuts } from "@/components/doc/keyboard-shortcuts";
 import {
 	DocContainer,
@@ -27,6 +24,8 @@ import {
 	TooltipContent,
 	TooltipTrigger,
 } from "@/components/ui/tooltip";
+import { PERSON_ID } from "@/config/json-ld";
+import { AUTHOR_NAME, SITE_URL, sharedOpenGraph } from "@/config/metadata";
 import { FramedImage } from "@/features/doc/components/embed";
 import {
 	findNeighbour,
@@ -39,10 +38,8 @@ import {
 	getDocPath,
 	getDocRawPath,
 } from "@/features/doc/lib/url";
-// import type { Doc } from "@/features/doc/types/document";
-// import { JSON_LD_ID } from "@/config/json-ld"
-// import { jsonLdBreadcrumbList, JsonLdScript } from "@/lib/json-ld"
-// import { absoluteUrl } from "@/lib/url";
+import { breadcrumbs, JsonLdScript } from "@/lib/json-ld";
+import { absoluteUrl } from "@/lib/url";
 
 export const instant = false;
 
@@ -51,33 +48,34 @@ export async function generateStaticParams() {
 	return docs.map((doc) => ({ slug: doc.slug }));
 }
 
-// function getPageJsonLd(doc: Doc): WithContext<PageSchema> {
-// 	const postUrl = `/blog/${doc.slug}`;
+export async function generateMetadata({
+	params,
+}: PageProps<"/blog/[slug]">): Promise<Metadata> {
+	const { slug } = await params;
+	const docs = await getDocsByCategory(BLOG_CATEGORY);
+	const doc = docs.find((d) => d.slug === slug);
 
-// 	return {
-// 		"@context": "https://schema.org",
-// 		"@type": "BlogPosting",
-// 		"@id": absoluteUrl(postUrl),
-// 		headline: doc.metadata.title,
-// 		description: doc.metadata.description,
-// 		image:
-// 			doc.metadata.image ||
-// 			absoluteUrl(
-// 				`/og/simple?title=${encodeURIComponent(doc.metadata.title)}&description=${encodeURIComponent(doc.metadata.description)}`
-// 			),
-// 		url: absoluteUrl(postUrl),
-// 		datePublished: new Date(doc.metadata.createdAt).toISOString(),
-// 		dateModified: new Date(doc.metadata.updatedAt).toISOString(),
-// 		author: { "@id": JSON_LD_ID.person },
-// 		mainEntityOfPage: absoluteUrl(postUrl),
-// 		isPartOf: {
-// 			"@type": "Blog",
-// 			"@id": absoluteUrl("/blog"),
-// 			name: "Blog",
-// 			url: absoluteUrl("/blog"),
-// 		},
-// 	};
-// }
+	if (!doc) return {}; // the page itself calls notFound()
+
+	const { title, description, cover, createdAt, updatedAt } = doc.metadata;
+	const path = getDocPath(BLOG_CATEGORY, slug);
+
+	return {
+		title,
+		description,
+		authors: [{ name: AUTHOR_NAME, url: SITE_URL }],
+		alternates: { canonical: path },
+		openGraph: {
+			...sharedOpenGraph,
+			type: "article",
+			url: path,
+			publishedTime: createdAt,
+			modifiedTime: updatedAt ?? createdAt,
+			authors: [AUTHOR_NAME],
+			images: [{ url: cover, width: 1200, height: 630, alt: title }],
+		},
+	};
+}
 
 export default async function Page({ params }: PageProps<"/blog/[slug]">) {
 	const slug = (await params).slug;
@@ -96,24 +94,31 @@ export default async function Page({ params }: PageProps<"/blog/[slug]">) {
 
 	return (
 		<>
-			{/* <JsonLdScript data={getPageJsonLd(doc)} />
-
 			<JsonLdScript
-				data={jsonLdBreadcrumbList([
-					{
-						name: "Home",
-						href: "/",
+				data={{
+					"@context": "https://schema.org",
+					"@type": "BlogPosting",
+					headline: doc.metadata.title,
+					description: doc.metadata.description,
+					image: absoluteUrl(doc.metadata.cover),
+					url: absoluteUrl(getDocPath(BLOG_CATEGORY, slug)),
+					mainEntityOfPage: absoluteUrl(getDocPath(BLOG_CATEGORY, slug)),
+					datePublished: doc.metadata.createdAt,
+					dateModified: doc.metadata.updatedAt ?? doc.metadata.createdAt,
+					author: {
+						"@type": "Person",
+						"@id": PERSON_ID,
+						name: AUTHOR_NAME,
+						url: SITE_URL,
 					},
-					{
-						name: "Blog",
-						href: "/blog",
-					},
-					{
-						name: doc.metadata.title,
-						href: `/blog/${slug}`,
-					},
+				}}
+			/>
+			<JsonLdScript
+				data={breadcrumbs([
+					{ name: "Blog", path: "/blog" },
+					{ name: doc.metadata.title, path: getDocPath(BLOG_CATEGORY, slug) },
 				])}
-			/> */}
+			/>
 
 			<DocKeyboardShortcuts
 				previous={
