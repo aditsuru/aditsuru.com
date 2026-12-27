@@ -23,7 +23,7 @@ export const USER = {
 	],
 	about: `- Alright, let's do this one last time—I'm Adi, a **Design Engineer** who is still figuring things out, and I do that by building along the way.
 - For the past few years, I've been designing websites, writing full-stack code, and obsessing over animations.
-- I've always been pushing my frontend skills further, writing clean and dependable code! Open to freelance projects.
+- Always exploring new ways to build better interfaces and write cleaner, more dependable code.
   
 And I'm pretty sure you know the rest—if not, keep scrolling! ${emoji("spidey-eyes")}`,
 	quote:

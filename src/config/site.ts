@@ -18,3 +18,8 @@ export const DOC_GITHUB_CONFIG = {
 	BRANCH: "main",
 	CACHE_TAG: "documents",
 };
+
+export const META_THEME_COLORS = {
+	light: "#ffffff",
+	dark: "#09090b",
+};
