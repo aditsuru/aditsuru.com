@@ -210,9 +210,9 @@ export function LLMCopyButtonWithViewOptions({
 	isComponent?: boolean;
 }) {
 	return (
-		<ButtonGroup className="border-foreground dark:border-muted-foreground border [&>[data-slot][data-slot][data-slot]]:rounded-none!">
+		<ButtonGroup className="border border-foreground dark:border-muted-foreground [&>[data-slot][data-slot][data-slot]]:rounded-none!">
 			<LLMCopyButton markdown={markdown} />
-			<ButtonGroupSeparator className="border-foreground dark:border-muted-foreground dark:bg-muted-foreground bg-foreground border-y-4 data-vertical:my-0" />
+			<ButtonGroupSeparator className="border-y-4 border-foreground bg-foreground dark:border-muted-foreground dark:bg-muted-foreground data-vertical:my-0" />
 			<ViewOptions rawUrl={rawUrl} isComponent={isComponent} />
 		</ButtonGroup>
 	);

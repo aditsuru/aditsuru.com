@@ -8,10 +8,10 @@ export function ExperienceItem({ experience }: { experience: Experience }) {
 	return (
 		<div
 			id={`experience-${experience.id}`}
-			className="group/experience screen-line-bottom scroll-mt-14 space-y-4 py-4"
+			className="group/experience scroll-mt-14 space-y-4 py-4 screen-line-bottom"
 		>
 			<div className="flex items-start gap-3 sm:items-center">
-				<div className="[&_svg]:text-muted-foreground flex size-6 shrink-0 items-center justify-center select-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5">
+				<div className="flex size-6 shrink-0 items-center justify-center select-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:text-muted-foreground [&_svg:not([class*='size-'])]:size-5">
 					{experience.companyLogo ? (
 						<img
 							src={experience.companyLogo}
@@ -48,7 +48,7 @@ export function ExperienceItem({ experience }: { experience: Experience }) {
 					</h3>
 
 					{experience.location && experience.locationType && (
-						<dl className="text-muted-foreground flex min-w-0 items-center gap-1.5 text-sm whitespace-nowrap">
+						<dl className="flex min-w-0 items-center gap-1.5 text-sm whitespace-nowrap text-muted-foreground">
 							<dt className="sr-only">Location</dt>
 							<dd className="truncate">{experience.location}</dd>
 
@@ -61,8 +61,8 @@ export function ExperienceItem({ experience }: { experience: Experience }) {
 									<dd>
 										<span className="sr-only">Current</span>
 										<span className="relative flex size-2.5 translate-px items-center justify-center">
-											<span className="bg-info absolute inline-flex size-2.5 animate-ping rounded-full opacity-50" />
-											<span className="bg-info relative inline-flex size-1.5 rounded-full" />
+											<span className="absolute inline-flex size-2.5 animate-ping rounded-full bg-info opacity-50" />
+											<span className="relative inline-flex size-1.5 rounded-full bg-info" />
 										</span>
 									</dd>
 								</>
@@ -72,7 +72,7 @@ export function ExperienceItem({ experience }: { experience: Experience }) {
 				</div>
 			</div>
 
-			<div className="before:bg-border relative space-y-4 before:absolute before:left-3 before:h-full before:w-px">
+			<div className="relative space-y-4 before:absolute before:left-3 before:h-full before:w-px before:bg-border">
 				{experience.positions.map((position) => (
 					<ExperiencePositionItem key={position.id} position={position} />
 				))}

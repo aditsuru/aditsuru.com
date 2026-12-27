@@ -129,11 +129,11 @@ export default async function Page({ params }: PageProps<"/blog/[slug]">) {
 
 			<DocPageRoot>
 				<DocContainer>
-					<div className="screen-line-bottom h-px" />
+					<div className="h-px screen-line-bottom" />
 
 					<div className="flex items-center justify-between p-2 pl-4">
 						<Button
-							className="text-muted-foreground hover:text-foreground h-7 gap-2 border-none px-0 tracking-wider hover:no-underline"
+							className="h-7 gap-2 border-none px-0 tracking-wider text-muted-foreground hover:text-foreground hover:no-underline"
 							variant="link"
 							size="sm"
 							nativeButton={false}
@@ -220,13 +220,13 @@ export default async function Page({ params }: PageProps<"/blog/[slug]">) {
 						</div>
 					</div>
 
-					<div className="screen-line-top screen-line-bottom py-px">
+					<div className="py-px screen-line-bottom screen-line-top">
 						<div className="h-4" />
 					</div>
 
 					<h1
 						data-slot="doc-title"
-						className="screen-line-bottom px-4 text-4xl font-medium tracking-tight text-balance"
+						className="px-4 text-4xl font-medium tracking-tight text-balance screen-line-bottom"
 					>
 						{doc.metadata.title}
 					</h1>
@@ -257,7 +257,7 @@ export default async function Page({ params }: PageProps<"/blog/[slug]">) {
 							</div>
 						</div>
 
-						<div className="screen-line-top screen-line-bottom h-4" />
+						<div className="h-4 screen-line-bottom screen-line-top" />
 					</DocContentCol>
 
 					<DocRightCol>

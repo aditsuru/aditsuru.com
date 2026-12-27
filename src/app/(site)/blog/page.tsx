@@ -90,8 +90,8 @@ function BlogSections({ posts }: { posts: Doc[] }) {
 
 	if (posts.length === 0) {
 		return (
-			<div className="screen-line-top screen-line-bottom flex justify-center py-12">
-				<p className="type-2 font-mono">
+			<div className="flex justify-center py-12 screen-line-bottom screen-line-top">
+				<p className="font-mono type-2">
 					New posts will appear here once published.
 				</p>
 			</div>

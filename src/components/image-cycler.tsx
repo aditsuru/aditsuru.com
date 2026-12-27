@@ -115,7 +115,7 @@ function ImageCycler({
 			<Button
 				type="button"
 				onClick={handleCycle}
-				className="focus-visible:border-ring focus-visible:ring-ring/50 block h-full w-full rounded-[inherit] outline-none select-none focus-visible:ring-3"
+				className="block h-full w-full rounded-[inherit] outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
 				aria-label={buttonLabel ?? "Next Image"}
 			>
 				<ImageCyclerContext value={{ activeIndex, transition }}>

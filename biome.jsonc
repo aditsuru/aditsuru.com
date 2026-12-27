@@ -1,0 +1,81 @@
+{
+	// Editor validation: uses the schema of the installed version
+	"$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+
+	// Git: skip whatever .gitignore skips
+	"vcs": {
+		"enabled": true,
+		"clientKind": "git",
+		"useIgnoreFile": true
+	},
+
+	// Scope: check everything except generated UI components
+	"files": {
+		"ignoreUnknown": false,
+		"includes": ["**", "!src/components/ui"]
+	},
+
+	// Formatting: tabs, 80 columns and LF line endings
+	"formatter": {
+		"enabled": true,
+		"indentStyle": "tab",
+		"indentWidth": 2,
+		"lineWidth": 80,
+		"lineEnding": "lf"
+	},
+
+	// Linting: recommended rules with a few adjustments
+	"linter": {
+		"enabled": true,
+		"rules": {
+			"preset": "recommended",
+			// Allow plain <img> elements
+			"performance": {
+				"noImgElement": "off"
+			},
+			// Allow children to be passed as a prop
+			"correctness": {
+				"noChildrenProp": "off"
+			},
+			// Sort Tailwind classes (nursery rules can still change)
+			"nursery": {
+				"useTailwindSortedClasses": {
+					"level": "on",
+					"fix": "safe"
+				}
+			}
+		}
+	},
+
+	// Tailwind: where to find custom utilities and class strings
+	"tailwind": {
+		"stylesheet": "./src/styles/globals.css",
+		"mergeFunctions": ["clsx", "cn", "twMerge"],
+		"variantFunctions": ["cva", "tv"]
+	},
+
+	// JavaScript style: double quotes and ES5 trailing commas
+	"javascript": {
+		"formatter": {
+			"quoteStyle": "double",
+			"trailingCommas": "es5"
+		}
+	},
+
+	// CSS: understand Tailwind directives such as @theme and @apply
+	"css": {
+		"parser": {
+			"tailwindDirectives": true
+		}
+	},
+
+	// Editor actions: keep imports organized
+	"assist": {
+		"enabled": true,
+		"actions": {
+			"source": {
+				"organizeImports": "on"
+			}
+		}
+	}
+}

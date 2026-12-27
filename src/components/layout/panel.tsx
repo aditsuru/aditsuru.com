@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 function Panel({ className, ...props }: React.ComponentProps<"section">) {
 	return (
 		<section
-			className={cn("screen-line-top screen-line-bottom", className)}
+			className={cn("screen-line-bottom screen-line-top", className)}
 			{...props}
 		/>
 	);
@@ -14,7 +14,7 @@ function PanelHeader({ className, ...props }: React.ComponentProps<"header">) {
 	return (
 		<header
 			data-slot="panel-header"
-			className={cn("screen-line-bottom group/panel-header px-4", className)}
+			className={cn("group/panel-header px-4 screen-line-bottom", className)}
 			{...props}
 		/>
 	);
@@ -44,7 +44,7 @@ function PanelTitleSup({ className, ...props }: React.ComponentProps<"sup">) {
 	return (
 		<sup
 			className={cn(
-				"text-muted-foreground top-[-0.75em] ml-1 text-sm font-medium tracking-normal",
+				"top-[-0.75em] ml-1 text-sm font-medium tracking-normal text-muted-foreground",
 				className
 			)}
 			{...props}

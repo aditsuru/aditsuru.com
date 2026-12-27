@@ -33,7 +33,7 @@ export function PostSearchInput() {
 	}, [query]);
 
 	return (
-		<InputGroup className="border-foreground bg-background text-foreground has-[[data-slot=input-group-control]:focus-visible]:border-foreground dark:border-muted-foreground dark:bg-background rounded-none shadow-none">
+		<InputGroup className="rounded-none border-foreground bg-background text-foreground shadow-none has-[[data-slot=input-group-control]:focus-visible]:border-foreground dark:border-muted-foreground dark:bg-background">
 			<InputGroupInput
 				placeholder="Search blog…"
 				value={query}

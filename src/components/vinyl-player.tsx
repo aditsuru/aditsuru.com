@@ -33,7 +33,7 @@ function VinylCover({
 			href={href}
 			target="_blank"
 			rel="noopener"
-			className="focus-visible:border-ring focus-visible:ring-ring/50 relative block w-fit rounded-xl outline-none focus-visible:ring-3"
+			className="relative block w-fit rounded-xl outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
 		>
 			<span className="sr-only">{ariaLabel} (opens in a new tab)</span>
 
@@ -41,7 +41,7 @@ function VinylCover({
 			<img
 				alt=""
 				src={coverSrc}
-				className="outline-subtle pointer-events-none relative z-20 size-40 rounded-[inherit] brightness-90 select-none sm:size-50"
+				className="pointer-events-none relative z-20 size-40 rounded-[inherit] brightness-90 select-none outline-subtle sm:size-50"
 				draggable="false"
 				loading={loading}
 			/>
@@ -175,7 +175,7 @@ function VinylLyrics({
 					{active && (
 						<motion.p
 							key={line}
-							className="font-lyrics col-start-1 row-start-1 text-[1.35rem] leading-[1.2] font-bold tracking-tighter text-pretty"
+							className="col-start-1 row-start-1 font-lyrics text-[1.35rem] leading-[1.2] font-bold tracking-tighter text-pretty"
 							initial={{ opacity: 0 }}
 							animate={{ opacity: 1 }}
 							exit={{ opacity: 0 }}

@@ -1,8 +1,10 @@
 {
 	"recommendations": [
+		// Linting and formatting
 		"biomejs.biome",
+		// Spell checking
 		"streetsidesoftware.code-spell-checker",
-		"bradlc.vscode-tailwindcss",
-		"dsznajder.es7-react-js-snippets"
+		// Tailwind class suggestions
+		"bradlc.vscode-tailwindcss"
 	]
 }

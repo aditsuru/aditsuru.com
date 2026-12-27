@@ -19,7 +19,7 @@ export function PostBadge({
 	if (!badge) return null;
 
 	return (
-		<span className="bg-info pointer-events-none -ml-1.5 inline-block size-1.5 -translate-y-0.5 rounded-full">
+		<span className="pointer-events-none -ml-1.5 inline-block size-1.5 -translate-y-0.5 rounded-full bg-info">
 			<span className="sr-only">{` (${badge})`}</span>
 		</span>
 	);

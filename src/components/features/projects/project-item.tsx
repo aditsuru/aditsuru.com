@@ -43,10 +43,10 @@ function ProjectItem({
 	return (
 		<li
 			className={cn(
-				"max-lg:nth-[2n]:screen-line-top max-lg:nth-[2n]:screen-line-bottom",
+				"max-lg:nth-[2n]:screen-line-bottom max-lg:nth-[2n]:screen-line-top",
 				"max-lg:last:screen-line-bottom-none!",
-				"lg:nth-[2n+1]:screen-line-top lg:nth-[2n+1]:screen-line-bottom",
-				"group/project hover:bg-accent-muted p-2 transition-[background-color] ease-out",
+				"lg:nth-[2n+1]:screen-line-bottom lg:nth-[2n+1]:screen-line-top",
+				"group/project p-2 transition-[background-color] ease-out hover:bg-accent-muted",
 				className
 			)}
 		>
@@ -57,11 +57,11 @@ function ProjectItem({
 				height={630}
 				loading={loading}
 				fetchPriority={loading === "eager" ? "high" : "auto"}
-				className="outline-subtle aspect-1200/630 object-cover object-center grayscale transition-[filter] duration-300 ease-[cubic-bezier(0.42,0,0.58,1)] select-none group-hover/project:grayscale-0 [@media(hover:none)]:grayscale-0"
+				className="aspect-1200/630 object-cover object-center grayscale transition-[filter] duration-300 ease-[cubic-bezier(0.42,0,0.58,1)] select-none outline-subtle group-hover/project:grayscale-0 [@media(hover:none)]:grayscale-0"
 			/>
 
 			<div className="mt-2 flex flex-col gap-2 p-2">
-				<h3 className="type-4 wrap-anywhere">
+				<h3 className="wrap-anywhere type-4">
 					<TrackedAnchor
 						className="inline-flex items-center gap-1"
 						href={addQueryParams(demoUrl, UTM_PARAMS)}
@@ -71,11 +71,11 @@ function ProjectItem({
 						properties={{ project: title }}
 					>
 						{title}
-						<LinkIcon className="text-muted-foreground size-3.5 translate-y-[0.5px] lg:hidden" />
+						<LinkIcon className="size-3.5 translate-y-[0.5px] text-muted-foreground lg:hidden" />
 					</TrackedAnchor>
 				</h3>
 
-				<dl className="text-muted-foreground flex items-center gap-2 text-sm">
+				<dl className="flex items-center gap-2 text-sm text-muted-foreground">
 					<div>
 						<dt className="sr-only">Development Period</dt>
 						<dd className="flex items-center gap-0.5 tabular-nums">

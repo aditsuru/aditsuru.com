@@ -54,7 +54,7 @@ function InsightsField({
 }) {
 	return (
 		<div className="flex min-w-0 flex-col gap-1 p-4 pt-3">
-			<dt className="text-muted-foreground text-[0.625rem]/4 font-medium tracking-wider uppercase">
+			<dt className="text-[0.625rem]/4 font-medium tracking-wider text-muted-foreground uppercase">
 				{label}
 			</dt>
 			<dd className="text-sm/none">{children}</dd>

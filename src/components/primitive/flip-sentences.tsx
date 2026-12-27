@@ -18,7 +18,7 @@ export const FlipSentences = ({
 	return (
 		<div ref={ref} {...props}>
 			<TextFlip
-				className="shimmer text-muted-foreground shimmer-duration-1500 shimmer-once not-dark:shimmer-color-foreground font-mono text-sm text-balance"
+				className="shimmer font-mono text-sm text-balance text-muted-foreground shimmer-once shimmer-duration-1500 not-dark:shimmer-color-foreground"
 				interval={3}
 				play={isPageInView && isInView}
 			>

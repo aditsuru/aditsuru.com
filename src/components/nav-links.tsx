@@ -29,7 +29,7 @@ function NavLinks() {
 						href={href}
 						aria-current={isActive ? "page" : undefined}
 						className={cn(
-							"hover:text-foreground text-sm font-medium transition-colors",
+							"text-sm font-medium transition-colors hover:text-foreground",
 							isActive ? "text-foreground" : "text-muted-foreground"
 						)}
 					>

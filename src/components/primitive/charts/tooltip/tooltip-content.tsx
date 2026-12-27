@@ -30,7 +30,7 @@ export function TooltipHeader({ children, className }: TooltipHeaderProps) {
 	return (
 		<div
 			className={cn(
-				"text-chart-tooltip-foreground border-b px-3.5 py-2.5 text-left text-sm font-medium",
+				"border-b px-3.5 py-2.5 text-left text-sm font-medium text-chart-tooltip-foreground",
 				className
 			)}
 		>
@@ -46,7 +46,7 @@ export function TooltipContent({ title, rows, children }: TooltipContentProps) {
 		<div className="overflow-hidden">
 			<div className="px-3 py-2.5">
 				{title && (
-					<div className="text-chart-tooltip-foreground mb-2 text-xs font-medium">
+					<div className="mb-2 text-xs font-medium text-chart-tooltip-foreground">
 						{title}
 					</div>
 				)}
@@ -61,11 +61,11 @@ export function TooltipContent({ title, rows, children }: TooltipContentProps) {
 									className="size-2.5 shrink-0 rounded-full"
 									style={{ backgroundColor: row.color }}
 								/>
-								<span className="text-chart-tooltip-muted text-sm">
+								<span className="text-sm text-chart-tooltip-muted">
 									{row.label}
 								</span>
 							</div>
-							<span className="text-chart-tooltip-foreground text-sm font-medium tabular-nums">
+							<span className="text-sm font-medium text-chart-tooltip-foreground tabular-nums">
 								{typeof row.value === "number"
 									? formatNumber(row.value)
 									: row.value}

@@ -28,7 +28,7 @@ export function TOCInline({
 	return (
 		<Collapsible
 			className={cn(
-				"not-typeset group/inline-toc bg-background inset-ring-border font-sans inset-ring-1",
+				"not-typeset group/inline-toc bg-background font-sans inset-ring-1 inset-ring-border",
 				className
 			)}
 			onOpenChange={(open, eventDetails) => {
@@ -36,10 +36,10 @@ export function TOCInline({
 			}}
 			{...props}
 		>
-			<CollapsibleTrigger className="focus-visible:inset-ring-ring/50 inline-flex w-full items-center gap-2 rounded-xl py-2.5 pr-2 pl-4 text-sm font-medium outline-none group-data-open/inline-toc:rounded-b-none focus-visible:inset-ring-2 [&_svg]:size-4">
+			<CollapsibleTrigger className="inline-flex w-full items-center gap-2 rounded-xl py-2.5 pr-2 pl-4 text-sm font-medium outline-none group-data-open/inline-toc:rounded-b-none focus-visible:inset-ring-2 focus-visible:inset-ring-ring/50 [&_svg]:size-4">
 				<TextAlignStartIcon strokeWidth={1.75} />
 				{children ?? "On this page"}
-				<div className="text-muted-foreground ml-auto shrink-0">
+				<div className="ml-auto shrink-0 text-muted-foreground">
 					<CollapsibleChevronDownIcon duration={0.15} strokeWidth={1.75} />
 				</div>
 			</CollapsibleTrigger>
@@ -51,7 +51,7 @@ export function TOCInline({
 							<a
 								href={item.url}
 								data-depth={item.depth}
-								className="text-muted-foreground hover:text-accent-foreground text-sm transition-colors data-[depth=3]:pl-4 data-[depth=4]:pl-8"
+								className="text-sm text-muted-foreground transition-colors hover:text-accent-foreground data-[depth=3]:pl-4 data-[depth=4]:pl-8"
 							>
 								{item.title}
 							</a>

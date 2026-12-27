@@ -12,9 +12,9 @@ function PageHeader({
 	...props
 }: PageHeaderProps & React.ComponentProps<"header">) {
 	return (
-		<header className={cn("screen-line-bottom px-4", className)} {...props}>
-			<div className="screen-line-bottom flex h-20 items-end justify-start py-1">
-				<p className="type-2 text-muted-foreground">{eyebrow}</p>
+		<header className={cn("px-4 screen-line-bottom", className)} {...props}>
+			<div className="flex h-20 items-end justify-start py-1 screen-line-bottom">
+				<p className="text-muted-foreground type-2">{eyebrow}</p>
 			</div>
 			<h1 className="type-7">{title}</h1>
 		</header>

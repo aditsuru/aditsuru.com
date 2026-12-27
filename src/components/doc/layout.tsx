@@ -8,7 +8,7 @@ export function DocContainer({
 		<div
 			data-slot="doc-container"
 			className={cn(
-				"border-line mx-auto w-full border-x md:max-w-3xl",
+				"mx-auto w-full border-x border-line md:max-w-3xl",
 				className
 			)}
 			{...props}

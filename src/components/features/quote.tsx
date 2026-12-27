@@ -6,16 +6,16 @@ export function Quote() {
 		<Panel>
 			<h2 className="sr-only">Personal motto</h2>
 			<PanelContent className="px-8 py-12 md:px-12 md:py-16">
-				<div className="text-foreground relative ml-1.5 w-full font-serif text-xl md:text-2xl">
+				<div className="relative ml-1.5 w-full font-serif text-xl text-foreground md:text-2xl">
 					<span
-						className="text-muted-foreground absolute -left-3 select-none"
+						className="absolute -left-3 text-muted-foreground select-none"
 						aria-hidden="true"
 					>
 						“
 					</span>
 					<p className="inline text-pretty">{USER.quote}</p>
 					<span
-						className="text-muted-foreground absolute translate-x-0.5 select-none"
+						className="absolute translate-x-0.5 text-muted-foreground select-none"
 						aria-hidden="true"
 					>
 						”

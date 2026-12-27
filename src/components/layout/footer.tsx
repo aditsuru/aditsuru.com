@@ -29,21 +29,21 @@ export function Footer() {
 	const stack = getStack();
 
 	return (
-		<footer className="screen-line-bottom max-w-screen overflow-x-clip px-2">
-			<div className="border-x-line mx-auto border-x group-has-data-[slot=layout-wide]/layout:container md:max-w-3xl">
+		<footer className="max-w-screen overflow-x-clip px-2 screen-line-bottom">
+			<div className="mx-auto border-x border-x-line group-has-data-[slot=layout-wide]/layout:container md:max-w-3xl">
 				<div className="screen-line-bottom before:z-1">
-					<div className="stripe-divider h-12" />
+					<div className="h-12 stripe-divider" />
 				</div>
 
 				<div className="relative">
-					<div className="screen-line-bottom flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 px-4 py-3">
+					<div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 px-4 py-3 screen-line-bottom">
 						<span className="type-4">{SITE_TITLE}</span>
-						<span className="text-muted-foreground text-sm">
+						<span className="text-sm text-muted-foreground">
 							{SITE_SUBTITLE}
 						</span>
 					</div>
 
-					<dl className="bg-line grid grid-cols-2 gap-px font-mono md:grid-cols-4">
+					<dl className="grid grid-cols-2 gap-px bg-line font-mono md:grid-cols-4">
 						<Field label="Crafted by">
 							<TrackedAnchor
 								className="link-underline"
@@ -216,7 +216,7 @@ export function Footer() {
 				</div>
 			</div>
 
-			<div className="screen-line-top h-20" />
+			<div className="h-20 screen-line-top" />
 		</footer>
 	);
 }
@@ -263,11 +263,11 @@ function Field({
 	return (
 		<div
 			className={cn(
-				"bg-background flex min-w-0 flex-col gap-1 px-4 py-3",
+				"flex min-w-0 flex-col gap-1 bg-background px-4 py-3",
 				className
 			)}
 		>
-			<dt className="text-muted-foreground text-[0.625rem]/4 font-medium tracking-wider uppercase">
+			<dt className="text-[0.625rem]/4 font-medium tracking-wider text-muted-foreground uppercase">
 				{label}
 			</dt>
 			<dd className="flex-1 text-sm">{children}</dd>
