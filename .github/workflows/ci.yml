@@ -25,6 +25,9 @@ jobs:
         run: bunx biome ci .
 
       - name: Typecheck
+        env:
+          GITHUB_TOKEN: "ci-placeholder"
+          GITHUB_WEBHOOK_SECRET: "ci-placeholder"
         run: bun run typecheck
 
       - name: Build

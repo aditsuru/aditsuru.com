@@ -41,7 +41,7 @@
 	--color-selection-foreground: var(--selection-foreground);
 
 	--font-sans: var(--font-sans);
-	--font-mono: var(--font-mono);
+	--font-mono: var(--font-geist-mono);
 	--font-serif: var(--font-serif);
 	--font-handwritten: var(--font-handwritten);
 	--font-heading: var(--font-sans);
@@ -247,6 +247,9 @@
 	/* Layout */
 	--header-height: --spacing(15);
 	--fade-bottom-height: --spacing(24);
+
+	/* Tracking */
+	--tracking-normal: 0em;
 }
 
 .dark {
