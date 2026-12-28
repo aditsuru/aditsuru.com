@@ -20,7 +20,7 @@ async function FeaturedTrackContent() {
 	return (
 		<VinylPlayer
 			{...activeTrack}
-			vinylSrc={cdnUrl("/media/vinyl-record-v1.webp")}
+			vinylSrc={cdnUrl("/media/vinyl-record-v2.webp")}
 		/>
 	);
 }

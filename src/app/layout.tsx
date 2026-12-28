@@ -28,11 +28,6 @@ import { cn } from "@/lib/utils";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
 
-const geistSans = Geist({
-	variable: "--font-geist-sans",
-	subsets: ["latin"],
-});
-
 const geistMono = Geist_Mono({
 	variable: "--font-geist-mono",
 	subsets: ["latin"],
@@ -129,8 +124,6 @@ export default function RootLayout({
 				"h-full",
 				"antialiased",
 				"font-sans",
-				"dark",
-				geistSans.variable,
 				geistMono.variable,
 				geist.variable,
 				fontHandwritten.variable,

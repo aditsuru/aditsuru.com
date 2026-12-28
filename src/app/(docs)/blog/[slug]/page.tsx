@@ -100,7 +100,7 @@ export default async function Page({ params }: PageProps<"/blog/[slug]">) {
 					"@type": "BlogPosting",
 					headline: doc.metadata.title,
 					description: doc.metadata.description,
-					image: absoluteUrl(doc.metadata.cover),
+					image: doc.metadata.cover,
 					url: absoluteUrl(getDocPath(BLOG_CATEGORY, slug)),
 					mainEntityOfPage: absoluteUrl(getDocPath(BLOG_CATEGORY, slug)),
 					datePublished: doc.metadata.createdAt,
