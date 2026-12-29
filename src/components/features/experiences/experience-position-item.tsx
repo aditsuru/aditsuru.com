@@ -1,7 +1,5 @@
 /** biome-ignore-all lint/suspicious/noArrayIndexKey: none */
-import { differenceInMonths, parse } from "date-fns";
 import { BriefcaseBusinessIcon, InfinityIcon } from "lucide-react";
-import { connection } from "next/server";
 import { Suspense } from "react";
 import { Markdown } from "@/components/markdown";
 import {
@@ -15,6 +13,7 @@ import {
 import { IconTile } from "@/components/primitive/icon-tile";
 import { Tag } from "@/components/primitive/tag";
 import { Separator } from "@/components/ui/separator";
+import { formatPeriodDuration } from "@/lib/period-duration";
 import { cn } from "@/lib/utils";
 import type { ExperiencePosition } from "./experience-types";
 
@@ -25,7 +24,7 @@ export function ExperiencePositionItem({
 }) {
 	const { start, end } = position.employmentPeriod;
 	const isOngoing = !end;
-	const duration = formatDuration(start, end);
+	const duration = formatPeriodDuration(start, end);
 
 	return (
 		<Collapsible
@@ -127,55 +126,4 @@ export function ExperiencePositionItem({
 			)}
 		</Collapsible>
 	);
-}
-
-export async function formatDuration(
-	start: string,
-	end?: string
-): Promise<string> {
-	const startHasMonth = start.includes(".");
-	const endHasMonth = end ? end.includes(".") : true;
-
-	// Both year-only: granularity is years, no month arithmetic needed.
-	if (!startHasMonth && end && !endHasMonth) {
-		const years = parseInt(end, 10) - parseInt(start, 10);
-		if (years <= 0) {
-			return "";
-		}
-		return `${years}y`;
-	}
-
-	const startDate = parsePeriodDate(start, "first");
-	let endDate: Date;
-
-	if (end) {
-		endDate = parsePeriodDate(end, "last");
-	} else {
-		await connection();
-		endDate = new Date();
-	}
-
-	// +1 to count both the start and end months inclusively.
-	const totalMonths = differenceInMonths(endDate, startDate) + 1;
-	if (totalMonths <= 0) {
-		return "";
-	}
-
-	if (totalMonths < 12) {
-		return `${totalMonths}m`;
-	}
-
-	const years = Math.floor(totalMonths / 12);
-	const months = totalMonths % 12;
-	if (months === 0) {
-		return `${years}y`;
-	}
-	return `${years}y ${months}m`;
-}
-
-function parsePeriodDate(str: string, fallbackMonth: "first" | "last"): Date {
-	const normalized = str.includes(".")
-		? str
-		: `${fallbackMonth === "last" ? "12" : "01"}.${str}`;
-	return parse(normalized, "MM.yyyy", new Date(0));
 }

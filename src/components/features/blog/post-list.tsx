@@ -1,11 +1,11 @@
 import { PostItem } from "@/components/features/blog/post-item";
-import type { Doc } from "@/features/doc/types/document";
+import type { DocListItem } from "@/features/doc/types/document";
 
 function PostList({
 	posts,
 	loading = "lazy",
 }: {
-	posts: Doc[];
+	posts: DocListItem[];
 	loading?: "eager" | "lazy";
 }) {
 	return (

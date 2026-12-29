@@ -20,24 +20,6 @@ const LEVEL_0 =
 const SEASON_THEMES = {
 	default: "",
 
-	// temporarily remove winter and summer themes
-
-	// winter: [
-	// 	LEVEL_0,
-	// 	'**:data-[level="1"]:fill-[#b6e3ff] dark:**:data-[level="1"]:fill-[#0c2d6b]',
-	// 	'**:data-[level="2"]:fill-[#54aeff] dark:**:data-[level="2"]:fill-[#1158c7]',
-	// 	'**:data-[level="3"]:fill-[#0969da] dark:**:data-[level="3"]:fill-[#58a6ff]',
-	// 	'**:data-[level="4"]:fill-[#0a3069] dark:**:data-[level="4"]:fill-[#cae8ff]',
-	// ],
-
-	// summer: [
-	// 	LEVEL_0,
-	// 	'**:data-[level="1"]:fill-[#b2f0e0] dark:**:data-[level="1"]:fill-[#05332e]',
-	// 	'**:data-[level="2"]:fill-[#5fd3bc] dark:**:data-[level="2"]:fill-[#0f6b60]',
-	// 	'**:data-[level="3"]:fill-[#1a9e8f] dark:**:data-[level="3"]:fill-[#1fa595]',
-	// 	'**:data-[level="4"]:fill-[#0b5d56] dark:**:data-[level="4"]:fill-[#5eead4]',
-	// ],
-
 	holi: [
 		LEVEL_0,
 		'**:data-[level="1"]:fill-[#fbcfe8] dark:**:data-[level="1"]:fill-[#500724]',
@@ -69,8 +51,9 @@ const SEASON_THEMES = {
 		'**:data-[level="3"]:fill-[#f68c41] dark:**:data-[level="3"]:fill-[#984b10]',
 		'**:data-[level="4"]:fill-[#1f2328] dark:**:data-[level="4"]:fill-[#e3d04f]',
 	],
-} satisfies Partial<Record<ActiveSeasonId, string | string[]>>; // fails to compile if a season is missing
-// temporarily added Partial<> to remove seasons
+} satisfies Partial<Record<ActiveSeasonId, string | string[]>>;
+// Fails to compile if a season is missing
+// Added Partial<> to remove seasons
 
 const contributionsTheme = cva("", {
 	variants: { season: SEASON_THEMES },
@@ -80,7 +63,7 @@ const contributionsTheme = cva("", {
 async function Contributions() {
 	const contributions = getCachedContributions(GITHUB_USERNAME);
 	const promise = getCurrentSeason().then((season) =>
-		// temporarily fall back to default for seasons
+		// Fall back to default for seasons
 		season.kind === "festival"
 			? contributionsTheme({ season: season.id })
 			: contributionsTheme({ season: "default" })

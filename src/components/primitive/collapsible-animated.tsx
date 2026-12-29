@@ -9,8 +9,8 @@ import { ChevronDownIcon } from "@/components/primitive/animated-icons/chevron-d
 import type {
 	ChevronsUpDownIconHandle,
 	ChevronsUpDownIconProps,
-} from "@/components/primitive/chevrons-up-down-icon";
-import { ChevronsUpDownIcon } from "@/components/primitive/chevrons-up-down-icon";
+} from "@/components/primitive/animated-icons/chevrons-up-down-icon";
+import { ChevronsUpDownIcon } from "@/components/primitive/animated-icons/chevrons-up-down-icon";
 import { Collapsible as CollapsibleRoot } from "@/components/primitive/collapsible";
 
 type CollapsibleContextType = {

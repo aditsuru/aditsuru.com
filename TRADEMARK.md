@@ -1,6 +1,6 @@
 # Trademark and brand policy
 
-The [MIT license](./LICENSE) covers the code in this repository. It does not grant any right to use my name, likeness, or personal brand assets. Those identify me rather than the software.
+The [MIT license](./LICENSE) covers the code in this repository, except for the material listed below. It does not grant any right to use my name, likeness, personal content, or brand assets. Those identify me rather than the software.
 
 ## Brand assets
 
@@ -11,9 +11,13 @@ Excluded from the license grant, including where the files live in this reposito
 - Photos, avatars, and other likenesses of me, including images served from my CDN
 - Any presentation close enough to make a reader mistake your site for mine
 
+## Personal content
+
+My bio, quote, work history, project descriptions, picks, and other writing about me are not covered by the MIT license, wherever they appear in the repository.
+
 ## Third-party content
 
-Posters, key art, and other artwork shown on this site belong to their respective owners. They are not mine and are not covered by the MIT license or this policy.
+Song lyrics, posters, cover art, other artwork, and company or product logos belong to their respective owners. They are not mine and are not covered by the MIT license or this policy. This includes the lyrics in `src/data/seasonal-tracks.ts`.
 
 ## You do not need permission to
 
@@ -31,11 +35,14 @@ Posters, key art, and other artwork shown on this site belong to their respectiv
 
 ## If you fork this repository
 
-Swap the branding before you publish:
+Swap the branding and personal content before you publish:
 
-- `src/components/aditsuru-mark.tsx`, `src/components/spotlight-logo.tsx`, and `src/components/brand-context-menu.tsx`
-- `src/data/`, which holds my personal details, links, and site config
-- `src/app/favicon.ico`, `public/`, and the metadata in `src/app/layout.tsx`
+- `src/components/aditsuru-mark.tsx` and `src/components/spotlight-logo.tsx`
+- `src/data/`, which holds my personal details, links, and content
+- `src/config/`, which holds site metadata, structured data, and repository settings
+- `src/components/brand-context-menu.tsx`, `src/components/command-menu.tsx`, and `src/components/layout/footer.tsx`, which contain hardcoded names and links
+- Page titles and descriptions under `src/app/`
+- `src/app/favicon.ico` and `package.json`
 - `README.md` and `SECURITY.md`, which contain my details
 
 ## Questions

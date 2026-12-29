@@ -1,3 +1,8 @@
+/*
+ * Song lyrics in this file belong to their respective rights holders.
+ * They are not covered by this repository's MIT license. See TRADEMARK.md.
+ */
+
 import type {
 	LyricLine,
 	VinylCoverProps,

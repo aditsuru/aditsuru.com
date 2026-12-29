@@ -57,6 +57,7 @@ export default function Page() {
 				title="Things I made because I couldn't stop thinking about them."
 			/>
 			<PanelDivider />
+			<h2 className="sr-only">All projects</h2>
 			<ProjectsGrid>
 				<ProjectList projects={PROJECTS} loading="eager" />
 			</ProjectsGrid>

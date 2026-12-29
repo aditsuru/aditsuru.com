@@ -60,7 +60,10 @@ export function MdxCodeBlockView({
 					variant="ghost"
 					size="icon-sm"
 					aria-label="Download"
-					onClick={() => downloadFile(code, filename)}
+					onClick={() => {
+						downloadFile(code, filename);
+						track("code_downloaded", { filename });
+					}}
 				>
 					<DownloadIcon />
 				</Button>

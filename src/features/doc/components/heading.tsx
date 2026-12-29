@@ -3,6 +3,7 @@
 import { LinkIcon } from "lucide-react";
 import type React from "react";
 import { CopyButton } from "@/components/primitive/copy-button";
+import { createHeadingUrl } from "@/lib/url";
 import { cn } from "@/lib/utils";
 
 type HeadingTypes = "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
@@ -34,7 +35,7 @@ export function Heading<T extends HeadingTypes = "h1">({
 			</a>
 
 			<CopyButton
-				className="size-7 shrink-0 text-muted-foreground opacity-0 group-hover/heading:opacity-100"
+				className="size-7 shrink-0 text-muted-foreground opacity-0 group-hover/heading:opacity-100 focus-visible:opacity-100"
 				variant="ghost"
 				text={() => createHeadingUrl(props.id || "")}
 				idleIcon={<LinkIcon />}
@@ -42,16 +43,4 @@ export function Heading<T extends HeadingTypes = "h1">({
 			/>
 		</Comp>
 	);
-}
-
-export function createHeadingUrl(id: string) {
-	if (typeof window === "undefined") {
-		return `#${id}`;
-	}
-
-	const url = new URL(window.location.href);
-
-	url.hash = id;
-
-	return url.toString();
 }

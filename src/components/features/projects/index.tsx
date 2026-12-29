@@ -12,12 +12,6 @@ import {
 	PanelTitleSup,
 } from "@/components/layout/panel";
 import { PanelTitleCopy } from "@/components/layout/panel-title-copy";
-// import { ChevronDownIcon } from "@/components/primitive/animated-icons/chevron-down-icon";
-// import {
-// 	Collapsible,
-// 	CollapsibleContent,
-// 	CollapsibleTrigger,
-// } from "@/components/primitive/collapsible";
 import {
 	HandwrittenArrow,
 	HandwrittenNote,
@@ -46,40 +40,6 @@ function Projects() {
 				<ProjectsGrid>
 					<ProjectList projects={FEATURED_PROJECTS.slice(0, MAX)} />
 				</ProjectsGrid>
-
-				{/* {FEATURED_PROJECTS.length > MAX && (
-					<Collapsible className="group/collapsible screen-line-bottom">
-						<CollapsibleContent
-							render={
-								<ProjectsGrid className="screen-line-top-none [&_li:first-child]:screen-line-top-none pt-0">
-									<ProjectList projects={FEATURED_PROJECTS.slice(MAX)} />
-								</ProjectsGrid>
-							}
-						/>
-
-						<div className="-mt-px flex items-center justify-center py-4">
-							<CollapsibleTrigger
-								render={
-									<Button
-										className="gap-2 pr-2.5 pl-3"
-										variant="eink"
-										size="sm"
-									>
-										<span className="hidden group-data-closed/collapsible:block">
-											Show more
-										</span>
-
-										<span className="hidden group-data-open/collapsible:block">
-											Show less
-										</span>
-
-										<ChevronDownIcon className="group-data-open/collapsible:rotate-180" />
-									</Button>
-								}
-							/>
-						</div>
-					</Collapsible>
-				)} */}
 
 				<div className="flex justify-center py-4">
 					<Button

@@ -3,7 +3,7 @@
 import { TriangleExclamationPoint } from "lucide-react";
 import "@/styles/globals.css";
 
-export default function ErrorPage() {
+export default function GlobalError() {
 	return (
 		<html lang="en">
 			<body>

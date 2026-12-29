@@ -14,7 +14,7 @@ export type PickCollectionData = {
 	items: PickEntry[];
 };
 
-export const picks: PickCollectionData[] = [
+export const PICKS: PickCollectionData[] = [
 	{
 		title: "Movies",
 		icon: ClapperboardIcon,
@@ -97,7 +97,7 @@ export const picks: PickCollectionData[] = [
 				imdbId: "tt32759425",
 			},
 			{
-				title: "To The Moon",
+				title: "To the Moon",
 				imageSrc: cdnUrl("/posters/to-the-moon-v1.webp"),
 				imdbId: "tt3892998",
 			},

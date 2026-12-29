@@ -2,13 +2,12 @@
 
 import { format, parseISO } from "date-fns";
 import Link from "next/link";
-import { Suspense } from "react";
 import { buildBlogUrl } from "@/components/features/blog/lib";
 import { PostBadge } from "@/components/features/blog/post-badge";
-import type { Doc } from "@/features/doc/types/document";
+import type { DocListItem } from "@/features/doc/types/document";
 import { cn } from "@/lib/utils";
 
-export type PostItemProps = Doc & {
+export type PostItemProps = DocListItem & {
 	loading?: "lazy" | "eager";
 	className?: string;
 };
@@ -45,12 +44,10 @@ function PostItem({
 						{metadata.title}
 					</Link>
 
-					<Suspense>
-						<PostBadge
-							createdAt={metadata.createdAt}
-							updatedAt={metadata.updatedAt}
-						/>
-					</Suspense>
+					<PostBadge
+						createdAt={metadata.createdAt}
+						updatedAt={metadata.updatedAt}
+					/>
 				</h3>
 
 				<dl>

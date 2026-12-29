@@ -2,7 +2,7 @@
 
 import { useTiks } from "@rexa-developer/tiks/react";
 import { CheckIcon, ChevronDownIcon, CopyIcon, XIcon } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import {
 	ClaudeIcon,
 	CursorIcon,
@@ -27,41 +27,64 @@ import {
 import type { CopyState } from "@/hooks/use-copy-to-clipboard";
 import { type DocLLMAction, track } from "@/lib/events";
 
-const RESET_DELAY_MS = 1500;
+const cache = new Map<string, string>();
 
-export function LLMCopyButton({ markdown }: { markdown: string }) {
+export function LLMCopyButton({ markdownUrl }: { markdownUrl: string }) {
 	const [state, setState] = useState<CopyState>("idle");
-	const resetTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
-
+	const [isCopying, setIsCopying] = useState(false);
+	const operationRef = useRef(false);
 	const { success, error } = useTiks();
 
-	useEffect(() => {
-		return () => clearTimeout(resetTimer.current);
-	}, []);
-
 	const handleCopy = async () => {
-		if (state !== "idle") return;
+		if (operationRef.current) return;
+
+		operationRef.current = true;
+
+		const loadingTimer = setTimeout(() => {
+			setIsCopying(true);
+		}, 150);
 
 		try {
-			await navigator.clipboard.writeText(markdown);
+			const cached = cache.get(markdownUrl);
+			if (cached) {
+				await navigator.clipboard.writeText(cached);
+			} else {
+				await navigator.clipboard.write([
+					new ClipboardItem({
+						"text/plain": fetch(markdownUrl)
+							.then((res) => {
+								if (!res.ok) throw new Error("Failed to load Markdown");
+								return res.text();
+							})
+							.then((content) => {
+								cache.set(markdownUrl, content);
+								return content;
+							}),
+					}),
+				]);
+			}
 			track("doc_llm_action", { action: "copy_markdown" });
 			success();
 			setState("done");
 		} catch {
 			error();
 			setState("error");
+		} finally {
+			clearTimeout(loadingTimer);
+			setIsCopying(false);
+			await new Promise((resolve) => setTimeout(resolve, 1500));
+			operationRef.current = false;
+			setState("idle");
 		}
-
-		clearTimeout(resetTimer.current);
-		resetTimer.current = setTimeout(() => setState("idle"), RESET_DELAY_MS);
 	};
 
 	return (
 		<Button
 			className="h-7 gap-1.5 border-none px-2 text-[0.8125rem] active:scale-none"
-			variant="eink"
+			variant="secondary"
 			size="sm"
-			aria-label="Copy page"
+			aria-busy={isCopying}
+			disabled={isCopying}
 			onClick={handleCopy}
 		>
 			<CopyStateIcon
@@ -201,17 +224,17 @@ export function ViewOptions({
 }
 
 export function LLMCopyButtonWithViewOptions({
-	markdown,
+	markdownUrl,
 	rawUrl,
 	isComponent = false,
 }: {
-	markdown: string;
+	markdownUrl: string;
 	rawUrl: string;
 	isComponent?: boolean;
 }) {
 	return (
 		<ButtonGroup className="border border-foreground dark:border-muted-foreground [&>[data-slot][data-slot][data-slot]]:rounded-none!">
-			<LLMCopyButton markdown={markdown} />
+			<LLMCopyButton markdownUrl={markdownUrl} />
 			<ButtonGroupSeparator className="border-y-4 border-foreground bg-foreground dark:border-muted-foreground dark:bg-muted-foreground data-vertical:my-0" />
 			<ViewOptions rawUrl={rawUrl} isComponent={isComponent} />
 		</ButtonGroup>

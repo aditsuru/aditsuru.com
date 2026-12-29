@@ -2,6 +2,7 @@
 
 import { LinkIcon } from "lucide-react";
 import { CopyButton } from "@/components/primitive/copy-button";
+import { createHeadingUrl } from "@/lib/url";
 import { cn } from "@/lib/utils";
 
 export function PanelTitleCopy({
@@ -24,16 +25,4 @@ export function PanelTitleCopy({
 			{...props}
 		/>
 	);
-}
-
-export function createHeadingUrl(id: string) {
-	if (typeof window === "undefined") {
-		return `#${id}`;
-	}
-
-	const url = new URL(window.location.href);
-
-	url.hash = id;
-
-	return url.toString();
 }

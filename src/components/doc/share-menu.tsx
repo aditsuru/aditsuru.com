@@ -30,6 +30,7 @@ export function DocShareMenu({ title, url }: { title: string; url: string }) {
 						className="size-7 active:scale-none"
 						variant="eink"
 						size="icon-sm"
+						aria-label="Share"
 					/>
 				}
 			>

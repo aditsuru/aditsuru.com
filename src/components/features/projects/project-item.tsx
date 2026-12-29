@@ -1,12 +1,12 @@
 /** biome-ignore-all lint/suspicious/noArrayIndexKey: none */
 import { InfinityIcon, LinkIcon } from "lucide-react";
 import { Suspense } from "react";
-import { formatDuration } from "@/components/features/experiences/experience-position-item";
 import { Markdown } from "@/components/markdown";
 import { Tag } from "@/components/primitive/tag";
 import { TrackedAnchor } from "@/components/tracked-anchor";
 import { Separator } from "@/components/ui/separator";
 import { UTM_PARAMS } from "@/config/site";
+import { formatPeriodDuration } from "@/lib/period-duration";
 import { addQueryParams } from "@/lib/url";
 import { cn } from "@/lib/utils";
 
@@ -38,7 +38,7 @@ function ProjectItem({
 	loading = "lazy",
 }: ProjectItemProps) {
 	const isOngoing = !end;
-	const duration = formatDuration(start, end);
+	const duration = formatPeriodDuration(start, end);
 
 	return (
 		<li

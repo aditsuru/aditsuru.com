@@ -1,10 +1,11 @@
 "use client";
 
+import { cn } from "cn";
 import Link from "next/link";
 import { useRef } from "react";
 import { AditsuruMark } from "@/components/aditsuru-mark";
 import { ThrowableMark } from "@/components/throwable-mark";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 
 export default function NotFound() {
 	const boxRef = useRef<HTMLDivElement>(null);
@@ -18,12 +19,15 @@ export default function NotFound() {
 				<AditsuruMark className="size-12 text-muted-foreground" />
 			</ThrowableMark>
 
-			<h2 className="type-3">404 - Not Found</h2>
+			<h1 className="type-3">404 - Not Found</h1>
 			<p className="text-muted-foreground type-2">
 				The page you're looking for doesn't exist.
 			</p>
-			<Link href="/" className="mt-3">
-				<Button variant="eink">Back to home</Button>
+			<Link
+				href="/"
+				className={cn(buttonVariants({ variant: "eink" }), "mt-3")}
+			>
+				Back to home
 			</Link>
 		</div>
 	);

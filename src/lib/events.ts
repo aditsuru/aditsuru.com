@@ -58,6 +58,7 @@ export type Events = {
 	blog_search: { query: string; query_length: number };
 
 	code_copied: { filename: string };
+	code_downloaded: { filename: string };
 	command_copied: { packageManager: PackageManager; command: string };
 };
 

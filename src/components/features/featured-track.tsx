@@ -27,7 +27,7 @@ async function FeaturedTrackContent() {
 
 function FeaturedTrackSkeleton() {
 	return (
-		<div className="h-50 animate-shimmer bg-linear-to-r from-transparent via-foreground/10 to-transparent" />
+		<div className="h-50 animate-shimmer bg-linear-to-r from-transparent via-foreground/10 to-transparent motion-reduce:animate-none" />
 	);
 }
 

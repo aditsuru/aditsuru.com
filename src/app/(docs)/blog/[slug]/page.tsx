@@ -31,13 +31,8 @@ import {
 	findNeighbour,
 	getDocsByCategory,
 } from "@/features/doc/data/documents";
-import { getDocMarkdown } from "@/features/doc/data/markdown";
 import { BLOG_CATEGORY } from "@/features/doc/lib/constants";
-import {
-	getAbsoluteUrl,
-	getDocPath,
-	getDocRawPath,
-} from "@/features/doc/lib/url";
+import { getDocPath, getDocRawPath } from "@/features/doc/lib/url";
 import { breadcrumbs, JsonLdScript } from "@/lib/json-ld";
 import { absoluteUrl } from "@/lib/url";
 
@@ -87,8 +82,7 @@ export default async function Page({ params }: PageProps<"/blog/[slug]">) {
 	}
 
 	const toc = getTableOfContents(doc.content);
-	const markdown = await getDocMarkdown(BLOG_CATEGORY, slug);
-	const rawUrl = getAbsoluteUrl(getDocRawPath(BLOG_CATEGORY, slug));
+	const rawUrl = absoluteUrl(getDocRawPath(BLOG_CATEGORY, slug));
 
 	const { previous, next } = findNeighbour(allDocs, slug);
 
@@ -147,7 +141,7 @@ export default async function Page({ params }: PageProps<"/blog/[slug]">) {
 
 						<div className="flex items-center gap-2">
 							<LLMCopyButtonWithViewOptions
-								markdown={markdown}
+								markdownUrl={getDocRawPath(BLOG_CATEGORY, slug)}
 								rawUrl={rawUrl}
 							/>
 

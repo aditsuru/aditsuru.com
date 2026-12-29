@@ -1,7 +1,5 @@
 import type { BreadcrumbList, WithContext } from "schema-dts";
-import { SITE_URL } from "@/config/metadata";
-
-export const absoluteUrl = (path: string) => new URL(path, SITE_URL).toString();
+import { absoluteUrl } from "@/lib/url";
 
 export function breadcrumbs(
 	items: { name: string; path: string }[]

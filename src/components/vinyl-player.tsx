@@ -7,6 +7,7 @@ import {
 	motion,
 	useInView,
 	usePageInView,
+	useReducedMotion,
 } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { SpotifyIcon } from "@/components/icons";
@@ -96,8 +97,14 @@ function useLyricPosition(
 ) {
 	const [activePosition, setActivePosition] = useState({ line: -1, word: -1 });
 	const timeRef = useRef(0); // survives pauses, so playback resumes where it stopped
+	const reducedMotion = useReducedMotion();
 
 	useEffect(() => {
+		if (reducedMotion) {
+			const words = lines[0]?.words;
+			setActivePosition({ line: 0, word: words ? words.length - 1 : -1 });
+			return;
+		}
 		if (!isPlaying || !duration) return;
 
 		let frame = 0;
@@ -136,7 +143,7 @@ function useLyricPosition(
 
 		frame = requestAnimationFrame(tick);
 		return () => cancelAnimationFrame(frame);
-	}, [isPlaying, lines, duration]);
+	}, [isPlaying, lines, duration, reducedMotion]);
 
 	return activePosition;
 }
