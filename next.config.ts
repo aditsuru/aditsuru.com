@@ -2,7 +2,6 @@ import type { NextConfig } from "next";
 import "./src/env";
 
 const nextConfig: NextConfig = {
-	/* config options */
 	cacheComponents: true,
 	partialPrefetching: true,
 	turbopack: {

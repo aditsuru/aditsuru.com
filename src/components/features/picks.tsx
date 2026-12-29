@@ -1,16 +1,14 @@
-"use client";
-
 import type { LucideIcon } from "lucide-react";
 import { type ReactNode, useId } from "react";
 import { Panel, PanelContent, PanelTitleSup } from "@/components/layout/panel";
-import { picks } from "@/data/picks";
+import { PICKS } from "@/data/picks";
 import { cn } from "@/lib/utils";
 
 function Picks() {
 	return (
 		<Panel>
 			<PanelContent className="p-0">
-				{picks.map((collection, collectionIndex) => (
+				{PICKS.map((collection, collectionIndex) => (
 					<PicksCollection
 						title={collection.title}
 						Icon={collection.icon}

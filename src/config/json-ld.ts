@@ -1,4 +1,3 @@
-// config/json-ld.ts
 import type { Graph } from "schema-dts";
 import {
 	AUTHOR_NAME,

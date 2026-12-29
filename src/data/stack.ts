@@ -40,7 +40,7 @@ export type StackCategory = {
 	items: StackItem[];
 };
 
-export const stack: StackCategory[] = [
+export const STACK: StackCategory[] = [
 	{
 		category: "Language",
 		items: [

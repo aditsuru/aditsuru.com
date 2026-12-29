@@ -13,28 +13,18 @@ export function DocKeyboardShortcuts({
 }) {
 	const router = useRouter();
 
-	const navigate = (href: Route | null) => {
-		if (href) {
-			router.push(href);
-		}
+	const navigate = (event: KeyboardEvent, href: Route | null) => {
+		const target = event.target as HTMLElement;
+		if (
+			event.defaultPrevented ||
+			target.closest('pre, [data-slot="table-container"]')
+		)
+			return;
+		if (href) router.push(href);
 	};
 
-	useHotkeys("ArrowRight", (event) => {
-		// A native interaction was prevented on this event, someone else took ownership of it, ignore.
-		if (event.defaultPrevented) {
-			return;
-		}
-
-		navigate(next);
-	});
-	useHotkeys("ArrowLeft", (event) => {
-		// A native interaction was prevented on this event, someone else took ownership of it, ignore.
-		if (event.defaultPrevented) {
-			return;
-		}
-
-		navigate(previous);
-	});
+	useHotkeys("ArrowRight", (event) => navigate(event, next));
+	useHotkeys("ArrowLeft", (event) => navigate(event, previous));
 
 	return null;
 }

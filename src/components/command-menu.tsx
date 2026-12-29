@@ -39,7 +39,7 @@ import { Kbd, KbdGroup } from "@/components/ui/kbd";
 import { toast } from "@/components/ui/toast";
 import { SOCIAL_LINKS } from "@/data/social-links";
 import { BRAND_ASSETS_URL, USER } from "@/data/user";
-import { type SocialPlatform, track } from "@/lib/events";
+import { type SocialPlatform, track, trackOnce } from "@/lib/events";
 
 const ICON_STYLE = "text-muted-foreground size-4";
 
@@ -151,7 +151,7 @@ export const CommandMenu = ({ docs }: { docs: CommandDocItem[] }) => {
 		if (pathname === "/") {
 			// wait for the dialog to close and release the scroll lock
 			setTimeout(() => {
-				document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+				document.getElementById(id)?.scrollIntoView({ behavior: "auto" });
 				history.replaceState(null, "", `#${id}`);
 			}, 150);
 		} else {
@@ -228,7 +228,7 @@ export const CommandMenu = ({ docs }: { docs: CommandDocItem[] }) => {
 	};
 
 	const changeTheme = (theme: (typeof THEMES)[number]["value"]) => {
-		track("theme_changed", { theme, location: "command_menu" });
+		trackOnce("theme_changed", { theme, location: "command_menu" });
 		setTheme(theme);
 		setOpen(false);
 	};

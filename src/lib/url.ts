@@ -24,3 +24,15 @@ export function addQueryParams(
 export function absoluteUrl(path: string) {
 	return new URL(path, env.NEXT_PUBLIC_APP_URL).toString();
 }
+
+export function createHeadingUrl(id: string) {
+	if (typeof window === "undefined") {
+		return `#${id}`;
+	}
+
+	const url = new URL(window.location.href);
+
+	url.hash = id;
+
+	return url.toString();
+}

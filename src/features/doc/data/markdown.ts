@@ -9,8 +9,9 @@ import { DOC_GITHUB_CONFIG } from "@/config/site";
 import { USER } from "@/data/user";
 import { env } from "@/env";
 import { getDocsByCategory } from "@/features/doc/data/documents";
-import { getAbsoluteUrl, getDocPath } from "@/features/doc/lib/url";
+import { getDocPath } from "@/features/doc/lib/url";
 import type { Doc } from "@/features/doc/types/document";
+import { absoluteUrl } from "@/lib/url";
 
 type MdNode = {
 	type: string;
@@ -278,7 +279,7 @@ export function docToMarkdown(doc: Doc) {
 		`> ${description}`,
 		"",
 		`- Author: ${USER.fullName}`,
-		`- URL: ${getAbsoluteUrl(getDocPath(doc.metadata.category, doc.slug))}`,
+		`- URL: ${absoluteUrl(getDocPath(doc.metadata.category, doc.slug))}`,
 		`- Published: ${createdAt.slice(0, 10)}`,
 		...(updatedAt ? [`- Updated: ${updatedAt.slice(0, 10)}`] : []),
 	];

@@ -23,12 +23,12 @@ export function SocialLinks() {
 			<PanelContent>
 				<ul className="flex flex-wrap gap-2">
 					<li>
-						<span className="sr-only">Email copy</span>
 						<CopyButton
 							size="default"
 							variant="eink"
 							text={USER.email}
-							onClick={() => track("email_copy", { location: "hero" })}
+							onCopySuccess={() => track("email_copy", { location: "hero" })}
+							aria-label={`Copy email address ${USER.email}`}
 						>
 							<MailIcon className="size-4.5" />
 							{USER.email}

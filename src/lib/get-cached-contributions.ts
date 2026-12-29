@@ -1,25 +1,22 @@
-import { unstable_cache } from "next/cache";
-
+import { cacheLife } from "next/cache";
 import type { Activity } from "@/components/primitive/contribution-graph";
 
 type GitHubContributionsResponse = {
 	contributions: Activity[];
 };
 
-export const getCachedContributions = unstable_cache(
-	async (username: string) => {
+export async function getCachedContributions(username: string) {
+	"use cache";
+	try {
 		const apiUrl = process.env.NEXT_PUBLIC_GITHUB_CONTRIBUTIONS_API_URL;
-		if (!apiUrl) {
-			throw new Error("NEXT_PUBLIC_GITHUB_CONTRIBUTIONS_API_URL is not set");
-		}
-
 		const res = await fetch(`${apiUrl}/${username}?y=last`);
-		if (!res.ok) {
-			return [];
-		}
+		if (!res.ok) throw new Error(`Status ${res.status}`);
 		const data = (await res.json()) as GitHubContributionsResponse;
+		cacheLife("days");
 		return data.contributions ?? [];
-	},
-	["github-contributions"],
-	{ revalidate: 86400 } // Cache for 1 day (86400 seconds)
-);
+	} catch (error) {
+		console.error("[contributions] Fetch failed:", error);
+		cacheLife("minutes");
+		return [];
+	}
+}

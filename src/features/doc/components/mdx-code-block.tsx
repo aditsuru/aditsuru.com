@@ -1,6 +1,5 @@
 import { cacheLife } from "next/cache";
 import * as React from "react";
-// Change this to wherever your icons live
 import { getIconForLanguageExtension } from "@/components/icons";
 import { MdxCommandBlock } from "@/features/doc/components/mdx-command-block";
 import { highlightCode } from "@/lib/highlighter";

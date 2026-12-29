@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 import { BlogGrid } from "@/components/features/blog/blog-grid";
 import { PostList } from "@/components/features/blog/post-list";
-import type { Doc, DocListItem } from "@/features/doc/types/document";
+import type { DocListItem } from "@/features/doc/types/document";
 import { useFilteredPosts } from "./hooks/use-filtered-posts";
 import { useSearchQuery } from "./hooks/use-search-query";
 
@@ -31,11 +31,13 @@ export function PostListWithSearch({
 				{status}
 			</div>
 
+			<h2 className="sr-only">Search results</h2>
+
 			{!trimmed ? (
 				children
 			) : filtered.length > 0 ? (
 				<BlogGrid>
-					<PostList posts={filtered as Doc[]} />
+					<PostList posts={filtered} />
 				</BlogGrid>
 			) : (
 				<div className="flex justify-center py-12 screen-line-bottom screen-line-top">

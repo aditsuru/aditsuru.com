@@ -5,7 +5,7 @@ import {
 	PanelTitle,
 } from "@/components/layout/panel";
 import { PanelTitleCopy } from "@/components/layout/panel-title-copy";
-import { stack } from "@/data/stack";
+import { STACK } from "@/data/stack";
 
 const ID = "stack";
 
@@ -20,7 +20,7 @@ function Stack() {
 			</PanelHeader>
 			<PanelContent className="p-0">
 				<ul className="grid grid-cols-[1fr_2fr] md:grid-cols-[auto_1fr]">
-					{stack.map((list, index) => (
+					{STACK.map((list, index) => (
 						<li
 							className="col-span-2 grid grid-cols-subgrid border-line not-last:border-b"
 							key={list.category}

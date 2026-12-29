@@ -25,7 +25,14 @@ async function Navbar() {
 		[COMPONENTS_CATEGORY]: "Components",
 	};
 
-	const docs: CommandDocItem[] = (await getDocs()).flatMap((doc) => {
+	let allDocs: Awaited<ReturnType<typeof getDocs>> = [];
+	try {
+		allDocs = await getDocs();
+	} catch (error) {
+		console.error("[navbar] Failed to load docs:", error);
+	}
+
+	const docs: CommandDocItem[] = allDocs.flatMap((doc) => {
 		const group = GROUP_LABELS[doc.metadata.category];
 		if (!group) return [];
 
