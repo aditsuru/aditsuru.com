@@ -3,19 +3,6 @@ import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react";
 import type { Metadata, Route } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { DocKeyboardShortcuts } from "@/components/doc/keyboard-shortcuts";
-import {
-	DocContainer,
-	DocContentCol,
-	DocGrid,
-	DocLeftCol,
-	DocRightCol,
-} from "@/components/doc/layout";
-import { LLMCopyButtonWithViewOptions } from "@/components/doc/page-actions";
-import { DocPageRoot } from "@/components/doc/page-root";
-import { DocShareMenu } from "@/components/doc/share-menu";
-import { TOCInline } from "@/components/doc/toc-inline";
-import { TOCMinimap } from "@/components/doc/toc-minimap";
 import { MDX } from "@/components/mdx";
 import { Button } from "@/components/ui/button";
 import { Kbd } from "@/components/ui/kbd";
@@ -27,6 +14,19 @@ import {
 import { PERSON_ID } from "@/config/json-ld";
 import { AUTHOR_NAME, SITE_URL, sharedOpenGraph } from "@/config/metadata";
 import { FramedImage } from "@/features/doc/components/embed";
+import { LLMCopyButtonWithViewOptions } from "@/features/doc/components/page/actions";
+import { DocKeyboardShortcuts } from "@/features/doc/components/page/keyboard-shortcuts";
+import {
+	DocContainer,
+	DocContentCol,
+	DocGrid,
+	DocLeftCol,
+	DocRightCol,
+} from "@/features/doc/components/page/layout";
+import { DocPageRoot } from "@/features/doc/components/page/root";
+import { DocShareMenu } from "@/features/doc/components/page/share-menu";
+import { TOCInline } from "@/features/doc/components/page/toc-inline";
+import { TOCMinimap } from "@/features/doc/components/page/toc-minimap";
 import {
 	findNeighbour,
 	getDocsByCategory,
