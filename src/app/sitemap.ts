@@ -13,8 +13,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 		lastModified: doc.metadata.updatedAt ?? doc.metadata.createdAt,
 	}));
 
-	const latest = posts
-		.map((p) => p.lastModified)
+	const blogPageUpdated = "2026-12-30";
+	const latest = [blogPageUpdated, ...posts.map((p) => p.lastModified)]
 		.sort()
 		.at(-1);
 

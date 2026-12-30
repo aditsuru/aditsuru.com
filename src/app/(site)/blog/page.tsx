@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
+import { Fragment, Suspense } from "react";
 import { BlogGrid } from "@/components/features/blog/blog-grid";
 import { PostList } from "@/components/features/blog/post-list";
 import { PostListWithSearch } from "@/components/features/blog/post-list-with-search";
@@ -18,6 +18,7 @@ import { PERSON_ID } from "@/config/json-ld";
 import { sharedOpenGraph } from "@/config/metadata";
 import { getDocsByCategory } from "@/features/doc/data/documents";
 import { BLOG_CATEGORY } from "@/features/doc/lib/constants";
+import { BLOG_TOPIC_LABELS, BLOG_TOPICS } from "@/features/doc/lib/topics";
 import { getDocPath } from "@/features/doc/lib/url";
 import type { Doc } from "@/features/doc/types/document";
 import { breadcrumbs, JsonLdScript } from "@/lib/json-ld";
@@ -85,9 +86,6 @@ export default async function Page() {
 }
 
 function BlogSections({ posts }: { posts: Doc[] }) {
-	const featured = posts.filter((p) => p.metadata.featured);
-	const others = posts.filter((p) => !p.metadata.featured);
-
 	if (posts.length === 0) {
 		return (
 			<div className="flex justify-center py-12 screen-line-bottom screen-line-top">
@@ -98,42 +96,28 @@ function BlogSections({ posts }: { posts: Doc[] }) {
 		);
 	}
 
-	return (
-		<>
-			{featured.length > 0 && (
-				<>
-					<PanelHeader className="screen-line-bottom-none screen-line-top">
-						<PanelTitle>
-							Featured
-							<PanelTitleSup>({featured.length})</PanelTitleSup>
-						</PanelTitle>
-					</PanelHeader>
+	const sections = BLOG_TOPICS.map((topic) => ({
+		topic,
+		posts: posts.filter((post) => post.metadata.topic === topic),
+	})).filter((section) => section.posts.length > 0);
 
-					<BlogGrid>
-						<PostList posts={featured} loading="eager" />
-					</BlogGrid>
-				</>
-			)}
+	return sections.map((section, index) => (
+		<Fragment key={section.topic}>
+			{index > 0 && <PanelDivider />}
 
-			{others.length > 0 && (
-				<>
-					{featured.length > 0 && <PanelDivider />}
+			<PanelHeader className="screen-line-bottom-none screen-line-top">
+				<PanelTitle>
+					{BLOG_TOPIC_LABELS[section.topic]}
+					<PanelTitleSup>({section.posts.length})</PanelTitleSup>
+				</PanelTitle>
+			</PanelHeader>
 
-					<PanelHeader className="screen-line-bottom-none screen-line-top">
-						<PanelTitle>
-							All Posts
-							<PanelTitleSup>({others.length})</PanelTitleSup>
-						</PanelTitle>
-					</PanelHeader>
-
-					<BlogGrid>
-						<PostList
-							posts={others}
-							loading={featured.length > 0 ? "lazy" : "eager"}
-						/>
-					</BlogGrid>
-				</>
-			)}
-		</>
-	);
+			<BlogGrid>
+				<PostList
+					posts={section.posts}
+					loading={index === 0 ? "eager" : "lazy"}
+				/>
+			</BlogGrid>
+		</Fragment>
+	));
 }

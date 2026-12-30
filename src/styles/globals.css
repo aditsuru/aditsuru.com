@@ -437,11 +437,11 @@
 /* Typography */
 
 @utility type-1 {
-	@apply text-[0.64rem] leading-[1.6] font-medium tracking-wide text-pretty text-muted-foreground;
+	@apply text-[0.64rem] leading-[1.6] font-normal tracking-wide text-pretty text-muted-foreground;
 }
 
 @utility type-2 {
-	@apply text-[0.95rem] leading-[1.6] font-medium tracking-wide text-pretty;
+	@apply text-[0.95rem] leading-[1.6] font-normal tracking-wide text-pretty;
 }
 
 @utility type-3 {
