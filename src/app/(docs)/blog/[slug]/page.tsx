@@ -23,6 +23,7 @@ import {
 	DocLeftCol,
 	DocRightCol,
 } from "@/features/doc/components/page/layout";
+import { DocMeta } from "@/features/doc/components/page/meta";
 import { DocPageRoot } from "@/features/doc/components/page/root";
 import { DocShareMenu } from "@/features/doc/components/page/share-menu";
 import { TOCInline } from "@/features/doc/components/page/toc-inline";
@@ -224,6 +225,13 @@ export default async function Page({ params }: PageProps<"/blog/[slug]">) {
 					>
 						{doc.metadata.title}
 					</h1>
+
+					<DocMeta
+						path={getDocPath(BLOG_CATEGORY, slug)}
+						content={doc.content}
+						createdAt={doc.metadata.createdAt}
+						updatedAt={doc.metadata.updatedAt}
+					/>
 				</DocContainer>
 
 				<DocGrid>

@@ -1,4 +1,5 @@
 import * as z from "zod";
+import { BLOG_TOPICS } from "@/features/doc/lib/topics";
 
 const isoDate = z
 	.union([z.string().min(1), z.date()])
@@ -13,6 +14,7 @@ export const frontmatterSchema = z.object({
 	updatedAt: isoDate.optional(),
 	pinned: z.boolean().optional(),
 	featured: z.boolean().optional(),
+	topic: z.enum(BLOG_TOPICS).default("other"),
 	draft: z.boolean().optional(),
 });
 

@@ -15,6 +15,7 @@ import {
 	useEffect,
 	useRef,
 } from "react";
+import { trackOnce } from "@/lib/events";
 
 // Tune the feel here
 const GRAVITY = 2400; // px/s²
@@ -169,6 +170,7 @@ export function ThrowableMark({
 	const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
 		e.preventDefault();
 		e.currentTarget.setPointerCapture(e.pointerId);
+		trackOnce("easter_egg_triggered", { name: "not_found_mark" });
 		Object.assign(body.current, {
 			mode: "held",
 			vx: 0,

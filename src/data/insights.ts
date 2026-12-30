@@ -30,7 +30,9 @@ type EndpointResponse = {
 	columns: string[];
 };
 
-async function runEndpoint(name: string): Promise<EndpointResponse | null> {
+export async function runEndpoint(
+	name: string
+): Promise<EndpointResponse | null> {
 	const projectId = env.POSTHOG_PROJECT_ID;
 	const apiKey = env.POSTHOG_API_KEY;
 

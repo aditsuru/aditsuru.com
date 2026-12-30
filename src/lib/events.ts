@@ -15,7 +15,11 @@ export type DocLLMAction =
 
 export type DocShareMethod = "copy_link" | "x" | "linkedin" | "native";
 
-export type EasterEgg = "spotlight_logo" | "avatar_swap" | "brand_context_menu";
+export type EasterEgg =
+	| "spotlight_logo"
+	| "avatar_swap"
+	| "brand_context_menu"
+	| "not_found_mark";
 
 // Every custom event and its properties
 export type Events = {
