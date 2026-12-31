@@ -23,8 +23,6 @@ export function DocMeta({ path, content, createdAt, updatedAt }: DocMetaProps) {
 				<dd className="tabular-nums">{getReadingMinutes(content)} min read</dd>
 			</div>
 
-			<span aria-hidden>·</span>
-
 			<Suspense fallback={null}>
 				<DocViews path={path} />
 			</Suspense>
@@ -45,10 +43,11 @@ export function DocMeta({ path, content, createdAt, updatedAt }: DocMetaProps) {
 async function DocViews({ path }: { path: string }) {
 	const views = await getPostViews(path);
 
-	if (views === null) return null;
+	if (views === null || views === 0) return null;
 
 	return (
-		<div>
+		<div className="flex items-center gap-2">
+			<span aria-hidden>·</span>
 			<dt className="sr-only">Views</dt>
 			<dd className="flex items-center gap-1.5 tabular-nums">
 				<EyeIcon className="size-4" />
