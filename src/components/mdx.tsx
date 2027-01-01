@@ -50,15 +50,28 @@ const components: MDXRemoteProps["components"] = {
 	Steps: ({ className, ...props }: React.ComponentProps<"div">) => (
 		<div
 			className={cn(
-				"relative md:ml-3 md:pl-7",
-				"before:pointer-events-none before:absolute before:top-0 before:left-0 before:hidden before:h-full before:w-px before:-translate-x-1/2 before:bg-line before:md:flex",
+				"relative mt-8 [counter-reset:step] md:ml-3.5 md:pl-7",
+				"before:pointer-events-none before:absolute before:top-0 before:left-0 before:hidden before:h-full before:w-px before:-translate-x-1/2 before:bg-surface before:md:flex",
+
 				className
 			)}
 			{...props}
 		/>
 	),
 	Step: ({ className, ...props }: React.ComponentProps<"h3">) => (
-		<h3 className={cn("step text-base font-medium", className)} {...props} />
+		<h3
+			className={cn(
+				"step relative mt-8 flex items-start gap-2.5 text-base font-medium [counter-increment:step] first:mt-0 md:block",
+				// Badge base + counter value
+				"before:inline-flex before:size-7 before:shrink-0 before:items-center before:justify-center before:content-[counter(step)]",
+				// Stylish badge look (ring creates a clean cutout over the vertical line)
+				"before:rounded-full before:bg-surface before:font-mono before:text-sm before:font-medium before:text-surface-foreground before:tabular-nums",
+				// Snap onto the vertical rail on md+
+				"before:-translate-y-0.75 md:before:absolute md:before:top-0 md:before:-left-7 md:before:-translate-x-1/2",
+				className
+			)}
+			{...props}
+		/>
 	),
 	Tabs,
 	TabsList,
